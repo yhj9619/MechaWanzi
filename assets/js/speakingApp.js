@@ -5229,6 +5229,11 @@ document.addEventListener('DOMContentLoaded', () => {
       timerClock.textContent = '--:--';
       updateCircleProgress(1, 'LISTENING');
 
+      // 방어 로직: 문제 낭독 중에도 답변 제한 시간을 미리 산출해 두어 타이머 변수가 이전 문제 잔여 시간으로 오염되지 않도록 보장
+      const answerSec = Math.max(5, parseInt(answerTimeInput.value, 10) || 120);
+      state.totalDurationMs = answerSec * 1000;
+      state.remainingMs = state.totalDurationMs;
+
       const currentQ = state.queue[state.currentIndex];
       const waitAfterTts = ttsWaitCheck.checked;
 
@@ -5354,6 +5359,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const resumeTo = state.previousPhase || 'SPEAKING';
       btnPauseResume.classList.remove('is-paused');
       btnPauseResume.textContent = t('speaking.sim.pause');
+
+      // 1) 질문 낭독(LISTENING) 도중에 일시정지했다가 재개한 경우:
+      //    타이머 카운트다운을 임의로 돌리지 않고, 질문 낭독을 재개하여 낭독이 끝난 후 온전한 답변 타이머가 시작되도록 처리
+      if (resumeTo === 'LISTENING') {
+        setPhase('LISTENING');
+        return;
+      }
+
+      // 2) 답변(SPEAKING) 또는 휴식(BREAK) 도중에 일시정지했다가 재개한 경우:
       setPhase(resumeTo);
       state.lastTickTime = Date.now();
       runTimerCountdown(async () => {
@@ -5362,6 +5376,10 @@ document.addEventListener('DOMContentLoaded', () => {
           recordSpeakingTime(state.currentIndex);
           stopQuestionStt();
           await stopQuestionRecording();
+          state.history.push({
+            question: state.queue[state.currentIndex],
+            timeSpentMs: state.questionSpentMs[state.currentIndex] || state.totalDurationMs
+          });
           if (state.singleRetryIndex !== null) {
             state.singleRetryIndex = null;
             await finishExam();
@@ -5374,6 +5392,7 @@ document.addEventListener('DOMContentLoaded', () => {
             loadQuestion(state.currentIndex + 1);
           }
         } else if (resumeTo === 'BREAK') {
+          playSound('break');
           loadQuestion(state.currentIndex + 1);
         }
       });
