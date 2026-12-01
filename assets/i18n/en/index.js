@@ -1,7 +1,7 @@
 // index 페이지 문구 (영어)
 // 4단계 경로의 단계 이름은 common.journey.step1~4 를 그대로 사용
 i18nRegister('en', {
-  'index.meta.title': 'Study with Wanzi - Language Learning Tools',
+  'index.meta.title': 'Mecha Wanzi - Language Learning Tools',
   'index.meta.description': 'Free tools that make Anki vocabulary study easy — from designing your cards to making a word list with AI and reviewing every day',
   'index.header.subtitle': 'Custom Anki vocabulary learning toolkit',
   'index.hero.tag': '✨ Anki Suite',
@@ -38,6 +38,9 @@ i18nRegister('en', {
   'index.card.editor.tag4': 'Instant preview',
   'index.card.editor.tag5': 'Settings auto-saved',
   'index.card.editor.launch': 'Open Editor ➔',
+  'index.card.ottsub.title': 'OttSub Card Template Editor',
+  'index.card.ottsub.desc': 'Design context-rich Anki cards tailored to OttSub subtitle vocabulary (.tsv) exports',
+  'index.card.ottsub.launch': 'Open OttSub Editor ➔',
   'index.card.prompt.title': 'AI Vocabulary Generator',
   'index.card.prompt.desc': 'Extract level-based vocabulary prompts and export to Anki CSV',
   'index.card.prompt.tag1': 'Pick words with AI',
@@ -57,10 +60,10 @@ i18nRegister('en', {
   'index.notice.body': '<strong>100% Free · No Sign-up:</strong> All tools are free to use. Your data stays securely stored only in your browser.',
 
   // Root portal hub
-  'portal.meta.title': 'Study with Wanzi - Multilingual Study Toolkit',
+  'portal.meta.title': 'Mecha Wanzi - Multilingual Study Toolkit',
   'portal.meta.description': 'From Anki vocabulary systems to speaking mock exam timers — free, zero-setup language learning tools',
   'portal.header.subtitle': 'Your personalized all-in-one language study toolkit',
-  'portal.hero.tag': '✨ Study with Wanzi',
+  'portal.hero.tag': '🤖 Mecha Wanzi',
   'portal.hero.title': 'What would you like to study?',
   'portal.hero.subtitle': 'Free browser tools with zero setup or sign-up required.',
   'portal.anki.title': 'Anki Study Tools',

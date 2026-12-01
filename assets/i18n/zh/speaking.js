@@ -1,6 +1,6 @@
 // 口语考试练习器文案（中文·简体）
 (window.i18nRegister || function (l, d) { (window.__i18n_queue = window.__i18n_queue || []).push([l, d]); })('zh', {
-  'speaking.meta.title': 'Study with Wanzi - 口语考试实战练习（口语计时器 & TTS）',
+  'speaking.meta.title': 'Mecha Wanzi - 口语考试实战练习（口语计时器 & TTS）',
   'speaking.meta.description': '针对 OPIc、托业口语、HSKK、TSC 和外语面试实战！支持粘贴 Excel 题目、语音 (TTS) 自动朗读、作答倒计时 & 哔哔提示音模考系统',
   'speaking.header.title': '口语考试练习',
   'speaking.header.subtitle': '粘贴 Excel 题目 · 语音 (TTS) 朗读 · 实战计时器 · 结束提示音',
@@ -378,7 +378,7 @@
   'speakingManual.sec4Title': '❓ 常见问题',
   'speakingManual.sec4Lead': '点击下方问题即可展开查看详细解答。',
   'speakingManual.faq1Q': '我录制的声音或编写的文稿会上传到外部服务器吗？',
-  'speakingManual.faq1A': '不会，<b>绝对不会上传至外部。</b> Study with Wanzi 的所有口语工具均为 100% 在浏览器内部运行的静态网页。录音仅临时保存在当前标签页内存 (Blob) 中，关闭或刷新页面即彻底销毁；题库与文稿仅保存在您当前浏览器的 localStorage 中。',
+  'speakingManual.faq1A': '不会，<b>绝对不会上传至外部。</b> Mecha Wanzi 的所有口语工具均为 100% 在浏览器内部运行的静态网页。录音仅临时保存在当前标签页内存 (Blob) 中，关闭或刷新页面即彻底销毁；题库与文稿仅保存在您当前浏览器的 localStorage 中。',
   'speakingManual.faq2Q': '长时间使用也是免费的吗？有每日用量限制吗？',
   'speakingManual.faq2A': '是的，<b>完全免费且没有任何次数或时长限制。</b> 工具直接调用浏览器与操作系统内置的语音合成 (Web Speech API) 及录音 (MediaRecorder API) 功能，无需担心费用或配额。',
   'speakingManual.faq3Q': '🔊 点击播放没有声音，或列表中没有我需要的外语怎么办？',

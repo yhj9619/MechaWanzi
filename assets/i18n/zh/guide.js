@@ -1,7 +1,7 @@
 // guide 페이지 문구 (중국어) — Anki 使用指南页面文案（简体中文）
 // 단계 이름은 common.journey.step1~4 를 그대로 사용
 i18nRegister('zh', {
-  'guide.meta.title': 'Anki 指南 - Study with Wanzi',
+  'guide.meta.title': 'Anki 指南 - Mecha Wanzi',
   'guide.meta.description': '分 4 步讲清 Anki：安装并建好字段、粘贴卡片模板、导入 AI 做好的单词表、每天复习',
   'guide.header.title': 'Anki 指南',
   'guide.header.subtitle': '第一次用也能跟着做的 4 步——准备 · 卡片模板 · AI 单词表 · 复习',

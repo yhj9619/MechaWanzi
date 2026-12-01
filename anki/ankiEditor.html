@@ -8,8 +8,8 @@
   <title data-i18n="editor.pageTitle">Anki 카드 서식 에디터</title>
   <meta name="description" data-i18n-attr="content:editor.metaDescription" content="복사해서 붙여넣기만 하면 되는 다국어 Anki 카드 서식 &amp; 사전 아이콘 만들기">
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=2">
-  <link rel="alternate icon" href="../favicon.ico?v=2">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=3">
+  <link rel="alternate icon" href="../favicon.ico?v=3">
   <!-- Google Fonts: 화면 글꼴(Noto Sans KR)과 언어 예시용 문자만 (카드 글꼴 미리보기는 기기에 들어 있는 글꼴로 표시) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -533,291 +533,12 @@
             </div>
           </div>
 
-          <!-- 🎨 더 꾸미기 (기본 접힘): 테마 · 배경 · 카드 상자 · 테두리 · 구분선 — 미리보기 바로 아래라서 바꾸면서 바로 확인 -->
-          <details class="advanced-settings deco-settings" id="decoSettings">
-            <summary><span data-i18n="editor.deco.title">🎨 더 꾸미기</span> <span class="advanced-hint" data-i18n="editor.deco.hint">테마 · 배경 · 카드 모양</span></summary>
-            <div class="advanced-body">
-              <p class="deco-desc" data-i18n="editor.deco.desc">테마를 누르면 배경·글자색·글꼴이 한 번에 바뀌어요. 고른 뒤에 아래에서 하나씩 더 바꿔도 돼요. 어두운 화면(🌙)에서도 잘 보이게 자동으로 맞춰요.</p>
-
-              <h3 class="advanced-group-title" data-i18n="editor.deco.themesTitle">한 번에 꾸미기 (테마)</h3>
-              <div class="theme-swatches" id="themeSwatches" role="group" data-i18n-attr="aria-label:editor.deco.themesTitle" aria-label="한 번에 꾸미기 (테마)">
-                <!-- JS에서 테마 목록에 맞춰 동적으로 생성 -->
-              </div>
-
-              <h3 class="advanced-group-title" data-i18n="editor.deco.detailTitle">하나씩 바꾸기</h3>
-              <div class="deco-grid">
-                <!-- 배경 -->
-                <div class="deco-item">
-                  <label for="decoBgType" class="form-label" data-i18n="editor.deco.bgTitle">배경</label>
-                  <select id="decoBgType" class="form-select small-select">
-                    <option value="solid" data-i18n="editor.deco.bgSolid">단색</option>
-                    <option value="gradient" data-i18n="editor.deco.bgGradient">그라데이션 (두 색이 이어짐)</option>
-                    <option value="pattern" data-i18n="editor.deco.bgPattern">은은한 무늬</option>
-                  </select>
-                  <div class="deco-sub" id="decoBgDirRow">
-                    <label for="decoBgDir" class="sub-label" data-i18n="editor.deco.dirLabel">방향</label>
-                    <select id="decoBgDir" class="form-select small-select">
-                      <option value="down" data-i18n="editor.deco.dirDown">위 → 아래</option>
-                      <option value="right" data-i18n="editor.deco.dirRight">왼쪽 → 오른쪽</option>
-                      <option value="diagonal" data-i18n="editor.deco.dirDiagonal">대각선</option>
-                    </select>
-                  </div>
-                  <div class="deco-sub" id="decoBgPatternRow">
-                    <label for="decoBgPattern" class="sub-label" data-i18n="editor.deco.patternLabel">무늬</label>
-                    <select id="decoBgPattern" class="form-select small-select">
-                      <option value="dots" data-i18n="editor.deco.patternDots">점</option>
-                      <option value="grid" data-i18n="editor.deco.patternGrid">격자 (모눈종이)</option>
-                      <option value="lines" data-i18n="editor.deco.patternLines">줄노트</option>
-                      <option value="fiber" data-i18n="editor.deco.patternFiber">한지 결</option>
-                      <option value="jogakbo" data-i18n="editor.deco.patternJogakbo">조각보</option>
-                      <option value="munsal" data-i18n="editor.deco.patternMunsal">문살 (한옥 창살)</option>
-                    </select>
-                  </div>
-                  <div class="deco-colors">
-                    <label class="deco-color">
-                      <input type="color" id="decoBgColor" value="#ffffff" class="form-color">
-                      <span data-i18n="editor.deco.bgColor">배경 색</span>
-                    </label>
-                    <label class="deco-color" id="decoBgColor2Row">
-                      <input type="color" id="decoBgColor2" value="#dbeafe" class="form-color">
-                      <span id="decoBgColor2LabelGradient" data-i18n="editor.deco.bgColor2">두 번째 색</span>
-                      <span id="decoBgColor2LabelPattern" data-i18n="editor.deco.patternColor">무늬 색</span>
-                    </label>
-                  </div>
-                </div>
-
-                <!-- 카드 상자 -->
-                <div class="deco-item">
-                  <label for="decoBox" class="form-label" data-i18n="editor.deco.boxTitle">카드 상자</label>
-                  <select id="decoBox" class="form-select small-select">
-                    <option value="none" data-i18n="editor.deco.boxNone">없음</option>
-                    <option value="round" data-i18n="editor.deco.boxRound">둥근 카드</option>
-                    <option value="shadow" data-i18n="editor.deco.boxShadow">둥근 카드 + 그림자</option>
-                    <option value="sheet" data-i18n="editor.deco.boxSheet">표 모양 (스프레드시트)</option>
-                  </select>
-                  <div class="deco-colors" id="decoBoxColorRow">
-                    <label class="deco-color">
-                      <input type="color" id="decoBoxColor" value="#ffffff" class="form-color">
-                      <span data-i18n="editor.deco.boxColor">상자 색</span>
-                    </label>
-                  </div>
-                </div>
-
-                <!-- 테두리 -->
-                <div class="deco-item">
-                  <label for="decoBorder" class="form-label" data-i18n="editor.deco.borderTitle">테두리</label>
-                  <select id="decoBorder" class="form-select small-select">
-                    <option value="none" data-i18n="editor.deco.borderNone">없음</option>
-                    <option value="thin" data-i18n="editor.deco.borderThin">얇은 선</option>
-                    <option value="thick" data-i18n="editor.deco.borderThick">두꺼운 선</option>
-                    <option value="left" data-i18n="editor.deco.borderLeft">왼쪽 강조 띠</option>
-                    <option value="obang" data-i18n="editor.deco.borderObang">오방색 띠 (위·아래)</option>
-                    <option value="dancheong" data-i18n="editor.deco.borderDancheong">단청 띠 (위·아래)</option>
-                    <option value="najeon" data-i18n="editor.deco.borderNajeon">자개 띠 (위·아래)</option>
-                    <option value="bangwi" data-i18n="editor.deco.borderBangwi">방위 오방색 (위 북·오른쪽 동)</option>
-                  </select>
-                  <div class="deco-colors" id="decoBorderColorRow">
-                    <label class="deco-color">
-                      <input type="color" id="decoBorderColor" value="#cbd5e1" class="form-color">
-                      <span data-i18n="editor.deco.borderColor">테두리 색</span>
-                    </label>
-                  </div>
-                </div>
-
-                <!-- 구분선 모양 (뒷면의 정답 구분선) -->
-                <div class="deco-item">
-                  <label for="decoDivider" class="form-label" data-i18n="editor.deco.dividerTitle">구분선 모양</label>
-                  <select id="decoDivider" class="form-select small-select">
-                    <option value="solid" data-i18n="editor.deco.dividerSolid">실선</option>
-                    <option value="dashed" data-i18n="editor.deco.dividerDashed">점선</option>
-                    <option value="double" data-i18n="editor.deco.dividerDouble">이중선</option>
-                    <option value="obang" data-i18n="editor.deco.dividerObang">오방색 띠</option>
-                    <option value="dancheong" data-i18n="editor.deco.dividerDancheong">단청 띠</option>
-                    <option value="najeon" data-i18n="editor.deco.dividerNajeon">자개 띠</option>
-                  </select>
-                  <div class="deco-colors" id="decoDividerColorRow">
-                    <label class="deco-color">
-                      <input type="color" id="decoDividerColor" value="#cbd5e1" class="form-color">
-                      <span data-i18n="editor.deco.dividerColor">구분선 색</span>
-                    </label>
-                  </div>
-                </div>
-
-                <!-- 장식 (태극 문양 + 건곤감리) -->
-                <div class="deco-item">
-                  <label for="decoOrnament" class="form-label" data-i18n="editor.deco.ornamentTitle">장식</label>
-                  <select id="decoOrnament" class="form-select small-select">
-                    <option value="none" data-i18n="editor.deco.ornamentNone">없음</option>
-                    <option value="taegeuk" data-i18n="editor.deco.ornamentTaegeuk">태극 문양 + 건곤감리</option>
-                    <option value="irworobong" data-i18n="editor.deco.ornamentIrworobong">일월오봉도 그림 (판 아래)</option>
-                  </select>
-                </div>
-
-                <!-- 아이콘 위치 (🌐 사전 · 📘 보조 사전 · 🔊 읽어주기): 글자 옆 / 글자 아래 따로 한 줄 -->
-                <div class="deco-item">
-                  <label for="iconPosition" class="form-label" data-i18n="editor.deco.iconPosTitle">아이콘 위치</label>
-                  <select id="iconPosition" class="form-select small-select">
-                    <option value="beside" data-i18n="editor.deco.iconPosBeside">글자 옆</option>
-                    <option value="below" selected data-i18n="editor.deco.iconPosBelow">글자 아래 (따로 한 줄)</option>
-                  </select>
-                  <p class="deco-note" data-i18n="editor.deco.iconPosHint">🌐 사전 · 📘 보조 사전 · 🔊 읽어주기 아이콘을 놓을 자리예요. 따로 한 줄에 두면 잘못 누를 일이 줄어요.</p>
-                </div>
-              </div>
-
-              <!-- 카드 모양 (글꼴 · 줄 간격 · 구분선 · 뒷면 문제 표시 · 정렬 · 쓰기 방향) -->
-              <h3 class="advanced-group-title" data-i18n="editor.step3.title">🎨 카드 모양</h3>
-              <!-- 카드 전반 폰트 및 줄간격 설정 -->
-              <div class="card-global-style-box">
-                <div class="grid-2-col">
-                  <div class="form-group">
-                    <label for="cardBaseFont" class="form-label" data-i18n="editor.step3.baseFontLabel">카드 글꼴</label>
-                    <select id="cardBaseFont" class="form-select">
-                      <option value="gothic" selected data-i18n="editor.font.gothic">기본 고딕 (추천)</option>
-                      <option value="serif" data-i18n="editor.font.serif">명조 (바탕체 느낌)</option>
-                      <option value="mono" data-i18n="editor.font.mono">타자기체 (영문·숫자 폭이 일정)</option>
-                    </select>
-                    <!-- 글꼴 안내: 모두 기기에 들어 있는 글꼴 (인터넷 없이도 표시) -->
-                    <p class="helper-text font-help" data-i18n="editor.step3.baseFontHelp">모든 글꼴은 기기에 들어 있는 글꼴이라 PC·폰 어디서나, 인터넷 없이도 보여요. 기기마다 모양은 조금 달라요. 타자기체는 영문·숫자에만 적용되고, 한글은 고딕으로 보여요.</p>
-                  </div>
-
-                  <div class="form-group">
-                    <label for="cardLineHeightNum" class="form-label"><span data-i18n="editor.step3.lineHeightLabel">줄 간격</span><span class="stepper-label-val"> <span id="cardLineHeightVal">1.5</span><span data-i18n="editor.step3.lineHeightUnit">배</span></span></label>
-                    <div class="slider-with-number" style="margin-top: 0.35rem;">
-                      <input type="range" id="cardLineHeight" min="1.0" max="3.0" step="0.1" value="1.5" class="form-range">
-                      <input type="number" id="cardLineHeightNum" min="1.0" max="3.0" step="0.1" value="1.5" class="num-input">
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="checkbox-list">
-                <label class="custom-checkbox">
-                  <input type="checkbox" id="showHrAnswer" checked>
-                  <span data-i18n-html="editor.step3.showHrHtml">뒷면에 구분선 넣기</span>
-                </label>
-                <label class="custom-checkbox">
-                  <input type="checkbox" id="keepFrontOnBack" checked>
-                  <span data-i18n-html="editor.step3.keepFrontHtml">뒷면 위쪽에 문제(앞면)도 보여주기</span>
-                </label>
-
-                <!-- 뒷면 상단 앞면 내용 상세 스타일 조절 -->
-                <div id="frontOnBackSettings" class="sub-setting-card" style="margin: 0.25rem 0 0.85rem 1.6rem; padding: 0.75rem 0.9rem; background: #f1f5f9; border-radius: var(--radius-sm); border: 1px solid #cbd5e1;">
-                  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem;">
-                    <label for="frontOnBackSizeNum" class="sub-label" style="font-size: 0.82rem; margin: 0; color: #1e293b;">
-                      <span data-i18n="editor.step3.frontOnBackSizeLabel">뒷면에 보이는 문제 글씨 크기</span><span class="stepper-label-val"> <strong id="frontOnBackSizeVal" style="color: var(--primary);">24px</strong></span>
-                    </label>
-                    <label class="custom-checkbox" style="font-size: 0.78rem; margin: 0; white-space: nowrap;">
-                      <input type="checkbox" id="syncFrontSizeWithF1" checked>
-                      <span data-i18n="editor.step3.syncFrontSize">1번째 필드 글씨 크기에 맞추기</span>
-                    </label>
-                  </div>
-                  <div class="slider-with-number">
-                    <input type="range" id="frontOnBackSize" min="10" max="80" value="24" class="form-range">
-                    <input type="number" id="frontOnBackSizeNum" min="10" max="80" value="24" class="num-input">
-                  </div>
-                  <div style="margin-top: 0.45rem;">
-                    <label class="custom-checkbox" style="font-size: 0.78rem; margin: 0;">
-                      <input type="checkbox" id="frontOnBackKeepStyle" checked>
-                      <span data-i18n="editor.step3.frontOnBackKeepStyle">1번째 필드와 같은 색·굵기로 보여주기 (끄면 연한 회색)</span>
-                    </label>
-                  </div>
-                </div>
-
-                <label class="custom-checkbox">
-                  <input type="checkbox" id="centerAlign" checked>
-                  <span data-i18n-html="editor.step3.centerAlignHtml">가운데 정렬</span>
-                </label>
-                <label class="custom-checkbox">
-                  <input type="checkbox" id="rtlForce">
-                  <span data-i18n-html="editor.step3.rtlForceHtml">오른쪽에서 왼쪽으로 쓰기 (아랍어·히브리어 등)</span>
-                </label>
-              </div>
-            </div>
-          </details>
+          <!-- 🎨 더 꾸미기 (공용 코어 모듈이 마운트) -->
+          <div id="decoPanelMount"></div>
         </div>
 
-        <!-- ③ 카드 서식 복사해서 Anki에 붙여넣기 (앞면 서식 → 뒷면 서식 → 스타일 순서) -->
-        <div class="card-section paste-helper" id="pasteHelper">
-          <div class="section-title">
-            <span class="step-num">3</span>
-            <h2 data-i18n="editor.paste.title">카드 서식 복사해서 Anki에 붙여넣기</h2>
-          </div>
-          <p class="section-desc" data-i18n="editor.paste.desc">Anki의 [카드 유형] 창을 열어 두고, 아래 ①②③을 차례로 복사해서 붙여넣으세요.</p>
-
-          <!-- [카드 유형] 창 여는 곳 (기기별 한 줄 안내) -->
-          <div class="paste-where">
-            <strong class="paste-where-title" data-i18n="editor.paste.whereTitle">🔎 [카드 유형] 창은 어디 있나요?</strong>
-            <ul class="paste-where-list">
-              <li data-i18n-html="editor.paste.wherePcHtml"><strong>💻 PC:</strong> [탐색] ➔ 카드 하나 선택 ➔ [카드...]</li>
-              <li data-i18n-html="editor.paste.whereDroidHtml"><strong>🤖 AnkiDroid:</strong> 카드 추가(+) 화면 맨 아래 [카드: Card 1]</li>
-              <li data-i18n-html="editor.paste.whereIosHtml"><strong>🍎 AnkiMobile:</strong> 공부 화면 [도구] ➔ Card Template</li>
-            </ul>
-            <a href="ankiGuide.html#templates" class="paste-guide-link" data-i18n="editor.paste.guideLink">📖 그림으로 자세히 보기 (Anki 가이드)</a>
-            <p class="paste-sync-tip" data-i18n-html="editor.paste.syncTipHtml">💡 <strong>PC에서 붙여넣고 동기화하면 폰에도 적용돼요.</strong></p>
-          </div>
-
-          <ol class="paste-steps">
-            <!-- ① 앞면 서식 -->
-            <li class="paste-step" id="pasteStepFront" data-step="front">
-              <div class="paste-step-head">
-                <span class="paste-step-num" aria-hidden="true">1</span>
-                <div class="paste-step-text">
-                  <strong class="paste-step-title" data-i18n="editor.paste.step1Title">앞면 서식</strong>
-                  <p class="paste-step-desc" data-i18n-html="editor.paste.step1Html">Anki [카드 유형] 창의 <strong>[앞면 서식]</strong> 칸 내용을 모두 지우고 붙여넣으세요.</p>
-                </div>
-              </div>
-              <div class="paste-step-actions">
-                <button type="button" class="btn-copy btn-copy-step" id="copyFrontBtn" data-i18n="editor.code.copyFront">📋 앞면 서식 복사</button>
-                <span class="paste-step-done" data-i18n="editor.paste.done">✓ 복사했어요</span>
-              </div>
-              <details class="paste-code">
-                <summary data-i18n="editor.paste.showCode">붙여넣을 내용 보기</summary>
-                <pre class="code-block"><code id="codeFrontText"></code></pre>
-              </details>
-            </li>
-
-            <!-- ② 뒷면 서식 -->
-            <li class="paste-step" id="pasteStepBack" data-step="back">
-              <div class="paste-step-head">
-                <span class="paste-step-num" aria-hidden="true">2</span>
-                <div class="paste-step-text">
-                  <strong class="paste-step-title" data-i18n="editor.paste.step2Title">뒷면 서식</strong>
-                  <p class="paste-step-desc" data-i18n-html="editor.paste.step2Html">Anki [카드 유형] 창의 <strong>[뒷면 서식]</strong> 칸 내용을 모두 지우고 붙여넣으세요.</p>
-                </div>
-              </div>
-              <div class="paste-step-actions">
-                <button type="button" class="btn-copy btn-copy-step" id="copyBackBtn" data-i18n="editor.code.copyBack">📋 뒷면 서식 복사</button>
-                <span class="paste-step-done" data-i18n="editor.paste.done">✓ 복사했어요</span>
-              </div>
-              <details class="paste-code">
-                <summary data-i18n="editor.paste.showCode">붙여넣을 내용 보기</summary>
-                <pre class="code-block"><code id="codeBackText"></code></pre>
-              </details>
-            </li>
-
-            <!-- ③ 스타일 -->
-            <li class="paste-step" id="pasteStepCss" data-step="css">
-              <div class="paste-step-head">
-                <span class="paste-step-num" aria-hidden="true">3</span>
-                <div class="paste-step-text">
-                  <strong class="paste-step-title" data-i18n="editor.paste.step3Title">스타일</strong>
-                  <p class="paste-step-desc" data-i18n-html="editor.paste.step3Html">Anki [카드 유형] 창의 <strong>[스타일]</strong> 칸 내용을 모두 지우고 붙여넣으세요.</p>
-                </div>
-              </div>
-              <div class="paste-step-actions">
-                <button type="button" class="btn-copy btn-copy-step" id="copyCssBtn" data-i18n="editor.code.copyCss">📋 스타일 복사</button>
-                <span class="paste-step-done" data-i18n="editor.paste.done">✓ 복사했어요</span>
-              </div>
-              <details class="paste-code">
-                <summary data-i18n="editor.paste.showCode">붙여넣을 내용 보기</summary>
-                <pre class="code-block"><code id="codeCssText"></code></pre>
-              </details>
-            </li>
-          </ol>
-
-          <p class="paste-all-done hidden" id="pasteAllDone" role="status" data-i18n="editor.paste.allDone">🎉 세 칸 모두 복사했어요! Anki에서 저장하면(PC는 창 닫기) 카드에 바로 적용돼요.</p>
-          <p class="paste-field-note" data-i18n="editor.paste.fieldNameNote">⚠️ Anki 노트의 필드 이름이 ②에서 적은 필드 이름과 똑같아야 해요 (영문 대소문자까지). 다르면 카드에 내용이 안 나와요.</p>
-        </div>
+        <!-- ③ 카드 서식 복사해서 Anki에 붙여넣기 (공용 코어 모듈이 마운트) -->
+        <div id="pasteHelperMount"></div>
 
         <!-- Mobile Floating Switch to Edit (서식예시 및 복사란 좌측 버튼) -->
         <button type="button" class="mobile-float-switch-btn left" id="btnFloatToEdit" data-i18n="editor.mobile.floatToEdit" data-i18n-attr="title:editor.mobile.floatToEditTitle" title="언어·필드 설정 화면으로 돌아가기">
@@ -834,20 +555,21 @@
   </div>
 
   <footer class="app-footer">
-    <p data-i18n="editor.footer">Study with Wanzi © 2026. Made for language learners.</p>
+    <p data-i18n="editor.footer">Mecha Wanzi © 2026. Made for language learners.</p>
   </footer>
 
   <!-- 파일을 고치면 아래 ?v= 값을 모든 페이지에서 함께 올려 주세요 (브라우저가 예전 파일을 쓰지 않게) -->
-  <script src="../assets/js/i18n.js?v=20261012k"></script>
-  <script src="../assets/i18n/ko/common.js?v=20261012k"></script>
-  <script src="../assets/i18n/ko/editor.js?v=20261012k"></script>
-  <script src="../assets/i18n/en/common.js?v=20261012k"></script>
-  <script src="../assets/i18n/en/editor.js?v=20261012k"></script>
-  <script src="../assets/i18n/zh/common.js?v=20261012k"></script>
-  <script src="../assets/i18n/zh/editor.js?v=20261012k"></script>
+  <script src="../assets/js/i18n.js?v=20261201b"></script>
+  <script src="../assets/i18n/ko/common.js?v=20261201b"></script>
+  <script src="../assets/i18n/ko/editor.js?v=20261201b"></script>
+  <script src="../assets/i18n/en/common.js?v=20261201b"></script>
+  <script src="../assets/i18n/en/editor.js?v=20261201b"></script>
+  <script src="../assets/i18n/zh/common.js?v=20261201b"></script>
+  <script src="../assets/i18n/zh/editor.js?v=20261201b"></script>
   <script src="../assets/js/languages.js?v=20261012k"></script>
   <script src="../assets/js/langCombobox.js?v=20261012k"></script>
-  <script src="../assets/js/app.js?v=20261021m"></script>
+  <script src="../assets/js/ankiCardCore.js?v=20261201a"></script>
+  <script src="../assets/js/app.js?v=20261201a"></script>
   <script src="../assets/js/include.js?v=20261016"></script>
 </body>
 </html>

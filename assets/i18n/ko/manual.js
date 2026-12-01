@@ -1,7 +1,7 @@
 // manual 페이지 문구 (한국어 · 기본 언어) — 사용 설명서: 도구 화면별 설명 + 자주 묻는 질문
 i18nRegister('ko', {
-  'manual.meta.title': '사용 설명서 - Study with Wanzi',
-  'manual.meta.description': '카드 서식 에디터와 AI 프롬프트 생성기를 화면별로 설명하고, 막혔을 때 볼 자주 묻는 질문을 모은 Study with Wanzi 사용 설명서',
+  'manual.meta.title': '사용 설명서 - Mecha Wanzi',
+  'manual.meta.description': '카드 서식 에디터와 AI 프롬프트 생성기를 화면별로 설명하고, 막혔을 때 볼 자주 묻는 질문을 모은 Mecha Wanzi 사용 설명서',
   'manual.header.title': '사용 설명서',
   'manual.header.subtitle': '도구별 화면 구성과 자주 묻는 질문을 정리해 두었습니다',
   'manual.hero.tag': '❓ 도구 사용법 · 자주 묻는 질문',

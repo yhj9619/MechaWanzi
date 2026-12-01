@@ -1,11 +1,11 @@
 // prompt 페이지 문구 (한국어 · 기본 언어)
 i18nRegister('ko', {
   // 문서 정보
-  'prompt.pageTitle': 'Anki AI 프롬프트 생성기 - Study with Wanzi',
+  'prompt.pageTitle': 'Anki AI 프롬프트 생성기 - Mecha Wanzi',
   'prompt.metaDescription': '외국어 텍스트나 주제로부터 원하는 난이도(HSK, JLPT, CEFR) 단어를 Anki용 CSV로 추출하는 AI 맞춤형 프롬프트 생성기',
 
   // 머리글
-  'prompt.header.backToHubTitle': 'Study with Wanzi 메인 메뉴로 이동',
+  'prompt.header.backToHubTitle': 'Mecha Wanzi 메인 메뉴로 이동',
   'prompt.header.title': 'Anki AI 프롬프트 생성기',
   'prompt.header.subtitle': 'AI에게 보낼 단어장 요청문을 만들고, AI 답변을 Anki용 파일로 바꿔 줍니다',
   'prompt.header.navEditor': '🎨 카드 서식 에디터',

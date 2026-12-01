@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title data-i18n="ottsub.pageTitle">OttSub 카드 서식 에디터</title>
+  <meta name="description" data-i18n-attr="content:ottsub.metaDescription" content="OttSub 확장프로그램으로 저장한 자막 단어장(.tsv) 전용 Anki 카드 서식 에디터">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=3">
+  <link rel="alternate icon" href="../favicon.ico?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261201a">
+  <link rel="stylesheet" href="../assets/css/editor.css?v=20261201a">
+  <link rel="stylesheet" href="../assets/css/ottSubEditor.css?v=20261201a">
+</head>
+<body>
+  <nav data-site-nav="ottsub"></nav>
+
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-group">
+        <span class="logo-icon">🎬</span>
+        <div>
+          <h1 class="logo-title" data-i18n="ottsub.pageTitle">OttSub 카드 서식 에디터</h1>
+          <p class="logo-subtitle" data-i18n="ottsub.header.subtitle">넷플릭스·유튜브 등에서 저장한 OttSub 단어장(.tsv)에 딱 맞는 카드 서식 만들기</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="saveStatusIndicator" class="save-status-badge" data-i18n="common.autoSaved" data-i18n-attr="title:common.autoSavedTitle" title="설정은 이 브라우저에 자동으로 저장돼요">✓ 자동 저장됨</span>
+        <button type="button" id="resetAllSettingsBtn" class="btn-outline-danger" data-i18n="common.resetAll" data-i18n-attr="title:common.resetAllTitle" title="모든 설정을 초기화해요">
+          🔄 설정 초기화
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="pc-notice" data-i18n-html="common.pcNotice">💻 카드 서식 붙여넣기와 단어장 가져오기는 <strong>PC에서</strong> 하는 걸 추천해요. 한 번 해 두면 동기화로 폰에도 그대로 적용되고, 폰에서는 복습만 하면 됩니다.</div>
+
+    <nav class="mobile-view-nav" id="mobileViewNav" data-i18n-attr="aria-label:editor.mobile.navAriaLabel" aria-label="모바일 화면 전환 탭">
+      <button type="button" class="mobile-nav-btn active" id="btnMobileEditTab" data-i18n="editor.mobile.editTab">⚙️ 1. 설정하기</button>
+      <button type="button" class="mobile-nav-btn" id="btnMobilePreviewTab" data-i18n="editor.mobile.previewTab">📱 2. 미리보기·복사</button>
+    </nav>
+
+    <div class="main-layout">
+
+      <!-- LEFT: OttSub Settings Panel -->
+      <section class="editor-panel" data-i18n-attr="aria-label:editor.panel.ariaLabel" aria-label="카드 서식 설정 패널">
+
+        <div class="panel-reset-row">
+          <button type="button" id="resetContentBtn" class="btn-group-reset" data-i18n="ottsub.resetContent" data-i18n-attr="title:ottsub.resetContentTitle" title="학습 언어와 OttSub 카드 구성만 초기화해요. 꾸미기는 그대로예요.">📝 OttSub 구성 초기화</button>
+        </div>
+
+        <!-- 1. 학습 언어 -->
+        <div class="card-section">
+          <div class="section-title">
+            <span class="step-num">1</span>
+            <h2 data-i18n="editor.step1.title">배우는 언어 고르기</h2>
+          </div>
+          <p class="section-desc" data-i18n="ottsub.step1.desc">영상 자막의 원어를 고르면 그 언어에 맞는 사전과 읽어주기 목소리가 자동으로 연결돼요.</p>
+
+          <div class="form-group">
+            <label for="langSearchInput" class="form-label" data-i18n="editor.step1.langLabel">학습 언어</label>
+            <div class="searchable-combobox" id="langSelectContainer">
+              <select id="languageSelect" class="visually-hidden" tabindex="-1" aria-hidden="true"></select>
+              <div class="combobox-input-wrapper">
+                <span class="combobox-search-icon">🔍</span>
+                <input
+                  type="text"
+                  id="langSearchInput"
+                  class="form-input combobox-input"
+                  data-i18n-attr="placeholder:combobox.placeholder"
+                  placeholder="언어 검색 (예: 스페인어, ㅅㅍㅇ, spanish, es...)"
+                  autocomplete="off"
+                  role="combobox"
+                  aria-expanded="false"
+                  aria-controls="langDropdownList"
+                  aria-autocomplete="list"
+                >
+                <button type="button" id="langClearBtn" class="combobox-clear-btn hidden" data-i18n-attr="title:combobox.clearTitle" title="검색어 지우기">&times;</button>
+                <button type="button" id="langToggleBtn" class="combobox-toggle-btn" data-i18n-attr="title:combobox.toggleTitle" title="언어 목록 펼치기/접기">▼</button>
+              </div>
+              <div id="langDropdownWrapper" class="combobox-dropdown hidden">
+                <div class="dropdown-header-info"><span id="filteredLangCount"></span></div>
+                <ul id="langDropdownList" class="dropdown-list" role="listbox"></ul>
+              </div>
+            </div>
+            <p class="dict-linked-info"><span data-i18n="editor.step1.dictLinkedLabel">🌐 연결된 외국어사전:</span> <span id="dictNameTag" class="dict-name-tag">네이버 중국어사전</span></p>
+            <span id="rtlNotice" class="notice-badge hidden" data-i18n="editor.step1.rtlNotice">오른쪽에서 왼쪽으로 쓰는 언어라서, 카드도 오른쪽에서 왼쪽으로 쓰도록 자동으로 맞췄어요.</span>
+          </div>
+        </div>
+
+        <!-- 2. OttSub 카드 구성 정하기 -->
+        <div class="card-section">
+          <div class="section-title">
+            <span class="step-num">2</span>
+            <h2 data-i18n="ottsub.step2.title">OttSub 카드 구성 정하기</h2>
+          </div>
+          <p class="section-desc" data-i18n="ottsub.step2.desc">OttSub 단어장 파일의 6개 칸 + 작품 태그에 맞춰 예문 박스, 단어 강조, 사전 뜻 접기, 학습 방향을 한 번에 정할 수 있어요. 글씨 크기·색은 오른쪽 미리보기 글자를 눌러 바로 바꾸세요.</p>
+
+          <!-- 학습 방향 -->
+          <div class="ott-sub-block" style="margin-top: 0;">
+            <div class="ott-sub-title" data-i18n="ottsub.mode.title">학습 방향 (앞면 문제 → 뒷면 정답)</div>
+            <div class="ott-mode-grid" id="ottStudyModeGroup" role="radiogroup" data-i18n-attr="aria-label:ottsub.mode.title">
+              <button type="button" class="ott-mode-btn active" data-mode="word_to_ko" aria-pressed="true">
+                <span class="ott-mode-title" data-i18n="ottsub.mode.wordToKo.title">단어 보고 뜻 맞히기</span>
+                <span class="ott-mode-desc" data-i18n="ottsub.mode.wordToKo.desc">앞면: 원어 단어 · 뒷면: 뜻 + 자막 예문</span>
+              </button>
+              <button type="button" class="ott-mode-btn" data-mode="context_to_ko" aria-pressed="false">
+                <span class="ott-mode-title" data-i18n="ottsub.mode.contextToKo.title">자막 문맥 보고 뜻 맞히기</span>
+                <span class="ott-mode-desc" data-i18n="ottsub.mode.contextToKo.desc">앞면: 단어 + 원문 자막 · 뒷면: 뜻 + 해석</span>
+              </button>
+              <button type="button" class="ott-mode-btn" data-mode="ko_to_word" aria-pressed="false">
+                <span class="ott-mode-title" data-i18n="ottsub.mode.koToWord.title">한국어 보고 원어 떠올리기</span>
+                <span class="ott-mode-desc" data-i18n="ottsub.mode.koToWord.desc">앞면: 한국어 뜻 · 뒷면: 원어 + 자막 예문</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 자막 예문 · 힌트 구성 -->
+          <div class="ott-sub-block">
+            <div class="ott-sub-title" data-i18n="ottsub.layout.title">자막 예문 · 힌트 구성</div>
+            <div class="ott-options-box">
+              <div class="ott-option-grid">
+                <div class="form-group">
+                  <label for="ottExampleBoxStyle" class="form-label" data-i18n="ottsub.layout.exampleBoxLabel">예문 자막 상자 모양</label>
+                  <select id="ottExampleBoxStyle" class="form-select small-select">
+                    <option value="card" selected data-i18n="ottsub.layout.exampleBoxCard">둥근 예문 박스 (추천)</option>
+                    <option value="quote" data-i18n="ottsub.layout.exampleBoxQuote">왼쪽 세로선 인용형</option>
+                    <option value="plain" data-i18n="ottsub.layout.exampleBoxPlain">깔끔한 여백 (박스 없음)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="ottFrontReadingMode" class="form-label" data-i18n="ottsub.layout.frontReadingLabel">앞면에 병음·발음기호 보이기</label>
+                  <select id="ottFrontReadingMode" class="form-select small-select">
+                    <option value="hide" selected data-i18n="ottsub.layout.visibilityHide">숨기기 (뒷면에서만)</option>
+                    <option value="hint" data-i18n="ottsub.layout.visibilityHint">눌러서 힌트로 보기</option>
+                    <option value="show" data-i18n="ottsub.layout.visibilityShow">바로 보여주기</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0;">
+                <label for="ottFrontSentenceMode" class="form-label" id="ottFrontSentenceModeLabel" data-i18n="ottsub.layout.frontSentenceLabel">앞면에 원문 자막 예문 보이기</label>
+                <select id="ottFrontSentenceMode" class="form-select small-select">
+                  <option value="hide" data-i18n="ottsub.layout.visibilityHide">숨기기 (뒷면에서만)</option>
+                  <option value="hint" selected data-i18n="ottsub.layout.visibilityHint">눌러서 힌트로 보기</option>
+                  <option value="show" data-i18n="ottsub.layout.visibilityShow">바로 보여주기</option>
+                </select>
+                <p class="ott-context-note hidden" id="ottFrontSentenceContextNote" data-i18n="ottsub.layout.frontSentenceContextHint">문맥 학습 방향에서는 앞면에 원문 자막 예문이 항상 보여요.</p>
+              </div>
+
+              <div class="ott-inline-row">
+                <label class="custom-checkbox">
+                  <input type="checkbox" id="ottHighlightWord" checked>
+                  <span data-i18n="ottsub.layout.highlightWord">자막 예문 속 단어 자동 강조</span>
+                </label>
+                <div class="ott-highlight-style-wrap" id="ottHighlightStyleWrap">
+                  <label for="ottHighlightStyle" data-i18n="ottsub.layout.highlightStyleLabel">강조 모양</label>
+                  <select id="ottHighlightStyle" class="form-select small-select">
+                    <option value="tint" selected data-i18n="ottsub.layout.highlightTint">은은한 형광펜</option>
+                    <option value="underline" data-i18n="ottsub.layout.highlightUnderline">밑줄 + 굵게</option>
+                    <option value="bold" data-i18n="ottsub.layout.highlightBold">강조색 + 굵게</option>
+                  </select>
+                </div>
+              </div>
+
+              <label class="custom-checkbox" style="margin-bottom: 0;">
+                <input type="checkbox" id="ottCollapseDict" checked>
+                <span data-i18n="ottsub.layout.collapseDict">긴 사전 뜻(Dictionary)은 접어두고 눌러서 펼치기</span>
+              </label>
+
+              <label class="custom-checkbox" style="margin-bottom: 0;">
+                <input type="checkbox" id="ottShowBadge" checked>
+                <span data-i18n="ottsub.layout.showBadge">카드 위에 시청 작품명 배지(🎬 작품명) 표시하기</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 사전 바로가기 · 읽어주기 -->
+          <div class="ott-sub-block">
+            <div class="ott-sub-title" data-i18n="ottsub.links.title">사전 바로가기 · 🔊 읽어주기</div>
+            <div class="ott-quick-links-box">
+              <div class="ott-quick-link-row">
+                <span class="ott-quick-link-name" data-i18n="ottsub.links.wordLabel">단어 (Word)</span>
+                <div class="ott-quick-link-toggles">
+                  <label class="mini-toggle mini-toggle-link" data-i18n-attr="title:editor.field.dictLinkTitle">
+                    <input type="checkbox" id="ottWordDictLink" checked>
+                    <span data-i18n="editor.field.dictLink">🌐 외국어사전</span>
+                  </label>
+                  <label class="mini-toggle mini-toggle-link" data-i18n-attr="title:editor.field.wikiLinkTitle">
+                    <input type="checkbox" id="ottWordWikiLink">
+                    <span class="wiki-dict-label" data-i18n="editor.field.wikiLink">📖 위키백과</span>
+                  </label>
+                  <label class="mini-toggle mini-toggle-tts" data-i18n-attr="title:editor.field.ttsTitle">
+                    <input type="checkbox" id="ottWordTts" checked>
+                    <span data-i18n="editor.field.tts">🔊 읽어주기</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="ott-quick-link-row">
+                <span class="ott-quick-link-name" data-i18n="ottsub.links.sentenceLabel">원문 예문 (Sentence_Original)</span>
+                <div class="ott-quick-link-toggles">
+                  <label class="mini-toggle mini-toggle-tts" data-i18n-attr="title:editor.field.ttsTitle">
+                    <input type="checkbox" id="ottSentTts" checked>
+                    <span data-i18n="editor.field.tts">🔊 읽어주기</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="ott-quick-link-row">
+                <span class="ott-quick-link-name" data-i18n="ottsub.links.koreanLabel">한국어 뜻 (Korean)</span>
+                <div class="ott-quick-link-toggles">
+                  <label class="mini-toggle mini-toggle-link" data-i18n-attr="title:editor.field.subDictLinkTitle">
+                    <input type="checkbox" id="ottKoreanSubDictLink">
+                    <span class="sub-dict-label" data-i18n="editor.field.subDictLink">📘 국어사전</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="tts-info-box hidden" id="ttsInfoBox">
+              <p class="tts-info-line" id="ttsInfoBody" data-i18n-html="editor.tts.shortHtml">🔊 읽어주기를 켰어요. 자동 재생 끄기 · 소리가 안 날 때 · 읽는 속도 → <a href="ankiManual.html#tts">사용 설명서</a></p>
+              <p class="tts-unsupported hidden" id="ttsUnsupportedNote" data-i18n="editor.tts.unsupported">이 언어는 기기에 읽어주는 목소리가 거의 없어서 🔊 읽어주기를 쓸 수 없어요.</p>
+            </div>
+          </div>
+
+          <!-- OttSub 6+1 칸 이름 및 예시 편집기 -->
+          <details class="advanced-settings ott-fields-details" id="ottFieldsDetails">
+            <summary><span data-i18n="ottsub.fields.summary">⚙️ 칸(필드) 이름 및 미리보기 예시 바꾸기 (기본값 그대로 써도 돼요)</span></summary>
+            <div class="advanced-body">
+              <p class="ott-fields-hint" data-i18n="ottsub.fields.hint">OttSub에서 받은 .tsv 파일을 Anki로 가져올 때 맞춘 칸 이름과 같아야 카드에 내용이 나와요.</p>
+              <div class="ott-fields-list" id="ottFieldsList">
+                <!-- 1열 Word -->
+                <div class="ott-field-row" data-ott-slot-row="word">
+                  <div class="ott-field-row-head">
+                    <span class="ott-col-badge" data-i18n="ottsub.slot.word">단어</span>
+                  </div>
+                  <div class="grid-2-col">
+                    <div class="form-group">
+                      <label for="ott_word_name" class="form-label" data-i18n="ottsub.fields.nameLabel">Anki 칸 이름</label>
+                      <input type="text" id="ott_word_name" class="form-input" value="Word">
+                      <span id="ott_word_warn" class="notice-badge field-name-warning hidden" role="alert"></span>
+                    </div>
+                    <div class="form-group">
+                      <label for="ott_word_sample" class="form-label" data-i18n="ottsub.fields.sampleLabel">미리보기 예시</label>
+                      <input type="text" id="ott_word_sample" class="form-input">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 2열 Reading -->
+                <div class="ott-field-row" data-ott-slot-row="reading">
+                  <div class="ott-field-row-head">
+                    <span class="ott-col-badge" data-i18n="ottsub.slot.reading">병음 · 발음기호</span>
+                  </div>
+                  <div class="grid-2-col">
+                    <div class="form-group">
+                      <label for="ott_reading_name" class="form-label" data-i18n="ottsub.fields.nameLabel">Anki 칸 이름</label>
+                      <input type="text" id="ott_reading_name" class="form-input" value="Reading">
+                      <span id="ott_reading_warn" class="notice-badge field-name-warning hidden" role="alert"></span>
+                    </div>
+                    <div class="form-group">
+                      <label for="ott_reading_sample" class="form-label" data-i18n="ottsub.fields.sampleLabel">미리보기 예시</label>
+                      <input type="text" id="ott_reading_sample" class="form-input">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3열 Korean -->
+                <div class="ott-field-row" data-ott-slot-row="korean">
+                  <div class="ott-field-row-head">
+                    <span class="ott-col-badge" data-i18n="ottsub.slot.korean">한국어 뜻</span>
+                  </div>
+                  <div class="grid-2-col">
+                    <div class="form-group">
+                      <label for="ott_korean_name" class="form-label" data-i18n="ottsub.fields.nameLabel">Anki 칸 이름</label>
+                      <input type="text" id="ott_korean_name" class="form-input" value="Korean">
+                      <span id="ott_korean_warn" class="notice-badge field-name-warning hidden" role="alert"></span>
+                    </div>
+                    <div class="form-group">
+                      <label for="ott_korean_sample" class="form-label" data-i18n="ottsub.fields.sampleLabel">미리보기 예시</label>
+                      <input type="text" id="ott_korean_sample" class="form-input">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4열 Dictionary -->
+                <div class="ott-field-row" data-ott-slot-row="dictionary">
+                  <div class="ott-field-row-head">
+                    <span class="ott-col-badge" data-i18n="ottsub.slot.dictionary">사전 뜻</span>
+                  </div>
+                  <div class="grid-2-col">
+                    <div class="form-group">
+                      <label for="ott_dictionary_name" class="form-label" data-i18n="ottsub.fields.nameLabel">Anki 칸 이름</label>
+                      <input type="text" id="ott_dictionary_name" class="form-input" value="Dictionary">
+                      <span id="ott_dictionary_warn" class="notice-badge field-name-warning hidden" role="alert"></span>
+                    </div>
+                    <div class="form-group">
+                      <label for="ott_dictionary_sample" class="form-label" data-i18n="ottsub.fields.sampleLabel">미리보기 예시</label>
+                      <input type="text" id="ott_dictionary_sample" class="form-input">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 5열 Sentence_Original -->
+                <div class="ott-field-row" data-ott-slot-row="sentenceOrig">
+                  <div class="ott-field-row-head">
+                    <span class="ott-col-badge" data-i18n="ottsub.slot.sentenceOrig">원문 자막 예문</span>
+                  </div>
+                  <div class="grid-2-col">
+                    <div class="form-group">
+                      <label for="ott_sentenceOrig_name" class="form-label" data-i18n="ottsub.fields.nameLabel">Anki 칸 이름</label>
+                      <input type="text" id="ott_sentenceOrig_name" class="form-input" value="Sentence_Original">
+                      <span id="ott_sentenceOrig_warn" class="notice-badge field-name-warning hidden" role="alert"></span>
+                    </div>
+                    <div class="form-group">
+                      <label for="ott_sentenceOrig_sample" class="form-label" data-i18n="ottsub.fields.sampleLabel">미리보기 예시</label>
+                      <input type="text" id="ott_sentenceOrig_sample" class="form-input">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 6열 Sentence_KO -->
+                <div class="ott-field-row" data-ott-slot-row="sentenceKo">
+                  <div class="ott-field-row-head">
+                    <span class="ott-col-badge" data-i18n="ottsub.slot.sentenceKo">한국어 자막 예문</span>
+                  </div>
+                  <div class="grid-2-col">
+                    <div class="form-group">
+                      <label for="ott_sentenceKo_name" class="form-label" data-i18n="ottsub.fields.nameLabel">Anki 칸 이름</label>
+                      <input type="text" id="ott_sentenceKo_name" class="form-input" value="Sentence_KO">
+                      <span id="ott_sentenceKo_warn" class="notice-badge field-name-warning hidden" role="alert"></span>
+                    </div>
+                    <div class="form-group">
+                      <label for="ott_sentenceKo_sample" class="form-label" data-i18n="ottsub.fields.sampleLabel">미리보기 예시</label>
+                      <input type="text" id="ott_sentenceKo_sample" class="form-input">
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 7열 Tags -->
+                <div class="ott-field-row">
+                  <div class="ott-field-row-head">
+                    <span class="ott-col-badge" data-i18n="ottsub.fields.tagsColLabel">7열 · 작품/언어 태그 (Tags)</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="ott_tags_sample" class="form-label" data-i18n="ottsub.fields.sampleLabel">미리보기 예시</label>
+                    <input type="text" id="ott_tags_sample" class="form-input">
+                    <p class="ott-tags-help" data-i18n="ottsub.fields.tagsSampleHelp">OttSub_작품명 태그가 있으면 카드 위에 🎬 배지로 표시돼요 (예: OttSub lang_zh OttSub_창란결)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- 고급 설정 (기본 접힘): 사전 주소 · 읽는 속도 -->
+        <details class="advanced-settings" id="editorAdvancedSettings">
+          <summary><span data-i18n="common.advanced.title">⚙️ 고급 설정</span> <span class="advanced-hint" data-i18n="common.advanced.hint">기본값 그대로 써도 괜찮아요</span></summary>
+          <div class="advanced-body">
+            <h3 class="advanced-group-title" data-i18n="editor.advanced.dictTitle">🔗 사전 아이콘</h3>
+            <div class="form-group">
+              <div class="label-with-action">
+                <label for="dictUrlInput" class="form-label" data-i18n="editor.step1.dictUrlLabel">사전 주소 (보통은 바꿀 필요 없어요)</label>
+                <button type="button" id="resetDictUrlBtn" class="btn-text" data-i18n="editor.step1.resetDefault" data-i18n-attr="title:editor.step1.resetDictUrlTitle" title="이 언어의 기본 사전 주소로 초기화">초기화</button>
+              </div>
+              <input type="url" id="dictUrlInput" class="form-input" placeholder="https://zh.dict.naver.com/#/search?query=">
+              <span id="dictUrlWarn" class="notice-badge hidden" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <div class="label-with-action">
+                <label for="subDictUrlInput" class="form-label" data-i18n="editor.step1.subDictLabel">보조 사전 주소 (한국어 뜻 / 단어 검색)</label>
+                <button type="button" id="resetSubDictUrlBtn" class="btn-text" data-i18n="editor.step1.resetDefault" data-i18n-attr="title:editor.step1.resetSubDictTitle" title="보조 사전의 기본 주소로 초기화">초기화</button>
+              </div>
+              <input type="url" id="subDictUrlInput" class="form-input" placeholder="https://ko.dict.naver.com/#/search?query=" value="https://ko.dict.naver.com/#/search?query=">
+              <span id="subDictUrlWarn" class="notice-badge hidden" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <div class="label-with-action">
+                <label for="wikiUrlInput" class="form-label" data-i18n="editor.step1.wikiUrlLabel">위키백과 주소</label>
+                <button type="button" id="resetWikiUrlBtn" class="btn-text" data-i18n="editor.step1.resetDefault" data-i18n-attr="title:editor.step1.resetWikiUrlTitle" title="위키백과의 기본 주소로 초기화">초기화</button>
+              </div>
+              <input type="url" id="wikiUrlInput" class="form-input" placeholder="https://ko.wikipedia.org/w/index.php?search=" value="https://ko.wikipedia.org/w/index.php?search=">
+              <span id="wikiUrlWarn" class="notice-badge hidden" role="alert"></span>
+            </div>
+
+            <div class="form-group inline-checkbox">
+              <label class="custom-checkbox">
+                <input type="checkbox" id="linkNewTab" checked>
+                <span data-i18n-html="editor.step1.newTabHtml">사전을 새 창으로 열기</span>
+              </label>
+            </div>
+
+            <div class="form-group inline-checkbox">
+              <label class="custom-checkbox">
+                <input type="checkbox" id="linkCleanQuery" checked>
+                <span data-i18n-html="editor.step1.cleanQueryHtml">검색어 깔끔하게: [ ]·( ) 안의 내용은 빼고, 뜻이 여러 개면 첫 번째 뜻만 검색 (예: [명사] 사과, 사과나무 ➔ 사과)</span>
+              </label>
+            </div>
+
+            <h3 class="advanced-group-title" data-i18n="editor.advanced.ttsTitle">🔊 읽어주기</h3>
+            <div class="tts-speed-row">
+              <label for="ttsSpeed" class="sub-label" data-i18n="editor.tts.speedLabel">읽는 속도</label>
+              <select id="ttsSpeed" class="form-select small-select">
+                <option value="1.0" selected data-i18n="editor.tts.speedNormal">보통</option>
+                <option value="0.8" data-i18n="editor.tts.speedSlow">조금 느리게</option>
+                <option value="0.6" data-i18n="editor.tts.speedSlower">느리게</option>
+              </select>
+              <button type="button" id="ttsSpeedPreviewBtn" class="btn-text tts-preview-btn" data-i18n="editor.tts.previewSpeed" data-i18n-attr="title:editor.tts.previewSpeedTitle" title="고른 속도로 예시 글자를 읽어 줘요 (이 브라우저의 목소리라 Anki 목소리와는 조금 달라요)">▶ 미리 듣기</button>
+            </div>
+            <p class="helper-text" data-i18n="editor.tts.speedHelp">🔊 읽어주기를 켠 필드의 예시 글자를 고른 속도로 읽어 줘요. 실제 Anki 목소리는 기기마다 조금 달라요.</p>
+          </div>
+        </details>
+
+        <div class="mobile-quick-action">
+          <button type="button" class="btn-primary-mobile" id="btnGoPreviewMobile" data-i18n="editor.mobile.goPreview">
+            📱 미리보기 보고 카드 서식 복사하러 가기 ➔
+          </button>
+        </div>
+
+        <button type="button" class="mobile-float-switch-btn right" id="btnFloatToPreview" data-i18n="editor.mobile.floatToPreview" data-i18n-attr="title:editor.mobile.floatToPreviewTitle" title="미리보기 &amp; 카드 서식 복사 화면으로 이동">
+          📱 미리보기 ➔
+        </button>
+
+      </section>
+
+      <!-- RIGHT: Live Preview, Shared Deco, & Shared Paste Helper -->
+      <section class="preview-panel" data-i18n-attr="aria-label:editor.preview.panelAriaLabel" aria-label="미리보기 및 카드 서식 복사 패널">
+
+        <div class="mobile-back-action">
+          <button type="button" class="btn-secondary-mobile" id="btnGoEditMobile" data-i18n="editor.mobile.goEdit">
+            ⚙️ ◀ 언어·필드 설정 다시 바꾸기
+          </button>
+          <a href="#pasteHelper" class="mobile-jump-link" id="btnJumpToPaste" data-i18n="editor.mobile.jumpToPaste">⬇️ ③ 카드 서식 복사로 바로 가기</a>
+        </div>
+
+        <div class="panel-reset-row">
+          <button type="button" id="resetDesignBtn" class="btn-group-reset" data-i18n="editor.deco.reset" data-i18n-attr="title:editor.deco.resetTitle" title="테마·배경·글꼴·글씨 크기와 색만 초기화해요. 학습 언어와 필드는 그대로예요.">🎨 꾸미기 초기화</button>
+        </div>
+
+        <div class="preview-container">
+          <div class="preview-header">
+            <div class="preview-mode-tabs">
+              <button type="button" class="mode-tab active" id="tabFrontPreview" data-i18n="editor.preview.tabFront">앞면 미리보기</button>
+              <button type="button" class="mode-tab" id="tabBackPreview" data-i18n="editor.preview.tabBack">뒷면 미리보기</button>
+            </div>
+            <div class="preview-actions">
+              <button type="button" id="flipCardBtn" class="btn-secondary btn-sm" data-i18n-attr="title:editor.preview.flipTitle" title="카드 뒤집기">
+                <span class="flip-icon">🔄</span>
+                <span class="flip-text" data-i18n="editor.preview.flip">뒤집기</span>
+              </button>
+              <button type="button" id="toggleDarkModeBtn" class="btn-icon" data-i18n-attr="title:editor.preview.darkModeToggleTitle" title="어두운 화면으로 미리보기">
+                🌙
+              </button>
+            </div>
+          </div>
+
+          <div class="anki-card-wrapper" id="ankiCardWrapper">
+            <div class="card-status-bar">
+              <span class="card-tag" data-i18n="editor.preview.cardTag">카드 미리보기</span>
+              <span id="currentCardSideBadge" class="side-badge" data-i18n="editor.preview.sideFront">앞면</span>
+            </div>
+            <div class="anki-card-content" id="liveCardRender"></div>
+          </div>
+          <p class="preview-hint" data-i18n="ottsub.preview.hint">💡 미리보기 카드의 글자를 누르면 아래에서 그 칸의 글씨 크기·색을 바꿀 수 있어요. 🌐·📘 아이콘을 누르면 실제 사전이 열려요.</p>
+          <p class="preview-hint hidden" id="previewTtsNote" data-i18n="editor.tts.deviceNote">🔊를 누르면 이 브라우저 목소리로 들어볼 수 있어요. 실제 Anki 목소리는 기기마다 달라요.</p>
+
+          <!-- 선택한 칸 스타일 편집 패널 -->
+          <div class="field-style-inspector" id="fieldStyleInspector">
+            <div class="inspector-header">
+              <span class="inspector-title"><span data-i18n="editor.inspector.title">🎨 글씨 꾸미기:</span> <strong id="inspectorFieldName">Word</strong></span>
+              <span id="inspectorHiddenNotice" class="inspector-notice hidden" data-i18n="editor.inspector.hiddenNotice">지금 보고 있는 면에는 안 보이는 필드예요</span>
+            </div>
+            <div class="inspector-field-chips" id="inspectorFieldChips" role="tablist" data-i18n-attr="aria-label:editor.inspector.chipsAriaLabel" aria-label="꾸밀 필드 고르기"></div>
+
+            <div class="style-controls-row">
+              <div class="control-item">
+                <label for="inspectorSizeNum" class="sub-label"><span data-i18n="editor.style.sizeLabel">글씨 크기</span><span class="stepper-label-val"> <span id="inspectorSizeVal">30</span>px</span></label>
+                <div class="slider-with-number">
+                  <input type="range" id="inspectorSize" min="10" max="80" value="30" class="form-range">
+                  <input type="number" id="inspectorSizeNum" min="10" max="80" value="30" class="num-input">
+                </div>
+              </div>
+
+              <div class="control-item">
+                <label for="inspectorWeight" class="sub-label" data-i18n="editor.style.weightLabel">글씨 굵기</label>
+                <select id="inspectorWeight" class="form-select small-select">
+                  <option value="normal" data-i18n="editor.style.weightNormal">보통</option>
+                  <option value="bold" selected data-i18n="editor.style.weightBold">굵게</option>
+                  <option value="600" data-i18n="editor.style.weight600">조금 굵게</option>
+                </select>
+              </div>
+
+              <div class="control-item">
+                <label for="inspectorFont" class="sub-label" data-i18n="editor.style.fontLabel">글꼴</label>
+                <select id="inspectorFont" class="form-select small-select">
+                  <option value="inherit" data-i18n="editor.font.inherit">(카드 글꼴 그대로)</option>
+                  <option value="gothic" data-i18n="editor.font.gothic">기본 고딕 (추천)</option>
+                  <option value="serif" data-i18n="editor.font.serif">명조 (바탕체 느낌)</option>
+                  <option value="mono" data-i18n="editor.font.mono">타자기체 (영문·숫자 폭이 일정)</option>
+                </select>
+              </div>
+
+              <div class="control-item">
+                <label for="inspectorColor" class="sub-label" data-i18n="editor.style.colorLabel">색상</label>
+                <div class="color-picker-group">
+                  <input type="color" id="inspectorColor" value="#1a73e8" class="form-color">
+                  <input type="text" id="inspectorColorText" value="#1a73e8" class="color-hex-input" maxlength="7">
+                </div>
+              </div>
+            </div>
+            <div class="preset-colors" id="inspectorPresets">
+              <span class="preset-label" data-i18n="editor.style.presetLabel">추천 색상:</span>
+              <button type="button" class="preset-dot" data-color="#202124" style="background:#202124;" data-i18n-attr="title:editor.color.darkGray" title="진한 회색"></button>
+              <button type="button" class="preset-dot" data-color="#5f6368" style="background:#5f6368;" data-i18n-attr="title:editor.color.muteGray" title="연한 회색"></button>
+              <button type="button" class="preset-dot" data-color="#1a73e8" style="background:#1a73e8;" data-i18n-attr="title:editor.color.googleBlue" title="파랑"></button>
+              <button type="button" class="preset-dot" data-color="#0d904f" style="background:#0d904f;" data-i18n-attr="title:editor.color.emerald" title="초록"></button>
+              <button type="button" class="preset-dot" data-color="#d93025" style="background:#d93025;" data-i18n-attr="title:editor.color.red" title="빨강"></button>
+              <button type="button" class="preset-dot" data-color="#e37400" style="background:#e37400;" data-i18n-attr="title:editor.color.orange" title="주황"></button>
+              <button type="button" class="preset-dot" data-color="#9334e6" style="background:#9334e6;" data-i18n-attr="title:editor.color.purple" title="보라"></button>
+            </div>
+          </div>
+
+          <!-- 🎨 더 꾸미기 (공용 코어 모듈이 마운트) -->
+          <div id="decoPanelMount"></div>
+        </div>
+
+        <!-- ③ 카드 서식 복사해서 Anki에 붙여넣기 (공용 코어 모듈이 마운트) -->
+        <div id="pasteHelperMount"></div>
+
+        <button type="button" class="mobile-float-switch-btn left" id="btnFloatToEdit" data-i18n="editor.mobile.floatToEdit" data-i18n-attr="title:editor.mobile.floatToEditTitle" title="언어·필드 설정 화면으로 돌아가기">
+          ◀ ⚙️ 설정
+        </button>
+
+      </section>
+    </div>
+  </main>
+
+  <div id="toastNotification" class="toast" role="status" aria-live="polite" data-i18n="editor.toast.copiedDefault">
+    복사되었습니다!
+  </div>
+
+  <footer class="app-footer">
+    <p data-i18n="editor.footer">Mecha Wanzi © 2026. Made for language learners.</p>
+  </footer>
+
+  <script src="../assets/js/i18n.js?v=20261201b"></script>
+  <script src="../assets/i18n/ko/common.js?v=20261201b"></script>
+  <script src="../assets/i18n/ko/editor.js?v=20261201b"></script>
+  <script src="../assets/i18n/ko/ottsub.js?v=20261201a"></script>
+  <script src="../assets/i18n/en/common.js?v=20261201b"></script>
+  <script src="../assets/i18n/en/editor.js?v=20261201b"></script>
+  <script src="../assets/i18n/en/ottsub.js?v=20261201a"></script>
+  <script src="../assets/i18n/zh/common.js?v=20261201b"></script>
+  <script src="../assets/i18n/zh/editor.js?v=20261201b"></script>
+  <script src="../assets/i18n/zh/ottsub.js?v=20261201a"></script>
+  <script src="../assets/js/languages.js?v=20261012k"></script>
+  <script src="../assets/js/langCombobox.js?v=20261012k"></script>
+  <script src="../assets/js/ankiCardCore.js?v=20261201a"></script>
+  <script src="../assets/js/ottSubEditor.js?v=20261201a"></script>
+  <script src="../assets/js/include.js?v=20261016"></script>
+</body>
+</html>

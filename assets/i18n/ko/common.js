@@ -1,8 +1,8 @@
 // 공용 문구 (한국어 · 기본 언어)
 (window.i18nRegister || function (l, d) { (window.__i18n_queue = window.__i18n_queue || []).push([l, d]); })('ko', {
   'common.uiLanguage': '화면 언어',
-  'common.backToHub': '◀ Study with Wanzi',
-  'common.backToHubTitle': 'Study with Wanzi 메인 메뉴로 돌아가기',
+  'common.backToHub': '◀ Mecha Wanzi',
+  'common.backToHubTitle': 'Mecha Wanzi 메인 메뉴로 돌아가기',
   'common.navAnkiHome': '🃏 Anki 도구',
   'common.navAnkiHomeTitle': 'Anki 단어 학습 도구 메뉴 열기',
   'common.navAnkiHubItem': '🏠 Anki 도구 홈 (모아보기)',
@@ -10,6 +10,8 @@
   'common.navGuideTitle': 'Anki 가이드로 이동 (설치부터 복습까지 4단계)',
   'common.navEditor': '🎨 카드 서식 에디터',
   'common.navEditorTitle': 'Anki 카드 서식 에디터로 이동',
+  'common.navOttSub': '🎬 OttSub 카드 에디터',
+  'common.navOttSubTitle': 'OttSub 자막 단어장 전용 Anki 카드 서식 에디터로 이동',
   'common.navPrompt': '🤖 AI 프롬프트 생성기',
   'common.navPromptTitle': 'Anki AI 프롬프트 생성기로 이동',
   'common.navManual': '❓ 사용 설명서',
@@ -33,7 +35,7 @@
   'common.resetDone': '기본값 초기화 완료',
   'common.copied': '{label} 클립보드에 복사되었습니다!',
   'common.copyFailed': '복사에 실패했습니다. 수동으로 드래그하여 복사해주세요.',
-  'common.footer': 'Study with Wanzi © 2026. Made with care for language learners.',
+  'common.footer': 'Mecha Wanzi © 2026. Made with care for language learners.',
 
   // 언어 검색 콤보박스
   'combobox.placeholder': '언어 검색 (예: 스페인어, ㅅㅍㅇ, spanish, es...)',

@@ -1,5 +1,5 @@
 /**
- * Study with Wanzi - 말하기 시험 실전 연습기 (Speaking Mock Test Simulator)
+ * Mecha Wanzi - 말하기 시험 실전 연습기 (Speaking Mock Test Simulator)
  * Zero dependency / Web Speech API (TTS) / Web Audio API (비프 알림음)
  */
 
@@ -2427,10 +2427,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const TARGET_LANG_META = {
-    ko: { code: 'ko', flag: '🇰🇷', name: '한국어', shortName: '한국어', defaultBcp: 'ko-KR', testPhrase: '안녕하세요! 완쯔 스피킹 한국어 음성입니다.' },
-    en: { code: 'en', flag: '🇺🇸', name: '영어 (미국 표준)', shortName: '영어', defaultBcp: 'en-US', testPhrase: 'Hello! This is Wanzi Speaking in English.' },
-    zh: { code: 'zh', flag: '🇨🇳', name: '중국어 (보통화)', shortName: '중국어', defaultBcp: 'zh-CN', testPhrase: '你好！这是丸子口语中文语音测试。' },
-    ja: { code: 'ja', flag: '🇯🇵', name: '일본어 (한자 통합)', shortName: '일본어', defaultBcp: 'ja-JP', testPhrase: 'こんにちは！ワンズ(丸子)スピーキング日本語音声です。' },
+    ko: { code: 'ko', flag: '🇰🇷', name: '한국어', shortName: '한국어', defaultBcp: 'ko-KR', testPhrase: '안녕하세요! 메카완쯔 스피킹 한국어 음성입니다.' },
+    en: { code: 'en', flag: '🇺🇸', name: '영어 (미국 표준)', shortName: '영어', defaultBcp: 'en-US', testPhrase: 'Hello! This is Mecha Wanzi Speaking in English.' },
+    zh: { code: 'zh', flag: '🇨🇳', name: '중국어 (보통화)', shortName: '중국어', defaultBcp: 'zh-CN', testPhrase: '你好！这是机甲丸子口语中文语音测试。' },
+    ja: { code: 'ja', flag: '🇯🇵', name: '일본어 (한자 통합)', shortName: '일본어', defaultBcp: 'ja-JP', testPhrase: 'こんにちは！メカワンズ(丸子)スピーキング日本語音声です。' },
     fr: { code: 'fr', flag: '🇫🇷', name: '프랑스어 (Français)', shortName: '프랑스어', defaultBcp: 'fr-FR', testPhrase: 'Bonjour ! Ceci est le test vocal en français.' },
     es: { code: 'es', flag: '🇪🇸', name: '스페인어 (Español)', shortName: '스페인어', defaultBcp: 'es-ES', testPhrase: '¡Hola! Esta es una prueba de voz en español.' },
     de: { code: 'de', flag: '🇩🇪', name: '독일어 (Deutsch)', shortName: '독일어', defaultBcp: 'de-DE', testPhrase: 'Hallo! Dies ist ein Sprachtest auf Deutsch.' },
@@ -4008,7 +4008,7 @@ document.addEventListener('DOMContentLoaded', () => {
         speakText('안녕하세요! Hello! 你好，这是语言自动识别测试。');
       } else {
         const targetPhrase = (TARGET_LANG_META[targetLang] && TARGET_LANG_META[targetLang].testPhrase) || 'Hello!';
-        speakText(`안녕하세요, 완쯔 스피킹입니다! ${targetPhrase}`);
+        speakText(`안녕하세요, 메카완쯔 스피킹입니다! ${targetPhrase}`);
       }
     });
   }
@@ -7001,7 +7001,7 @@ document.addEventListener('DOMContentLoaded', () => {
     shadowTestVoiceBtn.addEventListener('click', () => {
       const targetLang = state.autoTargetLang || 'en';
       const targetPhrase = (TARGET_LANG_META[targetLang] && TARGET_LANG_META[targetLang].testPhrase) || 'Hello!';
-      speakText(`안녕하세요, 완쯔 쉐도잉 스튜디오입니다! ${targetPhrase}`, null, shadowState.rate);
+      speakText(`안녕하세요, 메카완쯔 쉐도잉 스튜디오입니다! ${targetPhrase}`, null, shadowState.rate);
     });
   }
 

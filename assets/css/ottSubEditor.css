@@ -1,0 +1,396 @@
+/* =======================================
+   OttSub 카드 서식 에디터 전용 스타일
+   (style.css, editor.css 다음에 불러옴)
+   ======================================= */
+
+.ott-sub-block {
+  margin-top: 1.15rem;
+}
+
+.ott-sub-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.55rem;
+}
+
+/* 학습 방향 3종 선택 카드 */
+.ott-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.ott-mode-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-color);
+  background: #ffffff;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  font-family: inherit;
+}
+
+.ott-mode-btn:hover {
+  border-color: #93c5fd;
+  background: #f8fafc;
+}
+
+.ott-mode-btn.active {
+  border-color: var(--primary);
+  background: #eff6ff;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.12);
+}
+
+.ott-mode-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.ott-mode-btn.active .ott-mode-title {
+  color: var(--primary);
+}
+
+.ott-mode-desc {
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+/* 예문·힌트 옵션 상자 */
+.ott-options-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ott-option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.ott-option-grid .form-group {
+  margin-bottom: 0;
+}
+
+.ott-inline-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+}
+
+.ott-inline-row .custom-checkbox {
+  margin-bottom: 0;
+}
+
+.ott-highlight-style-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.ott-highlight-style-wrap .small-select {
+  width: auto;
+  min-width: 8.5rem;
+}
+
+.ott-context-note {
+  margin: 0.25rem 0 0;
+  font-size: 0.75rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* 빠른 사전 · 읽어주기 토글 목록 */
+.ott-quick-links-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.9rem;
+}
+
+.ott-quick-link-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+  padding: 0.25rem 0;
+}
+
+.ott-quick-link-row + .ott-quick-link-row {
+  border-top: 1px solid #f1f5f9;
+  padding-top: 0.55rem;
+}
+
+.ott-quick-link-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.ott-quick-link-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* 접이식 칸(필드) 이름 & 예시 편집기 */
+.ott-fields-details {
+  margin-top: 1rem;
+}
+
+.ott-fields-hint {
+  margin: 0.65rem 0 0.8rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.ott-fields-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ott-field-row {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.85rem;
+}
+
+.ott-field-row.is-selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.12);
+}
+
+.ott-field-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.ott-col-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1e293b;
+  background: #f1f5f9;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+}
+
+.ott-field-row .grid-2-col {
+  gap: 0.65rem;
+}
+
+.ott-field-row .form-group {
+  margin-bottom: 0;
+}
+
+.ott-tags-help {
+  margin: 0.35rem 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* TSV 매핑 안내 (붙여넣기 도우미 하단) */
+.ott-tsv-guide {
+  margin-top: 0.85rem;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-md);
+  background: #f8fafc;
+  padding: 0.65rem 0.85rem;
+}
+
+.ott-tsv-guide > summary {
+  cursor: pointer;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ott-tsv-desc {
+  margin: 0.6rem 0;
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.ott-tsv-table-wrap {
+  overflow-x: auto;
+}
+
+.ott-tsv-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-sm);
+}
+
+.ott-tsv-table th,
+.ott-tsv-table td {
+  padding: 0.42rem 0.55rem;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ott-tsv-table th {
+  background: #f1f5f9;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.ott-tsv-table td code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  background: #f1f5f9;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  color: #0f172a;
+}
+
+/* =======================================
+   미리보기 카드 안 OttSub 전용 요소 스타일
+   ======================================= */
+#liveCardRender [data-ott-slot] {
+  cursor: pointer;
+  border-radius: 6px;
+  transition: outline-color 0.15s ease, background-color 0.15s ease;
+}
+
+#liveCardRender [data-ott-slot].is-selected {
+  outline: 2px dashed rgba(26, 115, 232, 0.75);
+  outline-offset: 4px;
+}
+
+#liveCardRender .ott-show-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+  letter-spacing: 0.01em;
+}
+
+#liveCardRender .ott-word-group {
+  margin-bottom: 10px;
+}
+
+#liveCardRender .ott-word-block {
+  margin-bottom: 4px;
+}
+
+#liveCardRender .ott-reading {
+  margin-top: 2px;
+  margin-bottom: 8px;
+}
+
+#liveCardRender .ott-korean {
+  margin-bottom: 8px;
+}
+
+#liveCardRender .ott-example-box {
+  margin: 12px auto;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#liveCardRender .ott-example-box.is-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+}
+
+#liveCardRender .ott-example-box.is-quote {
+  padding: 8px 12px;
+  text-align: left;
+}
+
+#liveCardRender .ott-example-box.is-plain {
+  padding: 6px 4px;
+}
+
+#liveCardRender .ott-sent-orig {
+  margin-bottom: 4px;
+}
+
+#liveCardRender .ott-sent-ko {
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+#liveCardRender .ott-hint-details,
+#liveCardRender .ott-dict-details {
+  margin: 8px auto;
+}
+
+#liveCardRender .ott-hint-details > summary,
+#liveCardRender .ott-dict-details > summary {
+  display: inline-block;
+  list-style: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  user-select: none;
+}
+
+#liveCardRender .ott-hint-details > summary::-webkit-details-marker,
+#liveCardRender .ott-dict-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+#liveCardRender .ott-dict-body {
+  margin-top: 8px;
+}
+
+@media (max-width: 640px) {
+  .ott-mode-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ott-option-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ott-field-row .grid-2-col {
+    grid-template-columns: 1fr;
+  }
+
+  .ott-highlight-style-wrap {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

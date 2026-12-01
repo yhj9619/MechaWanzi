@@ -356,5 +356,5 @@ i18nRegister('zh', {
   'editor.confirm.resetAll': '确定要把卡片模板编辑器的所有设置（学习语言·字段·装饰）恢复到初始状态吗？\n\n（※ AI 提示词生成器等其他工具的设置不受影响。）',
   'editor.confirm.resetContent': '确定要把学习语言和字段恢复到初始状态（英语，3 个字段）吗？\n\n字段名称·示例·正面/背面·词典图标·朗读以及词典地址设置都会恢复初始。主题·字体·文字大小和颜色等装饰保持不变。',
   'editor.confirm.resetDesign': '确定要把装饰恢复到初始状态吗？\n\n主题·背景·卡片字体·行距·朗读速度以及各字段的文字大小·颜色·粗细都会恢复初始。学习语言和字段名称·示例保持不变。',
-  'editor.footer': 'Study with Wanzi © 2026. Made for language learners.',
+  'editor.footer': 'Mecha Wanzi © 2026. Made for language learners.',
 });

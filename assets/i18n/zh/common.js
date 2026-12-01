@@ -1,8 +1,8 @@
 // 공용 문구 (중국어 · 간체)
 (window.i18nRegister || function (l, d) { (window.__i18n_queue = window.__i18n_queue || []).push([l, d]); })('zh', {
   'common.uiLanguage': '界面语言',
-  'common.backToHub': '◀ Study with Wanzi',
-  'common.backToHubTitle': '返回 Study with Wanzi 主菜单',
+  'common.backToHub': '◀ Mecha Wanzi',
+  'common.backToHubTitle': '返回 Mecha Wanzi 主菜单',
   'common.navAnkiHome': '🃏 Anki 工具',
   'common.navAnkiHomeTitle': '打开 Anki 单词学习工具菜单',
   'common.navAnkiHubItem': '🏠 Anki 工具主页',
@@ -10,6 +10,8 @@
   'common.navGuideTitle': '前往 Anki 指南（从安装到复习的 4 个步骤）',
   'common.navEditor': '🎨 卡片模板编辑器',
   'common.navEditorTitle': '前往 Anki 卡片模板编辑器',
+  'common.navOttSub': '🎬 OttSub 卡片编辑器',
+  'common.navOttSubTitle': '前往 OttSub 字幕单词本专用 Anki 卡片编辑器',
   'common.navPrompt': '🤖 AI 提示词生成器',
   'common.navPromptTitle': '前往 Anki AI 提示词生成器',
   'common.navManual': '❓ 使用说明',
@@ -33,7 +35,7 @@
   'common.resetDone': '已恢复默认设置',
   'common.copied': '{label}已复制到剪贴板！',
   'common.copyFailed': '复制失败，请手动选中文字后复制。',
-  'common.footer': 'Study with Wanzi © 2026. Made with care for language learners.',
+  'common.footer': 'Mecha Wanzi © 2026. Made with care for language learners.',
 
   // 언어 검색 콤보박스
   'combobox.placeholder': '搜索语言（例如：西班牙语、spanish、es…）',

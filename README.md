@@ -1,25 +1,25 @@
-# 🌄 Study with Wanzi - 다국어 Anki & 말하기 시험 학습 도구 모음
+# 🤖 Mecha Wanzi - 다국어 Anki & 말하기 시험 학습 도구 모음
 
 > **"누구나 쉽게 쓰는 나만의 Anki 단어장 & 말하기 시험(OPIc·토스·면접) 실전 훈련소"**  
 > 비개발자도 10분 만에 끝내는 Anki 카드 서식·AI 단어장 생성부터, 답변 스크립트 쉐도잉 스튜디오와 실전 면접 시뮬레이터까지 — 별도 설치나 회원가입 없이 브라우저에서 바로 사용하는 무료 어학 학습 웹 툴킷입니다.
 
-[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Live_Demo-success?logo=github)](https://wanzi-study.github.io/studyWithWanzi/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Live_Demo-success?logo=github)](https://yhj9619.github.io/MechaWanzi/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Zero Dependency](https://img.shields.io/badge/Zero-Dependency-orange.svg)](#-기술-스택-및-설계-철학)
 [![i18n Supported](https://img.shields.io/badge/i18n-KO%20%7C%20EN%20%7C%20ZH-purple.svg)](#-다국어-i18n-지원)
 
 ---
 
-## 📖 프로젝트 배경 (Why Study with Wanzi?)
+## 📖 프로젝트 배경 (Why Mecha Wanzi?)
 
-**Study with Wanzi**는 외국어 학습자들이 겪는 번거로움을 줄이고 오직 공부에만 집중할 수 있도록 돕기 위해 시작되었습니다. 사이트 전반의 모든 화면과 문구는 **비개발자도 설명서 없이 직관적으로 다룰 수 있는 친절한 UX**를 지향합니다.
+**Mecha Wanzi(메카완쯔)**는 외국어 학습자들이 겪는 번거로움을 줄이고 오직 공부에만 집중할 수 있도록 돕기 위해 시작되었습니다. 사이트 전반의 모든 화면과 문구는 **비개발자도 설명서 없이 직관적으로 다룰 수 있는 친절한 UX**를 지향합니다.
 
 1. **🃏 Anki(안키) 단어 학습 도구 — 비개발자에게 불친절한 조작 방식 해결**
    * Anki는 세계 최고의 간격 반복(SRS) 암기 앱이지만, 카드를 꾸미려면 HTML/CSS와 `{{Field}}` 문법을 직접 다뤄야 하고 CSV 파일을 가져올 때 UTF-8 인코딩이나 칸 구분 문제로 글자가 깨지는 등 비개발자에게 진입 장벽이 높습니다.
-   * Study with Wanzi는 코딩 없이 버튼 몇 번으로 사전 링크·TTS가 달린 카드를 꾸미고, AI 답변을 Anki용 CSV 파일로 즉시 변환해 줍니다.
+   * Mecha Wanzi는 코딩 없이 버튼 몇 번으로 사전 링크·TTS가 달린 카드를 꾸미고, AI 답변을 Anki용 CSV 파일로 즉시 변환해 줍니다.
 2. **🎙️ 말하기 시험 연습 도구 — 스크립트 체화부터 실전 모의면접까지 올인원 대비**
    * OPIc, 토익스피킹, HSKK, 관광통역안내사 면접 등을 독학할 때는 내가 쓴 답변 스크립트가 제한 시간(60초·90초·120초)에 맞는지 확인하며 입에 붙이는 **쉐도잉 훈련**과, 실제 시험장처럼 무작위 질문을 듣고 제한 시간 안에 대답해 보는 **실전 시뮬레이션**이 모두 필요합니다.
-   * Study with Wanzi는 유료 앱이나 외부 API 없이 브라우저 내장 음성 합성(TTS)과 녹음 기능만으로 스크립트 훈련과 실전 모의고사를 한곳에서 제공합니다.
+   * Mecha Wanzi는 유료 앱이나 외부 API 없이 브라우저 내장 음성 합성(TTS)과 녹음 기능만으로 스크립트 훈련과 실전 모의고사를 한곳에서 제공합니다.
 
 ---
 
@@ -90,7 +90,7 @@ flowchart LR
 ## 📁 프로젝트 폴더 구조
 
 ```text
-studyWithWanzi/
+MechaWanzi/
 ├── index.html                        # 루트 메인 허브 (Anki 도구 & 말하기 도구 2대 기둥 포털)
 ├── ankiEditor.html                   # 루트 호환용 리다이렉트 스텁 (→ anki/ankiEditor.html)
 ├── ankiPrompt.html                   # 루트 호환용 리다이렉트 스텁 (→ anki/ankiPrompt.html)
@@ -143,7 +143,7 @@ studyWithWanzi/
 1. **로컬 실행 (VS Code Live Server / Python HTTP 서버)**
    * 터미널에서 `python -m http.server 8000` 실행 후 `http://localhost:8000` 접속 (또는 `index.html` 직접 열기)
 2. **온라인 웹 접속 (GitHub Pages)**
-   * [https://wanzi-study.github.io/studyWithWanzi/](https://wanzi-study.github.io/studyWithWanzi/)
+   * [https://yhj9619.github.io/MechaWanzi/](https://yhj9619.github.io/MechaWanzi/)
 
 ---
 
@@ -154,4 +154,4 @@ studyWithWanzi/
 ## 📄 라이선스
 
 이 프로젝트는 [MIT License](LICENSE)에 따라 자유롭게 사용 및 수정할 수 있습니다.  
-Made with care for language learners. © 2026 Study with Wanzi.
+Made with care for language learners. © 2026 Mecha Wanzi.

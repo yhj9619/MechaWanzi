@@ -1,89 +1,92 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <!-- Background Gradient: Traditional Deep Indigo & Teal Sky -->
-    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="65%" stop-color="#1e3a5f"/>
-      <stop offset="100%" stop-color="#0f3b4c"/>
+    <!-- Deep Indigo / Navy Squircle Background -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
     </linearGradient>
 
-    <!-- Sun Gradient (Crimson Red) -->
-    <radialGradient id="sunGrad" cx="40%" cy="40%" r="60%">
-      <stop offset="0%" stop-color="#f87171"/>
-      <stop offset="85%" stop-color="#dc2626"/>
-      <stop offset="100%" stop-color="#991b1b"/>
-    </radialGradient>
-
-    <!-- Moon Gradient (Pure Silver / Jade) -->
-    <radialGradient id="moonGrad" cx="35%" cy="35%" r="65%">
+    <!-- Soft Pearl-White Round Head -->
+    <linearGradient id="headGrad" x1="20%" y1="0%" x2="80%" y2="100%">
       <stop offset="0%" stop-color="#ffffff"/>
-      <stop offset="75%" stop-color="#e2e8f0"/>
+      <stop offset="70%" stop-color="#f1f5f9"/>
       <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+
+    <!-- Sky-Cyan Ear Pods & Neck Collar -->
+    <linearGradient id="podGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+
+    <!-- Visor Screen -->
+    <linearGradient id="visorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+
+    <!-- Glowing Cyan Eyes -->
+    <radialGradient id="eyeGrad" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#a5f3fc"/>
+      <stop offset="65%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
     </radialGradient>
 
-    <!-- Center Mountain Gradient (Royal Emerald Indigo) -->
-    <linearGradient id="peakCenter" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#14b8a6"/>
-      <stop offset="40%" stop-color="#0f766e"/>
-      <stop offset="100%" stop-color="#115e59"/>
-    </linearGradient>
+    <!-- Glowing Antenna Tip -->
+    <radialGradient id="antGrad" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="55%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </radialGradient>
 
-    <!-- Inner Mountains Gradient (Deep Azure) -->
-    <linearGradient id="peakInner" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="50%" stop-color="#0284c7"/>
-      <stop offset="100%" stop-color="#0369a1"/>
-    </linearGradient>
-
-    <!-- Outer Mountains Gradient (Deep Indigo) -->
-    <linearGradient id="peakOuter" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#60a5fa"/>
-      <stop offset="60%" stop-color="#2563eb"/>
-      <stop offset="100%" stop-color="#1d4ed8"/>
-    </linearGradient>
-
-    <!-- Soft Drop Shadow -->
-    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#000000" flood-opacity="0.35"/>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#020617" flood-opacity="0.38"/>
     </filter>
   </defs>
 
   <!-- Background Squircle -->
-  <rect width="64" height="64" rx="16" fill="url(#skyGrad)"/>
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1.5"/>
+  <rect width="64" height="64" rx="16" fill="url(#bgGrad)"/>
+  <rect x="1.2" y="1.2" width="61.6" height="61.6" rx="15" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.4"/>
 
-  <!-- Celestial Bodies: Moon (Left) & Sun (Right) -->
-  <g filter="url(#softGlow)">
-    <!-- White Moon (월 - 陰) -->
-    <circle cx="17" cy="18" r="6.5" fill="url(#moonGrad)"/>
-    <circle cx="17" cy="18" r="6.5" fill="none" stroke="#f1f5f9" stroke-width="0.8" opacity="0.6"/>
+  <!-- Subtle Neck Collar -->
+  <rect x="23" y="50" width="18" height="8" rx="4" fill="url(#podGrad)"/>
 
-    <!-- Red Sun (일 - 陽) -->
-    <circle cx="47" cy="18" r="6.5" fill="url(#sunGrad)"/>
-    <circle cx="47" cy="18" r="6.5" fill="none" stroke="#fecaca" stroke-width="0.8" opacity="0.6"/>
+  <!-- Cute Round Antenna -->
+  <line x1="32" y1="18" x2="32" y2="11.5" stroke="#cbd5e1" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="32" cy="9.5" r="4.2" fill="url(#antGrad)" filter="url(#drop)"/>
+  <circle cx="30.7" cy="8.2" r="1.3" fill="#ffffff" opacity="0.9"/>
+
+  <!-- Left & Right Ear Pods -->
+  <g filter="url(#drop)">
+    <rect x="6.5" y="29" width="8.5" height="14" rx="4.25" fill="url(#podGrad)"/>
+    <rect x="49" y="29" width="8.5" height="14" rx="4.25" fill="url(#podGrad)"/>
   </g>
 
-  <!-- Five Peaks (오봉: 일월오봉도) -->
-  <g filter="url(#softGlow)">
-    <!-- Outer Left Peak (1) -->
-    <path d="M2 55 L11 36 Q13 33 15 36 L24 55 Z" fill="url(#peakOuter)"/>
-
-    <!-- Outer Right Peak (5) -->
-    <path d="M40 55 L49 36 Q51 33 53 36 L62 55 Z" fill="url(#peakOuter)"/>
-
-    <!-- Inner Left Peak (2) -->
-    <path d="M8 55 L20 27 Q22 24 24 27 L36 55 Z" fill="url(#peakInner)"/>
-
-    <!-- Inner Right Peak (4) -->
-    <path d="M28 55 L40 27 Q42 24 44 27 L56 55 Z" fill="url(#peakInner)"/>
-
-    <!-- Center Main Peak (3 - Highest) -->
-    <path d="M18 55 L30 20 Q32 17 34 20 L46 55 Z" fill="url(#peakCenter)"/>
-    <!-- Center Peak Ridge Line -->
-    <line x1="32" y1="19" x2="32" y2="55" stroke="rgba(255, 255, 255, 0.25)" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Plump Round Robot Head -->
+  <g filter="url(#drop)">
+    <rect x="11.5" y="16.5" width="41" height="36" rx="18" fill="url(#headGrad)"/>
+    <!-- Soft Forehead Gloss -->
+    <ellipse cx="32" cy="21" rx="11" ry="2.6" fill="#ffffff" opacity="0.75"/>
   </g>
 
-  <!-- Traditional Golden Waves at the Base (파도/물결) -->
-  <path d="M4 54 C10 51, 16 57, 22 54 C28 51, 34 57, 40 54 C46 51, 52 57, 60 54" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M7 57 C13 54, 19 60, 25 57 C31 54, 37 60, 43 57 C49 54, 55 60, 59 57" fill="none" stroke="#f59e0b" stroke-width="1.4" opacity="0.75" stroke-linecap="round"/>
+  <!-- Rounded Face Visor -->
+  <rect x="15.5" y="23.5" width="33" height="22" rx="11" fill="url(#visorGrad)"/>
+  <rect x="16" y="24" width="32" height="21" rx="10.5" fill="none" stroke="rgba(125,211,252,0.25)" stroke-width="1"/>
+
+  <!-- Rosy Cheek Blushes -->
+  <ellipse cx="21.5" cy="39" rx="2.6" ry="1.5" fill="#fb7185" opacity="0.78"/>
+  <ellipse cx="42.5" cy="39" rx="2.6" ry="1.5" fill="#fb7185" opacity="0.78"/>
+
+  <!-- Big Cute Glowing Eyes -->
+  <circle cx="24.5" cy="33.5" r="4.2" fill="url(#eyeGrad)"/>
+  <circle cx="39.5" cy="33.5" r="4.2" fill="url(#eyeGrad)"/>
+  <!-- Eye Catchlights -->
+  <circle cx="23.1" cy="32" r="1.45" fill="#ffffff"/>
+  <circle cx="38.1" cy="32" r="1.45" fill="#ffffff"/>
+  <circle cx="25.8" cy="34.8" r="0.65" fill="#ffffff" opacity="0.85"/>
+  <circle cx="40.8" cy="34.8" r="0.65" fill="#ffffff" opacity="0.85"/>
+
+  <!-- Tiny Friendly Smile -->
+  <path d="M29.2 38.6 Q32 41.4 34.8 38.6" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round"/>
 </svg>

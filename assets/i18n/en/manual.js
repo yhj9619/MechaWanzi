@@ -1,7 +1,7 @@
 // manual 페이지 문구 (영어) — User Manual: how to use each tool + FAQ
 i18nRegister('en', {
-  'manual.meta.title': 'User Manual - Study with Wanzi',
-  'manual.meta.description': 'The Study with Wanzi User Manual: a screen-by-screen walkthrough of the Card Template Editor and the AI Prompt Generator, plus an FAQ for when you get stuck',
+  'manual.meta.title': 'User Manual - Mecha Wanzi',
+  'manual.meta.description': 'The Mecha Wanzi User Manual: a screen-by-screen walkthrough of the Card Template Editor and the AI Prompt Generator, plus an FAQ for when you get stuck',
   'manual.header.title': 'User Manual',
   'manual.header.subtitle': 'Each tool explained screen by screen, plus an FAQ for when you get stuck',
   'manual.hero.tag': '❓ How to use the tools · FAQ',

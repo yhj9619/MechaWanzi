@@ -2,11 +2,11 @@
 // ko/prompt.js와 같은 키 · 같은 순서. 없는 키는 한국어로 표시됩니다.
 i18nRegister('zh', {
   // 문서 정보
-  'prompt.pageTitle': 'Anki AI 提示词生成器 - Study with Wanzi',
+  'prompt.pageTitle': 'Anki AI 提示词生成器 - Mecha Wanzi',
   'prompt.metaDescription': '从外语文本或主题中按指定难度（HSK、JLPT、CEFR）提取单词，并整理成 Anki 用 CSV 的 AI 定制提示词生成器',
 
   // 머리글
-  'prompt.header.backToHubTitle': '前往 Study with Wanzi 主菜单',
+  'prompt.header.backToHubTitle': '前往 Mecha Wanzi 主菜单',
   'prompt.header.title': 'Anki AI 提示词生成器',
   'prompt.header.subtitle': '生成发给 AI 的单词表请求，并把 AI 的回答转换成 Anki 文件',
   'prompt.header.navEditor': '🎨 卡片模板编辑器',

@@ -2,11 +2,11 @@
 // ko/prompt.js와 같은 키 · 같은 순서. 없는 키는 한국어로 표시됩니다.
 i18nRegister('en', {
   // 문서 정보
-  'prompt.pageTitle': 'Anki AI Prompt Generator - Study with Wanzi',
+  'prompt.pageTitle': 'Anki AI Prompt Generator - Mecha Wanzi',
   'prompt.metaDescription': 'An AI prompt generator that extracts vocabulary at your chosen level (HSK, JLPT, CEFR) from foreign-language text or a topic into an Anki-ready CSV',
 
   // 머리글
-  'prompt.header.backToHubTitle': 'Go to the Study with Wanzi main menu',
+  'prompt.header.backToHubTitle': 'Go to the Mecha Wanzi main menu',
   'prompt.header.title': 'Anki AI Prompt Generator',
   'prompt.header.subtitle': 'Build a word-list request for AI, then turn the AI\'s answer into a file for Anki',
   'prompt.header.navEditor': '🎨 Card Template Editor',

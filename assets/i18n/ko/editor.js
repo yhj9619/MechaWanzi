@@ -356,5 +356,5 @@ i18nRegister('ko', {
   'editor.confirm.resetAll': '카드 서식 에디터의 모든 설정(학습 언어·필드·꾸미기)을 초기화할까요?\n\n(※ AI 프롬프트 생성기 등 다른 도구의 설정은 그대로예요.)',
   'editor.confirm.resetContent': '학습 언어와 필드를 초기화할까요? (영어, 필드 3개)\n\n필드 이름·예시·앞면/뒷면·사전 아이콘·읽어주기와 사전 주소 설정이 초기화돼요. 테마·글꼴·글씨 크기와 색 같은 꾸미기는 그대로예요.',
   'editor.confirm.resetDesign': '꾸미기를 초기화할까요?\n\n테마·배경·카드 글꼴·줄 간격·읽는 속도와 필드별 글씨 크기·색·굵기가 초기화돼요. 학습 언어와 필드 이름·예시는 그대로예요.',
-  'editor.footer': 'Study with Wanzi © 2026. Made for language learners.',
+  'editor.footer': 'Mecha Wanzi © 2026. Made for language learners.',
 });

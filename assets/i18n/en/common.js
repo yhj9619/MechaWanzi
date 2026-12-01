@@ -1,8 +1,8 @@
 // 공용 문구 (영어)
 (window.i18nRegister || function (l, d) { (window.__i18n_queue = window.__i18n_queue || []).push([l, d]); })('en', {
   'common.uiLanguage': 'Language',
-  'common.backToHub': '◀ Study with Wanzi',
-  'common.backToHubTitle': 'Back to the Study with Wanzi main menu',
+  'common.backToHub': '◀ Mecha Wanzi',
+  'common.backToHubTitle': 'Back to the Mecha Wanzi main menu',
   'common.navAnkiHome': '🃏 Anki Tools',
   'common.navAnkiHomeTitle': 'Open Anki Study Tools menu',
   'common.navAnkiHubItem': '🏠 Anki Tools Hub',
@@ -10,6 +10,8 @@
   'common.navGuideTitle': 'Go to the Anki Guide (4 steps from install to review)',
   'common.navEditor': '🎨 Card Template Editor',
   'common.navEditorTitle': 'Go to the Anki Card Template Editor',
+  'common.navOttSub': '🎬 OttSub Card Editor',
+  'common.navOttSubTitle': 'Go to the OttSub Subtitle Vocabulary Anki Card Editor',
   'common.navPrompt': '🤖 AI Prompt Generator',
   'common.navPromptTitle': 'Go to the Anki AI Prompt Generator',
   'common.navManual': '❓ User Manual',
@@ -33,7 +35,7 @@
   'common.resetDone': 'Reset to defaults',
   'common.copied': '{label} copied to clipboard!',
   'common.copyFailed': 'Copy failed. Please select the text and copy it manually.',
-  'common.footer': 'Study with Wanzi © 2026. Made with care for language learners.',
+  'common.footer': 'Mecha Wanzi © 2026. Made with care for language learners.',
 
   // 언어 검색 콤보박스
   'combobox.placeholder': 'Search languages (e.g. Spanish, es, español...)',

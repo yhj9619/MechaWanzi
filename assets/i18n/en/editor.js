@@ -356,5 +356,5 @@ i18nRegister('en', {
   'editor.confirm.resetAll': 'Put all Card Template Editor settings (target language, fields and styling) back to how they started?\n\n(※ Settings of other tools, such as the AI Prompt Generator, stay as they are.)',
   'editor.confirm.resetContent': 'Put the target language and fields back to how they started (English, 3 fields)?\n\nField names, samples, front/back, dictionary icons, read aloud and the dictionary address settings will be reset. Styling such as the theme, fonts, and text sizes and colors stays as it is.',
   'editor.confirm.resetDesign': 'Put the styling back to how it started?\n\nThe theme, background, card font, line spacing, reading speed, and each field\'s text size, color and weight will be reset. The target language and field names and samples stay as they are.',
-  'editor.footer': 'Study with Wanzi © 2026. Made for language learners.',
+  'editor.footer': 'Mecha Wanzi © 2026. Made for language learners.',
 });

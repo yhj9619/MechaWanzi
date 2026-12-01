@@ -1,7 +1,7 @@
 // index 페이지 문구 (한국어 · 기본 언어)
 // 4단계 경로의 단계 이름은 common.journey.step1~4 를 그대로 사용
 i18nRegister('ko', {
-  'index.meta.title': 'Study with Wanzi - 언어 학습 도구 모음',
+  'index.meta.title': 'Mecha Wanzi - 언어 학습 도구 모음',
   'index.meta.description': 'Anki 카드 서식 설정부터 AI 단어장 생성, 복습 요령까지 — 복잡한 Anki 사용을 도와주는 무료 학습 도구',
   'index.header.subtitle': '나만의 맞춤형 Anki 단어 학습 도구',
   'index.hero.tag': '✨ Anki Suite',
@@ -39,6 +39,9 @@ i18nRegister('ko', {
   'index.card.editor.tag4': '바로 미리보기',
   'index.card.editor.tag5': '설정 자동 저장',
   'index.card.editor.launch': '에디터 열기 ➔',
+  'index.card.ottsub.title': 'OttSub 카드 서식 에디터',
+  'index.card.ottsub.desc': '넷플릭스·유튜브 등 OttSub 자막 단어장(.tsv)에 딱 맞춘 문맥 카드 서식 제작',
+  'index.card.ottsub.launch': 'OttSub 에디터 열기 ➔',
   'index.card.prompt.title': 'AI 단어장 생성기',
   'index.card.prompt.desc': '난이도별 맞춤 단어 추출 프롬프트와 Anki CSV 파일 변환',
   'index.card.prompt.tag1': 'AI로 단어 뽑기',
@@ -57,11 +60,11 @@ i18nRegister('ko', {
   'index.card.manual.launch': '사용 설명서 보기 ➔',
   'index.notice.body': '<strong>무료 · 회원가입 없음:</strong> 모든 도구는 로그인 없이 무료이며, 데이터는 브라우저에만 안전하게 저장됩니다.',
 
-  // 루트 메인 포털 허브 (Study with Wanzi)
-  'portal.meta.title': 'Study with Wanzi - 다국어 학습 도구 모음',
+  // 루트 메인 포털 허브 (Mecha Wanzi)
+  'portal.meta.title': 'Mecha Wanzi - 다국어 학습 도구 모음',
   'portal.meta.description': '비개발자도 쉽게 쓰는 Anki 단어 학습 도구부터 말하기 시험 쉐도잉·실전 모의면접까지 — 브라우저에서 바로 쓰는 무료 어학 학습 도구',
   'portal.header.subtitle': '나만의 맞춤형 언어 학습 올인원 툴킷',
-  'portal.hero.tag': '✨ Study with Wanzi',
+  'portal.hero.tag': '🤖 Mecha Wanzi',
   'portal.hero.title': '어떤 학습을 시작할까요?',
   'portal.hero.subtitle': '설치나 로그인 없이 브라우저에서 바로 시작하는 무료 언어 학습 도구',
   'portal.anki.title': 'Anki 단어 학습',

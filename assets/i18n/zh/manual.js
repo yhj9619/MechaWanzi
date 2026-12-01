@@ -1,7 +1,7 @@
 // manual 페이지 문구 (중국어) — 使用说明：按画面讲解各工具 + 常见问题（简体中文）
 i18nRegister('zh', {
-  'manual.meta.title': '使用说明 - Study with Wanzi',
-  'manual.meta.description': 'Study with Wanzi 使用说明：按画面讲解卡片模板编辑器和 AI 提示词生成器，并汇总遇到问题时可以查看的常见问题',
+  'manual.meta.title': '使用说明 - Mecha Wanzi',
+  'manual.meta.description': 'Mecha Wanzi 使用说明：按画面讲解卡片模板编辑器和 AI 提示词生成器，并汇总遇到问题时可以查看的常见问题',
   'manual.header.title': '使用说明',
   'manual.header.subtitle': '按画面讲解各个工具，并汇总遇到问题时可以查看的常见问题',
   'manual.hero.tag': '❓ 工具用法 · 常见问题',

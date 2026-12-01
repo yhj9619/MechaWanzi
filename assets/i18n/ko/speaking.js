@@ -1,6 +1,6 @@
 // 말하기 시험 연습기 문구 (한국어 · 기본 언어)
 (window.i18nRegister || function (l, d) { (window.__i18n_queue = window.__i18n_queue || []).push([l, d]); })('ko', {
-  'speaking.meta.title': 'Study with Wanzi - 말하기 시험 실전 연습 (스피킹 타이머)',
+  'speaking.meta.title': 'Mecha Wanzi - 말하기 시험 실전 연습 (스피킹 타이머)',
   'speaking.meta.description': 'OPIc, 토익스피킹, HSKK, TSC, 외국어 면접 등 실전 대비! 엑셀 문제 붙여넣기, 음성(TTS) 낭독, 답변 타이머 & 알림음 시뮬레이터',
   'speaking.header.title': '말하기 시험 연습',
   'speaking.header.subtitle': '엑셀 문제 붙여넣기 · 음성(TTS) 낭독 · 실전 타이머 · 종료 알림음',
@@ -378,7 +378,7 @@
   'speakingManual.sec4Title': '❓ 자주 묻는 질문',
   'speakingManual.sec4Lead': '궁금한 점이나 막히는 부분이 있다면 질문을 눌러 답을 확인해 보세요.',
   'speakingManual.faq1Q': '내가 녹음한 목소리나 작성한 스크립트가 외부 서버로 전송되나요?',
-  'speakingManual.faq1A': '아니요, <b>절대 외부로 전송되지 않습니다.</b> Study with Wanzi의 모든 말하기 도구는 100% 브라우저 안에서만 동작하는 정적(Static) 웹페이지입니다. 녹음된 음성은 현재 브라우저 탭의 메모리(Blob)에만 임시로 머물며, 탭을 닫거나 새로고침하면 완전히 사라집니다. 작성한 질문 리스트와 스크립트는 지금 쓰는 브라우저의 저장소(localStorage)에만 저장됩니다.',
+  'speakingManual.faq1A': '아니요, <b>절대 외부로 전송되지 않습니다.</b> Mecha Wanzi의 모든 말하기 도구는 100% 브라우저 안에서만 동작하는 정적(Static) 웹페이지입니다. 녹음된 음성은 현재 브라우저 탭의 메모리(Blob)에만 임시로 머물며, 탭을 닫거나 새로고침하면 완전히 사라집니다. 작성한 질문 리스트와 스크립트는 지금 쓰는 브라우저의 저장소(localStorage)에만 저장됩니다.',
   'speakingManual.faq2Q': '많이 들어도 무료인가요? 일일 사용량 제한이 있나요?',
   'speakingManual.faq2A': '네, <b>완전 무료이며 횟수나 시간 제한이 전혀 없습니다.</b> 외부 유료 AI API를 쓰지 않고 브라우저와 운영체제에 내장된 음성 합성(Web Speech API) 및 녹음(MediaRecorder API) 기능을 활용하므로 몇 시간씩 반복 재생하거나 쉐도잉을 해도 요금이나 할당량 걱정이 없습니다.',
   'speakingManual.faq3Q': '🔊 재생 버튼을 눌러도 소리가 안 나거나 원하는 언어가 목록에 없어요',

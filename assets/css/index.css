@@ -261,7 +261,7 @@
   }
 }
 
-/* 메인 포털 2대 대분류 카드 스타일 (Study with Wanzi Hub) */
+/* 메인 포털 2대 대분류 카드 스타일 (Mecha Wanzi Hub) */
 .pillar-grid {
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   max-width: 820px;
@@ -338,13 +338,19 @@
 
 .anki-grid {
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  max-width: 1040px;
+  max-width: 860px;
   margin: 0 auto 2rem;
   gap: 1.5rem;
 }
 
+@media (min-width: 720px) {
+  .anki-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .anki-manual-card {
-  max-width: 1040px;
+  max-width: 860px;
   margin: 0 auto 2.5rem;
 }
 

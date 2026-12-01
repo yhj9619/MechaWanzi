@@ -1,6 +1,6 @@
 // Speaking test simulator strings (English)
 (window.i18nRegister || function (l, d) { (window.__i18n_queue = window.__i18n_queue || []).push([l, d]); })('en', {
-  'speaking.meta.title': 'Study with Wanzi - Speaking Test Practice (Timer & TTS)',
+  'speaking.meta.title': 'Mecha Wanzi - Speaking Test Practice (Timer & TTS)',
   'speaking.meta.description': 'Prepare for OPIc, TOEIC Speaking, HSKK, TSC, and interviews! Excel question paste, TTS audio reading, response timer & finish beeps.',
   'speaking.header.title': 'Speaking Test Practice',
   'speaking.header.subtitle': 'Paste Excel questions · TTS audio reading · Response timer · Finish beeps',
@@ -378,7 +378,7 @@
   'speakingManual.sec4Title': '❓ Frequently Asked Questions',
   'speakingManual.sec4Lead': 'Click any question below to view the answer.',
   'speakingManual.faq1Q': 'Are my voice recordings or scripts uploaded to any external server?',
-  'speakingManual.faq1A': 'No, <b>never.</b> Every speaking tool in Study with Wanzi is a 100% static web page running inside your browser. Voice recordings stay temporarily in browser memory (Blob) and vanish when you close or refresh the tab. Question lists and scripts are saved only in your browser localStorage.',
+  'speakingManual.faq1A': 'No, <b>never.</b> Every speaking tool in Mecha Wanzi is a 100% static web page running inside your browser. Voice recordings stay temporarily in browser memory (Blob) and vanish when you close or refresh the tab. Question lists and scripts are saved only in your browser localStorage.',
   'speakingManual.faq2Q': 'Is it completely free? Are there any daily usage limits?',
   'speakingManual.faq2A': 'Yes, <b>it is 100% free with zero usage limits.</b> Because it uses built-in browser and OS capabilities (Web Speech API & MediaRecorder API) rather than paid external AI APIs, you can practice for hours without any quota or fees.',
   'speakingManual.faq3Q': '🔊 No sound plays when I click play, or my target language is missing',

@@ -1,7 +1,7 @@
 // index 페이지 문구 (중국어)
 // 4단계 경로의 단계 이름은 common.journey.step1~4 를 그대로 사용
 i18nRegister('zh', {
-  'index.meta.title': 'Study with Wanzi - 语言学习工具合集',
+  'index.meta.title': 'Mecha Wanzi - 语言学习工具合集',
   'index.meta.description': '从设计 Anki 卡片、用 AI 制作单词表到每天复习——让 Anki 背单词变简单的免费工具合集',
   'index.header.subtitle': '专属个性化 Anki 单词学习工具箱',
   'index.hero.tag': '✨ Anki Suite',
@@ -38,6 +38,9 @@ i18nRegister('zh', {
   'index.card.editor.tag4': '即时预览',
   'index.card.editor.tag5': '设置自动保存',
   'index.card.editor.launch': '打开编辑器 ➔',
+  'index.card.ottsub.title': 'OttSub 卡片模板编辑器',
+  'index.card.ottsub.desc': '专为 OttSub 字幕单词本（.tsv）定制的语境例句 Anki 卡片模板设计工具',
+  'index.card.ottsub.launch': '打开 OttSub 编辑器 ➔',
   'index.card.prompt.title': 'AI 单词提示词生成器',
   'index.card.prompt.desc': '按难度生成单词提取提示词并直接导出为 Anki CSV 文件',
   'index.card.prompt.tag1': '用 AI 挑单词',
@@ -57,10 +60,10 @@ i18nRegister('zh', {
   'index.notice.body': '<strong>完全免费 · 无需注册：</strong>所有工具均可直接免费使用，所有数据仅保存在您的浏览器本地。',
 
   // 根主门户中心
-  'portal.meta.title': 'Study with Wanzi - 多语言学习工具集',
+  'portal.meta.title': 'Mecha Wanzi - 多语言学习工具集',
   'portal.meta.description': '从 Anki 单词学习系统到口语考试实战模考计时器 — 零门槛免费语言学习工具',
   'portal.header.subtitle': '专属于你的个性化多语言学习一站式工具箱',
-  'portal.hero.tag': '✨ Study with Wanzi',
+  'portal.hero.tag': '🤖 Mecha Wanzi',
   'portal.hero.title': '今天想开始哪种学习？',
   'portal.hero.subtitle': '无需安装或登录，在浏览器中即可直接使用的免费语言学习工具',
   'portal.anki.title': 'Anki 单词学习',

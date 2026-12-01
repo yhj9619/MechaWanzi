@@ -1,7 +1,7 @@
 // guide 페이지 문구 (영어) — Anki Guide page strings (English)
 // 단계 이름은 common.journey.step1~4 를 그대로 사용
 i18nRegister('en', {
-  'guide.meta.title': 'Anki Guide - Study with Wanzi',
+  'guide.meta.title': 'Anki Guide - Mecha Wanzi',
   'guide.meta.description': 'An Anki guide in 4 steps: install Anki and set up fields, paste the card template, import an AI-made word list, and review every day',
   'guide.header.title': 'Anki Guide',
   'guide.header.subtitle': 'Easy to follow in 4 steps, even on day one — setup · card template · AI word list · review',

@@ -1,6 +1,6 @@
 # 🤖 AI 바이브 코딩 가이드 (Vibe Coding Guide)
 
-> **Study with Wanzi 코드베이스를 작업하거나 수정하는 모든 AI 에이전트 및 개발자를 위한 필독 지침서**  
+> **Mecha Wanzi(메카완쯔) 코드베이스를 작업하거나 수정하는 모든 AI 에이전트 및 개발자를 위한 필독 지침서**  
 > 이 문서는 시스템의 존재 이유, 핵심 설계 철학, 기술적 제약 사항, 비개발자 친화적 UX 원칙을 명시합니다.  
 > 본 프로젝트의 코드를 작성하거나 리팩토링할 때는 **반드시 이 문서의 지침을 100% 준수**해야 합니다.
 
@@ -10,7 +10,7 @@
 
 ### 🚨 프로젝트의 출발점과 확장 배경
 1. **출발점 — "기존 Anki는 비개발자에게 조작 방식이 너무 불친절하다"**
-   * **Anki(안키)**는 세계 최고의 간격 반복(SRS) 암기 소프트웨어이지만, 카드 서식(HTML/CSS 템플릿), 사전 검색 스크립트, UTF-8 CSV 가져오기, 필드 매핑 등 조작 방식이 엔지니어링 중심적이라 비개발자 학습자가 큰 장벽을 느낍니다. Study with Wanzi는 비개발자도 복잡한 코드나 설정 없이 Anki를 100% 활용할 수 있도록 돕기 위해 시작되었습니다.
+   * **Anki(안키)**는 세계 최고의 간격 반복(SRS) 암기 소프트웨어이지만, 카드 서식(HTML/CSS 템플릿), 사전 검색 스크립트, UTF-8 CSV 가져오기, 필드 매핑 등 조작 방식이 엔지니어링 중심적이라 비개발자 학습자가 큰 장벽을 느낍니다. Mecha Wanzi는 비개발자도 복잡한 코드나 설정 없이 Anki를 100% 활용할 수 있도록 돕기 위해 시작되었습니다.
 2. **확장 — "말하기 시험(Speaking) 독학을 위한 실전 연습 도구"**
    * 단어 암기를 넘어 OPIc, 토익스피킹, HSKK, 관광통역안내사 등 말하기 시험을 준비하는 학습자들이 답변 스크립트의 발화 시간을 점검하며 쉐도잉하고, 실전처럼 무작위 질문 타이머·녹음 모의고사를 치를 수 있도록 말하기 연습 도구 모음(`/speaking/`)으로 확장되었습니다.
 
@@ -19,7 +19,7 @@
 * 따라서 Anki 도구든 말하기 도구든 **모든 UI, 문구, 상호작용은 비개발자가 직관적으로 이해하고 바로 쓸 수 있도록 설계하는 것**을 제1원칙으로 삼습니다.
 * 개발자에게만 익숙한 용어(클립보드, 딜리미터, 파싱, 인코딩, 정규식 등)를 화면에 그대로 노출하지 마세요.
 * 사용자가 실수하더라도 시스템이 알아서 똑똑하게 보정해 주는 **"실패할 수 없는 환경(Pit of Success)"**을 구축해야 합니다.
-* 브랜드명 **Wanzi**의 한국어 표기는 한자 **丸子(완쯔)** 발음에 맞춰 항상 **"완쯔"**로 표기합니다.
+* 브랜드명 **Mecha Wanzi**의 한국어 표기는 한자 **丸子(완쯔)** 발음에 맞춰 항상 **"메카완쯔"**로 표기합니다.
 
 ---
 
@@ -60,10 +60,11 @@
 
 ### 2) 상단 공통 헤더 및 2대 대분류 드롭다운 네비게이션 (`assets/js/i18n.js`)
 * 모든 페이지 상단의 `<nav data-site-nav="페이지ID"></nav>`는 `i18n.js`의 `renderSiteNavs()`가 자동으로 렌더링합니다.
-* 상단 바에는 **`🌄 Study with Wanzi`** 홈 링크와 **`🃏 Anki 도구 ▾`**, **`🎙️ 말하기 도구 ▾`** 두 개의 대분류 드롭다운 버튼만 배치합니다.
+* 상단 바에는 **`🤖 Mecha Wanzi`** 홈 링크와 **`🃏 Anki 도구 ▾`**, **`🎙️ 말하기 도구 ▾`** 두 개의 대분류 드롭다운 버튼만 배치합니다.
   * **`🃏 Anki 도구 ▾`** 하위 메뉴:
     * `anki-home` (`anki/index.html`)
     * `editor` (`anki/ankiEditor.html`)
+    * `ottsub` (`anki/ottSubEditor.html`)
     * `prompt` (`anki/ankiPrompt.html`)
     * `guide` (`anki/ankiGuide.html`)
     * `manual` (`anki/ankiManual.html`)
@@ -75,7 +76,7 @@
 * HTML이나 CSS/JS 파일을 수정한 뒤에는 브라우저 캐시 갱신을 위해 HTML 내의 `?v=YYYYMMDDx` 쿼리 파라미터 버전을 함께 올려줍니다.
 
 ### 3) 다국어(i18n) 지원 체계 준수
-* Study with Wanzi는 **한국어(ko), 영어(en), 중국어(zh)** 3개 언어를 지원합니다.
+* Mecha Wanzi는 **한국어(ko), 영어(en), 중국어(zh)** 3개 언어를 지원합니다.
 * 공통 네비게이션 및 Anki 도구의 문구를 수정·추가할 때는 `assets/i18n/{ko,en,zh}/` 산하 모듈(`common.js`, `index.js`, `editor.js`, `prompt.js`, `guide.js`, `manual.js`)에 키를 함께 반영합니다.
 
 ### 4) 데이터 지속성 및 로컬스토리지 (`localStorage`) 규칙
@@ -86,6 +87,8 @@
   * `swz_recent_languages`: 언어 검색 콤보박스의 최근 선택 목록 (최대 3개)
   * `anki_card_editor_content`: 에디터의 학습 언어 및 필드 설정 JSON
   * `anki_card_editor_design`: 에디터의 테마, 배경, 글꼴 등 디자인 설정 JSON
+  * `anki_ottsub_editor_content`: OttSub 에디터의 학습 언어, 학습 방향, 예문 박스 및 필드 설정 JSON
+  * `anki_ottsub_editor_design`: OttSub 에디터의 테마, 배경, 글꼴 등 디자인 설정 JSON
   * `anki_prompt_generator_settings`: 프롬프트 생성기의 설정 JSON
   * `wanzi_speaking_settings`: 말하기 도구의 음성/타이머/질문 덱 설정 JSON
   * `wanzi_shadowing_studio_v1`: 쉐도잉 스튜디오의 대본/배속/쉼 시간/암기 가림막 설정 JSON
@@ -108,7 +111,7 @@
 ## 🗺️ 4. 주요 파일 맵 및 역할
 
 ```text
-studyWithWanzi/
+MechaWanzi/
 │
 ├── index.html                        # 루트 메인 허브 (Anki 도구 & 말하기 도구 2대 기둥 안내)
 ├── ankiEditor.html                   # 루트 리다이렉트 스텁 (→ anki/ankiEditor.html)
@@ -117,8 +120,9 @@ studyWithWanzi/
 ├── ankiManual.html                   # 루트 리다이렉트 스텁 (→ anki/ankiManual.html)
 │
 ├── anki/                             # 🃏 Anki 단어 학습 도구 폴더
-│   ├── index.html                    # Anki 허브 (4단계 학습 여정 & 4개 도구 카드)
+│   ├── index.html                    # Anki 허브 (4개 도구 카드)
 │   ├── ankiEditor.html               # 카드 서식 에디터 화면
+│   ├── ottSubEditor.html             # OttSub 자막 단어장 전용 카드 서식 에디터 화면
 │   ├── ankiPrompt.html               # AI 프롬프트 생성기 & CSV 변환 화면
 │   ├── ankiGuide.html                # 초보자 4단계 설치·복습 가이드 화면
 │   └── ankiManual.html               # Anki 도구 화면별 사용 설명서 & FAQ
@@ -134,6 +138,7 @@ studyWithWanzi/
     │   ├── style.css                 # 전역 CSS 변수, 2대 대분류 드롭다운 헤더, 반응형
     │   ├── index.css                 # 루트/서브 허브 포털 그리드 스타일
     │   ├── editor.css                # Anki 에디터 전용 스타일
+    │   ├── ottSubEditor.css          # OttSub 카드 에디터 전용 스타일
     │   ├── prompt.css                # AI 프롬프트 생성기 전용 스타일
     │   ├── guide.css                 # 가이드북 & 사용 설명서(FAQ) 전용 스타일
     │   └── speaking.css              # 말하기 시뮬레이터 & 쉐도잉 스튜디오 전용 스타일
@@ -142,13 +147,15 @@ studyWithWanzi/
     │   ├── languages.js              # 46개 언어 메타데이터 (사전 URL, 예시 데이터, RTL 여부)
     │   ├── langCombobox.js           # 초성/별칭 검색 지원 재사용 콤보박스 모듈
     │   ├── i18n.js                   # 다국어 치환 및 2대 대분류 드롭다운 헤더 렌더링 엔진
+    │   ├── ankiCardCore.js           # Anki 카드 에디터 공용 꾸미기·테마·사전/TTS·복사 도우미 모듈
     │   ├── app.js                    # Anki 에디터 코어 로직
+    │   ├── ottSubEditor.js           # OttSub 카드 에디터 코어 로직
     │   ├── promptApp.js              # Anki 프롬프트 생성기 & CSV 파서 코어 로직
     │   ├── speakingApp.js            # 말하기 시뮬레이터 & 쉐도잉 스튜디오 코어 로직
     │   └── include.js                # 사이트 전역 웹로그·애널리틱스 공통 인클루드 모듈
     │
     └── i18n/
-        └── {ko,en,zh}/{common,index,editor,prompt,guide,manual}.js
+        └── {ko,en,zh}/{common,index,editor,ottsub,prompt,guide,manual}.js
 ```
 
 ---

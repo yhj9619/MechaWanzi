@@ -132,7 +132,7 @@
   // PC/모바일 공통: 홈 | [🃏 Anki 도구 ▾] | [🎙️ 말하기 도구 ▾] 두 대분류만 두고, 누르면 상세 메뉴가 펼쳐짐
   function getResolvedPaths() {
     const isSub = Boolean(document.querySelector('link[href*="../assets"], script[src*="../assets"]'));
-    const inAnki = isSub && (location.pathname.includes('/anki/') || document.querySelector('[data-site-nav="editor"], [data-site-nav="guide"], [data-site-nav="prompt"], [data-site-nav="manual"], [data-site-nav="anki-home"], [data-journey]'));
+    const inAnki = isSub && (location.pathname.includes('/anki/') || document.querySelector('[data-site-nav="editor"], [data-site-nav="ottsub"], [data-site-nav="guide"], [data-site-nav="prompt"], [data-site-nav="manual"], [data-site-nav="anki-home"], [data-journey]'));
     const inSpeaking = isSub && (location.pathname.includes('/speaking/') || document.querySelector('[data-site-nav^="speaking"]'));
 
     const rootHref = isSub ? '../index.html' : 'index.html';
@@ -147,6 +147,7 @@
         items: [
           { id: 'anki-home', href: ankiPrefix + 'index.html', key: 'common.navAnkiHubItem', titleKey: 'common.navAnkiHomeTitle', isHub: true },
           { id: 'editor', href: ankiPrefix + 'ankiEditor.html', key: 'common.navEditor', titleKey: 'common.navEditorTitle' },
+          { id: 'ottsub', href: ankiPrefix + 'ottSubEditor.html', key: 'common.navOttSub', titleKey: 'common.navOttSubTitle' },
           { id: 'prompt', href: ankiPrefix + 'ankiPrompt.html', key: 'common.navPrompt', titleKey: 'common.navPromptTitle' },
           { id: 'guide', href: ankiPrefix + 'ankiGuide.html', key: 'common.navGuide', titleKey: 'common.navGuideTitle' },
           { id: 'manual', href: ankiPrefix + 'ankiManual.html', key: 'common.navManual', titleKey: 'common.navManualTitle' },
@@ -167,7 +168,7 @@
 
     return {
       homeHref: rootHref,
-      faviconHref: isSub ? '../assets/favicon.svg' : 'assets/favicon.svg',
+      faviconHref: isSub ? '../assets/favicon.svg?v=3' : 'assets/favicon.svg?v=3',
       navGroups,
       journeySteps: [
         { key: 'common.journey.step1', href: ankiPrefix + 'ankiGuide.html#fields' },
@@ -203,7 +204,7 @@
 
       const brandText = document.createElement('span');
       brandText.className = 'site-nav-brand-text';
-      brandText.textContent = 'Study with Wanzi';
+      brandText.textContent = 'Mecha Wanzi';
 
       home.append(logoImg, brandText);
       if (current === 'home') home.setAttribute('aria-current', 'page');

@@ -1,7 +1,7 @@
 // guide 페이지 문구 (한국어 · 기본 언어)
 // 단계 이름(Anki 준비 / 카드 서식 꾸미기 / AI로 단어장 만들기 / 가져오기 · 복습)은 common.journey.step1~4 를 그대로 사용
 i18nRegister('ko', {
-  'guide.meta.title': 'Anki 가이드 - Study with Wanzi',
+  'guide.meta.title': 'Anki 가이드 - Mecha Wanzi',
   'guide.meta.description': 'Anki 설치와 필드 만들기부터 카드 서식 붙여넣기, AI 단어장 가져오기, 매일 복습하는 법까지 4단계로 정리한 Anki 가이드',
   'guide.header.title': 'Anki 가이드',
   'guide.header.subtitle': '처음 쓰는 분도 4단계로 따라 하기 — 준비 · 카드 서식 · AI 단어장 · 복습',
