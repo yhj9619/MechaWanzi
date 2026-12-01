@@ -10,7 +10,7 @@
   // 1. 네이버 애널리틱스 (Naver Analytics)
   try {
     if (!window.wcs_add) window.wcs_add = {};
-    window.wcs_add["wa"] = "1c8b0e30c10d180";
+    window.wcs_add["wa"] = "8cf9a9eadbe958";
 
     var s = document.createElement('script');
     s.type = 'text/javascript';
