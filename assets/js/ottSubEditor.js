@@ -95,9 +95,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const frontSentenceModeSelect = document.getElementById('ottFrontSentenceMode');
   const frontSentenceModeLabel = document.getElementById('ottFrontSentenceModeLabel');
   const frontSentenceContextNote = document.getElementById('ottFrontSentenceContextNote');
+  const toneColorWrap = document.getElementById('ottToneColorWrap');
+  const toneColorModeSelect = document.getElementById('ottToneColorMode');
   const highlightWordCheck = document.getElementById('ottHighlightWord');
   const highlightStyleWrap = document.getElementById('ottHighlightStyleWrap');
   const highlightStyleSelect = document.getElementById('ottHighlightStyle');
+  const formatDictCheck = document.getElementById('ottFormatDict');
   const collapseDictCheck = document.getElementById('ottCollapseDict');
   const showBadgeCheck = document.getElementById('ottShowBadge');
 
@@ -114,6 +117,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const tagsSampleInput = document.getElementById('ott_tags_sample');
   const tsvMappingBody = document.getElementById('ottTsvMappingBody');
+
+  // 실제 단어장(.tsv / .json) 불러오기 DOM
+  const importFileInput = document.getElementById('ottImportFileInput');
+  const importFileBtn = document.getElementById('ottImportFileBtn');
+  const deckEmptyEl = document.getElementById('ottDeckEmpty');
+  const deckLoadedEl = document.getElementById('ottDeckLoaded');
+  const deckInfoEl = document.getElementById('ottDeckInfo');
+  const cardPrevBtn = document.getElementById('ottCardPrevBtn');
+  const cardNextBtn = document.getElementById('ottCardNextBtn');
+  const cardIndexTextEl = document.getElementById('ottCardIndexText');
+  const exportReadyTsvBtn = document.getElementById('ottExportReadyTsvBtn');
+  const clearDeckBtn = document.getElementById('ottClearDeckBtn');
 
   // 공용 꾸미기 패널 컨트롤
   const iconPositionSelect = document.getElementById('iconPosition');
@@ -172,7 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dictionary: 'conscientious; earnest; serious; to take seriously',
       sentenceOrig: '你认真的时候其实挺好看的。',
       sentenceKo: '네가 진지할 때는 사실 꽤 멋있어.',
-      tags: 'OttSub lang_zh OttSub_창란결',
+      tags: '창란결',
     },
     en: {
       word: 'procrastinate',
@@ -181,7 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dictionary: 'to delay doing something that you should do, usually because you do not want to do it',
       sentenceOrig: "Stop procrastinating and just tell me what happened.",
       sentenceKo: '미루지 말고 무슨 일이 있었는지 그냥 말해 줘.',
-      tags: 'OttSub lang_en OttSub_Stranger_Things',
+      tags: 'Stranger_Things',
     },
     ja: {
       word: '思い出す',
@@ -190,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dictionary: 'to recall; to remember; to call to mind',
       sentenceOrig: 'あの日の約束を今でもよく思い出す。',
       sentenceKo: '그날의 약속을 지금도 자주 떠올려.',
-      tags: 'OttSub lang_ja OttSub_First_Love',
+      tags: 'First_Love',
     },
     es: {
       word: 'atrevido',
@@ -199,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dictionary: 'bold; daring; audacious',
       sentenceOrig: 'Fue un plan muy atrevido, pero funcionó.',
       sentenceKo: '정말 대담한 계획이었지만 결국 통했어.',
-      tags: 'OttSub lang_es OttSub_La_Casa_de_Papel',
+      tags: 'La_Casa_de_Papel',
     },
     fr: {
       word: 'bouleverser',
@@ -208,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dictionary: 'to deeply move; to upset; to turn upside down',
       sentenceOrig: 'Cette nouvelle a complètement bouleversé sa vie.',
       sentenceKo: '그 소식이 그녀의 삶을 완전히 뒤흔들어 놓았다.',
-      tags: 'OttSub lang_fr OttSub_Lupin',
+      tags: 'Lupin',
     },
     de: {
       word: 'vertrauen',
@@ -217,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dictionary: 'to trust; to have confidence in',
       sentenceOrig: 'Du musst mir einfach vertrauen.',
       sentenceKo: '넌 그냥 나를 믿어야 해.',
-      tags: 'OttSub lang_de OttSub_Dark',
+      tags: 'Dark',
     },
     it: {
       word: 'indimenticabile',
@@ -226,7 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dictionary: 'unforgettable; memorable',
       sentenceOrig: 'È stata una serata davvero indimenticabile.',
       sentenceKo: '정말 잊을 수 없는 저녁이었어.',
-      tags: 'OttSub lang_it OttSub_Suburra',
+      tags: 'Suburra',
     },
     ru: {
       word: 'надеяться',
@@ -235,7 +250,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dictionary: 'to hope; to rely on',
       sentenceOrig: 'Я буду надеяться, что всё получится.',
       sentenceKo: '모든 게 잘 되기를 바랄게.',
-      tags: 'OttSub lang_ru OttSub_OttSub_Show',
+      tags: 'Sample_Show',
     },
     th: {
       word: 'ตั้งใจ',
@@ -244,7 +259,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dictionary: 'to intend; to be determined; to pay attention',
       sentenceOrig: 'ฉันตั้งใจจะพูดความจริงกับเธอวันนี้',
       sentenceKo: '오늘 너에게 진실을 말하려고 마음먹었어.',
-      tags: 'OttSub lang_th OttSub_Girl_From_Nowhere',
+      tags: 'Girl_From_Nowhere',
     },
     vi: {
       word: 'quyết định',
@@ -253,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dictionary: 'to decide; decision',
       sentenceOrig: 'Tôi đã quyết định không bỏ cuộc.',
       sentenceKo: '나는 포기하지 않기로 결정했어.',
-      tags: 'OttSub lang_vi OttSub_OttSub_Drama',
+      tags: 'Sample_Drama',
     },
     ar: {
       word: 'شجاعة',
@@ -262,7 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dictionary: 'courage; bravery',
       sentenceOrig: 'تحتاج إلى شجاعة كبيرة لتبدأ من جديد.',
       sentenceKo: '다시 시작하려면 큰 용기가 필요해.',
-      tags: 'OttSub lang_ar OttSub_AlRawabi',
+      tags: 'AlRawabi',
     },
   };
 
@@ -271,6 +286,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentPreviewSide = 'front';
   let selectedSlotIndex = 0;
   let langCombobox = null;
+  let loadedCards = [];
+  let loadedCardIndex = 0;
+  let loadedDeckName = '';
 
   const slots = SLOT_DEFS.map(def => {
     const theme0 = THEMES[0];
@@ -310,7 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dictionary: `definition of ${word}`,
       sentenceOrig: s.field3 || `${word} ...`,
       sentenceKo: '자막 한국어 번역 예시입니다.',
-      tags: `OttSub lang_${lang.id} OttSub_Sample_Show`,
+      tags: 'Sample_Show',
     };
   }
 
@@ -334,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
     if (tagsSampleInput && (!onlyUntouched || isUntouchedOttSample('tags', tagsSampleInput.value))) {
-      tagsSampleInput.value = sample.tags || 'OttSub';
+      tagsSampleInput.value = sample.tags || 'Sample_Show';
     }
   }
 
@@ -378,11 +396,226 @@ document.addEventListener('DOMContentLoaded', () => {
     return raw || slot.defaultName;
   }
 
+  function getActiveToneMode() {
+    if (languageSelect.value !== 'zh' || !toneColorModeSelect) return 'off';
+    const val = toneColorModeSelect.value;
+    return val === 'reading' || val === 'both' ? val : 'off';
+  }
+
   function getSlotSample(slotOrId) {
     const slot = typeof slotOrId === 'string' ? getSlotById(slotOrId) : slotOrId;
     if (!slot) return '';
+    if (loadedCards.length > 0) {
+      const card = loadedCards[loadedCardIndex] || loadedCards[0];
+      return card && card[slot.id] != null ? String(card[slot.id]).trim() : '';
+    }
     const v = slot.sampleInput ? slot.sampleInput.value.trim() : '';
     return v || getSlotDisplayName(slot);
+  }
+
+  function getPreviewTagsValue() {
+    if (loadedCards.length > 0) {
+      const card = loadedCards[loadedCardIndex] || loadedCards[0];
+      return card && card.tags ? String(card.tags) : '';
+    }
+    return tagsSampleInput ? tagsSampleInput.value : '';
+  }
+
+  function stripBrTags(text) {
+    return String(text || '').replace(/<br\s*\/?>|\r?\n/gi, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function parseOttTsv(text) {
+    const lines = String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/);
+    const cards = [];
+    for (let i = 0; i < lines.length; i++) {
+      const rawLine = lines[i];
+      if (!rawLine || !rawLine.trim()) continue;
+      if (rawLine.charAt(0) === '#') continue;
+      const cols = rawLine.split('\t');
+      const word = (cols[0] || '').trim();
+      if (!word) continue;
+      cards.push({
+        word,
+        reading: (cols[1] || '').trim(),
+        korean: (cols[2] || '').trim(),
+        dictionary: (cols[3] || '').trim(),
+        sentenceOrig: (cols[4] || '').trim(),
+        sentenceKo: (cols[5] || '').trim(),
+        tags: (cols[6] || '').trim(),
+      });
+    }
+    return cards;
+  }
+
+  function parseOttBackupJson(text) {
+    let parsed;
+    try {
+      parsed = JSON.parse(String(text || '').replace(/^\uFEFF/, ''));
+    } catch (e) {
+      return [];
+    }
+    const rawList = Array.isArray(parsed)
+      ? parsed
+      : (parsed && typeof parsed === 'object' && Array.isArray(parsed.vocabList) ? parsed.vocabList : null);
+    if (!rawList) return [];
+
+    const cleanCell = v => String(v == null ? '' : v).replace(/\t/g, ' ').replace(/\r?\n/g, '<br>').trim();
+    const cards = [];
+    rawList.forEach(item => {
+      if (!item || typeof item !== 'object') return;
+      const word = typeof item.word === 'string' ? item.word.trim() : '';
+      if (!word) return;
+      const english = Array.isArray(item.english)
+        ? item.english.filter(x => typeof x === 'string' && x.trim()).join('; ')
+        : (typeof item.english === 'string' ? item.english : '');
+      const rawLang = typeof item.lang === 'string' ? item.lang.trim().toLowerCase().split(/[-_]/)[0] : '';
+      const tagParts = ['OttSub'];
+      if (rawLang && rawLang !== 'other') tagParts.push(`lang_${rawLang}`);
+      if (item.showTitle) {
+        const cleanShow = String(item.showTitle).trim().replace(/\s+/g, '_');
+        if (cleanShow) tagParts.push(`OttSub_${cleanShow}`);
+      }
+      cards.push({
+        word,
+        reading: cleanCell(item.pinyin),
+        korean: cleanCell(item.korean),
+        dictionary: cleanCell(english),
+        sentenceOrig: cleanCell(item.sentenceZh),
+        sentenceKo: cleanCell(item.sentenceKo),
+        tags: tagParts.join(' '),
+      });
+    });
+    return cards;
+  }
+
+  function detectLangFromDeck(cards) {
+    const validIds = new Set((window.LANGUAGES_DATA || []).map(l => l.id));
+    const counts = new Map();
+    const addVote = (id) => {
+      if (!id || !validIds.has(id)) return;
+      counts.set(id, (counts.get(id) || 0) + 1);
+    };
+    const sampleSize = Math.min(cards.length, 30);
+    for (let i = 0; i < sampleSize; i++) {
+      const card = cards[i];
+      const tagTokens = String(card.tags || '').split(/\s+/);
+      let matchedTag = false;
+      for (let j = 0; j < tagTokens.length; j++) {
+        const m = tagTokens[j].match(/^lang_([a-z0-9-]+)$/i);
+        if (m) {
+          const base = m[1].toLowerCase().split(/[-_]/)[0];
+          addVote(base);
+          matchedTag = true;
+        }
+      }
+      if (!matchedTag && card.word) {
+        const w = card.word;
+        if (/[\u3040-\u309F\u30A0-\u30FF]/.test(w)) addVote('ja');
+        else if (/[\u4E00-\u9FFF]/.test(w)) addVote('zh');
+        else if (/[\u0400-\u04FF]/.test(w)) addVote('ru');
+        else if (/[\u0E00-\u0E7F]/.test(w)) addVote('th');
+        else if (/[\u0600-\u06FF]/.test(w)) addVote('ar');
+        else if (/[A-Za-z]/.test(w)) addVote('en');
+      }
+    }
+    let bestId = '';
+    let bestScore = 0;
+    counts.forEach((score, id) => {
+      if (score > bestScore) {
+        bestScore = score;
+        bestId = id;
+      }
+    });
+    return bestId;
+  }
+
+  function updateDeckBarUi() {
+    if (!deckEmptyEl || !deckLoadedEl) return;
+    const hasDeck = loadedCards.length > 0;
+    deckEmptyEl.classList.toggle('hidden', hasDeck);
+    deckLoadedEl.classList.toggle('hidden', !hasDeck);
+    if (hasDeck) {
+      if (deckInfoEl) {
+        deckInfoEl.textContent = t('ottsub.deck.loadedMeta', {
+          name: loadedDeckName || 'OttSub',
+          count: loadedCards.length,
+        });
+        deckInfoEl.title = loadedDeckName || 'OttSub';
+      }
+      if (cardIndexTextEl) {
+        cardIndexTextEl.textContent = `${loadedCardIndex + 1} / ${loadedCards.length}`;
+      }
+    }
+  }
+
+  function loadOttDeckFromText(text, filename) {
+    const trimmed = String(text || '').replace(/^\uFEFF/, '').trim();
+    const isJson = /\.json$/i.test(filename || '') || trimmed.charAt(0) === '{' || trimmed.charAt(0) === '[';
+    const cards = isJson ? parseOttBackupJson(trimmed) : parseOttTsv(trimmed);
+    if (!cards.length) {
+      showToast(t('ottsub.toast.deckEmpty'));
+      return false;
+    }
+    loadedCards = cards;
+    loadedCardIndex = 0;
+    loadedDeckName = filename || 'OttSub';
+
+    const detectedLangId = detectLangFromDeck(cards);
+    if (detectedLangId && detectedLangId !== languageSelect.value && langCombobox) {
+      const prevLang = getSelectedLanguage();
+      langCombobox.setValue(detectedLangId);
+      onLanguageChange(false, true, { prevLang });
+    } else {
+      updateAll(false);
+    }
+    updateDeckBarUi();
+    showToast(t('ottsub.toast.deckLoaded', { count: cards.length }));
+    return true;
+  }
+
+  function buildAnkiReadyTsvContent(cards) {
+    const sanitizeCell = v => String(v == null ? '' : v).replace(/\t/g, ' ').replace(/\r?\n/g, '<br>');
+    const header = ['#separator:tab', '#html:true', '#tags column:7'];
+    const rows = cards.map(c => [
+      c.word,
+      c.reading,
+      c.korean,
+      c.dictionary,
+      c.sentenceOrig,
+      c.sentenceKo,
+      c.tags,
+    ].map(sanitizeCell).join('\t'));
+    return '\uFEFF' + header.concat(rows).join('\n');
+  }
+
+  function exportAnkiReadyTsv() {
+    if (!loadedCards.length) return;
+    const content = buildAnkiReadyTsvContent(loadedCards);
+    const baseName = String(loadedDeckName || 'ottsub-anki')
+      .replace(/\.[^.]+$/, '')
+      .replace(/[^A-Za-z0-9가-힣._-]+/g, '-');
+    const filename = `${baseName || 'ottsub-anki'}-anki-ready.tsv`;
+    const blob = new Blob([content], { type: 'text/tab-separated-values;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(t('ottsub.toast.deckExported', { count: loadedCards.length }));
+  }
+
+  function clearLoadedDeck() {
+    if (!loadedCards.length) return;
+    loadedCards = [];
+    loadedCardIndex = 0;
+    loadedDeckName = '';
+    updateDeckBarUi();
+    renderPreview();
+    showToast(t('ottsub.toast.deckCleared'));
   }
 
   function updateFieldNameWarning(slot) {
@@ -453,6 +686,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (highlightStyleWrap && highlightWordCheck) {
       highlightStyleWrap.classList.toggle('hidden', !highlightWordCheck.checked);
+    }
+
+    if (toneColorWrap) {
+      toneColorWrap.classList.toggle('hidden', languageSelect.value !== 'zh');
     }
 
     const isContext = studyMode === 'context_to_ko';
@@ -660,7 +897,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (ttsBtn) {
         const slotId = ttsBtn.dataset.ttsSlot;
         C.speakPreviewText({
-          text: getSlotSample(slotId),
+          text: stripBrTags(getSlotSample(slotId)),
           langId: languageSelect.value,
           speed: getTtsSpeed(),
           showToast,
@@ -744,9 +981,16 @@ document.addEventListener('DOMContentLoaded', () => {
       return `<a class="link-btn ${target.cls}" href="${base}{{text:${name}}}" data-base="${base}"${targetAttr} title="${escapeHtml(target.title)}">${target.icon}</a>`;
     }).join('');
 
-    const rawToken = innerSpanClass
-      ? `<span class="${innerSpanClass}">{{${name}}}</span>`
-      : `{{${name}}}`;
+    let rawToken;
+    if (slotId === 'word' && getActiveToneMode() === 'both') {
+      const readingName = getAnkiFieldName('reading');
+      const cls = innerSpanClass ? `${innerSpanClass} ott-word-text` : 'ott-word-text';
+      rawToken = `<span class="${cls}" data-reading="{{text:${readingName}}}">{{${name}}}</span>`;
+    } else {
+      rawToken = innerSpanClass
+        ? `<span class="${innerSpanClass}">{{${name}}}</span>`
+        : `{{${name}}}`;
+    }
     const valueHtml = targets.length
       ? `<span class="link-src">${rawToken}</span>`
       : rawToken;
@@ -756,31 +1000,135 @@ document.addEventListener('DOMContentLoaded', () => {
     return valueHtml + iconsHtml;
   }
 
+  function escapeHtmlAllowBr(str) {
+    return String(str || '')
+      .split(/<br\s*\/?>|\r?\n/gi)
+      .map(escapeHtml)
+      .join('<br>');
+  }
+
+  function detectPinyinTone(syl) {
+    const s = String(syl || '');
+    if (/[āēīōūǖĀĒĪŌŪǕ]/.test(s)) return 1;
+    if (/[áéíóúǘÁÉÍÓÚǗ]/.test(s)) return 2;
+    if (/[ǎěǐǒǔǚǍĚǏǑǓǙ]/.test(s)) return 3;
+    if (/[àèìòùǜÀÈÌÒÙǛ]/.test(s)) return 4;
+    const numMatch = s.match(/([1-4])$/);
+    if (numMatch) return parseInt(numMatch[1], 10);
+    return 5;
+  }
+
+  function buildToneColoredReadingHtml(readingText) {
+    const raw = String(readingText || '');
+    if (!raw) return '';
+    return raw.split(/(\s+)/).map(part => {
+      if (!part || /^\s+$/.test(part)) return escapeHtml(part);
+      if (!/[A-Za-züÜāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ:]/.test(part)) return escapeHtml(part);
+      const tone = detectPinyinTone(part);
+      return `<span class="ott-tone-${tone}">${escapeHtml(part)}</span>`;
+    }).join('');
+  }
+
+  function buildToneColoredWordHtml(wordText, readingText) {
+    const word = String(wordText || '').trim();
+    if (!word || !/[\u4E00-\u9FFF]/.test(word)) return escapeHtml(word);
+    const syls = String(readingText || '').trim().split(/\s+/).filter(Boolean);
+    const chars = Array.from(word);
+    if (!syls.length || chars.length !== syls.length) return escapeHtml(word);
+    return chars.map((ch, idx) => {
+      const tone = detectPinyinTone(syls[idx]);
+      return `<span class="ott-tone-${tone}">${escapeHtml(ch)}</span>`;
+    }).join('');
+  }
+
+  function formatDictHtml(rawText, pal) {
+    const text = String(rawText || '').trim();
+    if (!text) return '';
+    if (formatDictCheck && !formatDictCheck.checked) {
+      return escapeHtmlAllowBr(text);
+    }
+    const items = text
+      .split(/\s*;\s*|<br\s*\/?>|\r?\n/gi)
+      .map(s => s.trim())
+      .filter(Boolean);
+    if (!items.length) return '';
+
+    const badgeStyle = `background-color: ${pal.chipBg}; border: 1px solid ${pal.chipBorder}; color: ${pal.chipText};`;
+    const itemHtml = items.map(item => {
+      const m = item.match(/^\[([^\]]{1,20})\]\s*(.*)$/);
+      if (m) {
+        return `<div class="ott-dict-item"><span class="ott-pos-badge" style="${escapeHtml(badgeStyle)}">${escapeHtml(m[1])}</span><span>${escapeHtml(m[2])}</span></div>`;
+      }
+      const prefix = items.length > 1 ? '• ' : '';
+      return `<div class="ott-dict-item">${prefix}${escapeHtml(item)}</div>`;
+    }).join('');
+    return `<div class="ott-dict-list">${itemHtml}</div>`;
+  }
+
   function highlightTextHtml(sentence, word, hlCssText) {
     const text = String(sentence || '');
     const target = String(word || '').trim();
-    if (!target || !highlightWordCheck || !highlightWordCheck.checked) return escapeHtml(text);
-    const escapedRe = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const re = new RegExp(escapedRe, 'gi');
-    let last = 0;
-    let out = '';
-    let m;
-    while ((m = re.exec(text)) !== null) {
-      if (m.index > last) out += escapeHtml(text.slice(last, m.index));
-      out += `<span class="ott-hl" style="${escapeHtml(hlCssText)}">${escapeHtml(m[0])}</span>`;
-      last = m.index + m[0].length;
-      if (m[0].length === 0) break;
+    if (!target || !highlightWordCheck || !highlightWordCheck.checked) {
+      return escapeHtmlAllowBr(text);
     }
-    if (last < text.length) out += escapeHtml(text.slice(last));
-    return out || escapeHtml(text);
+
+    const lines = text.split(/<br\s*\/?>|\r?\n/gi);
+    const isLatin = /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9'’-]*$/.test(target);
+    const latinBoundary = "[^A-Za-zÀ-ÖØ-öø-ÿ0-9]";
+    const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const makePattern = (expr) => isLatin
+      ? new RegExp(`(^|${latinBoundary})(${expr})(?=${latinBoundary}|$)`, 'gi')
+      : new RegExp(expr, 'gi');
+
+    const runLines = (expr) => {
+      let count = 0;
+      const rendered = lines.map(line => {
+        const re = makePattern(expr);
+        let last = 0;
+        let out = '';
+        let m;
+        while ((m = re.exec(line)) !== null) {
+          if (m.index > last) out += escapeHtml(line.slice(last, m.index));
+          if (isLatin) {
+            if (m[1]) out += escapeHtml(m[1]);
+            out += `<span class="ott-hl" style="${escapeHtml(hlCssText)}">${escapeHtml(m[2])}</span>`;
+          } else {
+            out += `<span class="ott-hl" style="${escapeHtml(hlCssText)}">${escapeHtml(m[0])}</span>`;
+          }
+          count++;
+          last = m.index + m[0].length;
+          if (m[0].length === 0) break;
+        }
+        if (last < line.length) out += escapeHtml(line.slice(last));
+        return out || escapeHtml(line);
+      });
+      return { count, html: rendered.join('<br>') };
+    };
+
+    const primaryRes = runLines(escapeRe(target));
+    if (primaryRes.count > 0 || !isLatin || !/^[A-Za-z]{4,}$/.test(target)) {
+      return primaryRes.html;
+    }
+
+    const stemExpr = escapeRe(target.replace(/e$/i, '')) + '[a-z]{0,4}';
+    return runLines(stemExpr).html;
   }
 
   function parseOttShowTitles(tagsStr) {
-    return String(tagsStr || '')
+    const seen = new Set();
+    const out = [];
+    String(tagsStr || '')
       .split(/\s+/)
-      .map(tok => tok.trim())
-      .filter(tok => tok.indexOf('OttSub_') === 0 && tok.length > 7)
-      .map(tok => tok.slice(7).replace(/_/g, ' '));
+      .forEach(raw => {
+        const tok = raw.trim();
+        if (!tok || /^(ottsub|lang_[a-z0-9-]+|marked|leech)$/i.test(tok)) return;
+        const title = tok.replace(/^OttSub(?:_|::)/i, '').replace(/_/g, ' ').trim();
+        if (title && !seen.has(title)) {
+          seen.add(title);
+          out.push(title);
+        }
+      });
+    return out;
   }
 
   // ===== 8. OttSub Anki 앞면 · 뒷면 · CSS 생성 =====
@@ -825,41 +1173,152 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (opts.hasHighlight) {
       parts.push(`  function highlightTargets() {
+    var latinWordRe = /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9'’-]*$/;
+    var latinBound = '[^A-Za-zÀ-ÖØ-öø-ÿ0-9]';
+    var escRe = function (s) { return s.replace(/[.*+?^$()|[\\]\\\\{}]/g, '\\\\$&'); };
     each(document.querySelectorAll('.ott-sent-orig-text[data-word]'), function (el) {
       if (el.getAttribute('data-ott-hl') === '1') return;
       var word = (el.getAttribute('data-word') || '').trim();
       if (!word) return;
       el.setAttribute('data-ott-hl', '1');
-      var re = new RegExp(word.replace(/[.*+?^$()|[\\]\\\\{}]/g, '\\\\$&'), 'gi');
-      var nodes = [];
-      (function walk(node) {
-        for (var c = node.firstChild; c; c = c.nextSibling) {
-          if (c.nodeType === 3) nodes.push(c);
-          else if (c.nodeType === 1 && !/^(SCRIPT|STYLE)$/i.test(c.tagName)) walk(c);
-        }
-      })(el);
-      each(nodes, function (textNode) {
-        var val = textNode.nodeValue;
-        re.lastIndex = 0;
-        if (!re.test(val)) return;
-        re.lastIndex = 0;
-        var frag = document.createDocumentFragment();
-        var last = 0, m;
-        while ((m = re.exec(val)) !== null) {
-          if (m.index > last) frag.appendChild(document.createTextNode(val.slice(last, m.index)));
-          var span = document.createElement('span');
-          span.className = 'ott-hl';
-          span.textContent = m[0];
-          frag.appendChild(span);
-          last = m.index + m[0].length;
-          if (m[0].length === 0) break;
-        }
-        if (last < val.length) frag.appendChild(document.createTextNode(val.slice(last)));
-        textNode.parentNode.replaceChild(frag, textNode);
-      });
+      var isLatin = latinWordRe.test(word);
+      var applyRe = function (expr) {
+        var nodes = [];
+        (function walk(node) {
+          for (var c = node.firstChild; c; c = c.nextSibling) {
+            if (c.nodeType === 3) nodes.push(c);
+            else if (c.nodeType === 1 && !/^(SCRIPT|STYLE)$/i.test(c.tagName)) walk(c);
+          }
+        })(el);
+        var hits = 0;
+        var re = isLatin
+          ? new RegExp('(^|' + latinBound + ')(' + expr + ')(?=' + latinBound + '|$)', 'gi')
+          : new RegExp(expr, 'gi');
+        each(nodes, function (textNode) {
+          var val = textNode.nodeValue;
+          re.lastIndex = 0;
+          if (!re.test(val)) return;
+          re.lastIndex = 0;
+          var frag = document.createDocumentFragment();
+          var last = 0, m;
+          while ((m = re.exec(val)) !== null) {
+            if (m.index > last) frag.appendChild(document.createTextNode(val.slice(last, m.index)));
+            if (isLatin && m[1]) frag.appendChild(document.createTextNode(m[1]));
+            var span = document.createElement('span');
+            span.className = 'ott-hl';
+            span.textContent = isLatin ? m[2] : m[0];
+            frag.appendChild(span);
+            hits++;
+            last = m.index + m[0].length;
+            if (m[0].length === 0) break;
+          }
+          if (last < val.length) frag.appendChild(document.createTextNode(val.slice(last)));
+          textNode.parentNode.replaceChild(frag, textNode);
+        });
+        return hits;
+      };
+      var count = applyRe(escRe(word));
+      if (count === 0 && isLatin && /^[A-Za-z]{4,}$/.test(word)) {
+        applyRe(escRe(word.replace(/e$/i, '')) + '[a-z]{0,4}');
+      }
     });
   }
   highlightTargets();`);
+    }
+
+    if (opts.hasDictFormat) {
+      parts.push(`  function formatDictionary() {
+    var decoder = document.createElement('div');
+    each(document.querySelectorAll('.ott-dict-body'), function (el) {
+      if (el.getAttribute('data-ott-fmt') === '1') return;
+      el.setAttribute('data-ott-fmt', '1');
+      var rawHtml = el.innerHTML || '';
+      if (!rawHtml.trim()) return;
+      var chunks = rawHtml.split(/<br\\s*\\/?>/i);
+      var items = [];
+      each(chunks, function (chunk) {
+        decoder.innerHTML = chunk;
+        var txt = (decoder.textContent || '').replace(/\\r?\\n/g, ' ');
+        each(txt.split(/\\s*;\\s*/), function (seg) {
+          var clean = seg.trim();
+          if (clean) items.push(clean);
+        });
+      });
+      if (!items.length) return;
+      var list = document.createElement('div');
+      list.className = 'ott-dict-list';
+      each(items, function (item) {
+        var row = document.createElement('div');
+        row.className = 'ott-dict-item';
+        var m = item.match(/^\\[([^\\]]{1,20})\\]\\s*(.*)$/);
+        if (m) {
+          var badge = document.createElement('span');
+          badge.className = 'ott-pos-badge';
+          badge.textContent = m[1];
+          row.appendChild(badge);
+          row.appendChild(document.createTextNode(m[2]));
+        } else {
+          row.textContent = (items.length > 1 ? '• ' : '') + item;
+        }
+        list.appendChild(row);
+      });
+      el.innerHTML = '';
+      el.appendChild(list);
+    });
+  }
+  formatDictionary();`);
+    }
+
+    if (opts.toneMode && opts.toneMode !== 'off') {
+      parts.push(`  function applyToneColors() {
+    var detectTone = function (s) {
+      if (/[āēīōūǖĀĒĪŌŪǕ]/.test(s)) return 1;
+      if (/[áéíóúǘÁÉÍÓÚǗ]/.test(s)) return 2;
+      if (/[ǎěǐǒǔǚǍĚǏǑǓǙ]/.test(s)) return 3;
+      if (/[àèìòùǜÀÈÌÒÙǛ]/.test(s)) return 4;
+      var nm = s.match(/([1-4])$/);
+      return nm ? parseInt(nm[1], 10) : 5;
+    };
+    each(document.querySelectorAll('.ott-reading'), function (el) {
+      if (el.getAttribute('data-ott-tone') === '1') return;
+      var raw = el.textContent || '';
+      if (!raw.trim()) return;
+      el.setAttribute('data-ott-tone', '1');
+      var frag = document.createDocumentFragment();
+      each(raw.split(/(\\s+)/), function (part) {
+        if (!part || /^\\s+$/.test(part) || !/[A-Za-züÜāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ:]/.test(part)) {
+          if (part) frag.appendChild(document.createTextNode(part));
+          return;
+        }
+        var sp = document.createElement('span');
+        sp.className = 'ott-tone-' + detectTone(part);
+        sp.textContent = part;
+        frag.appendChild(sp);
+      });
+      el.innerHTML = '';
+      el.appendChild(frag);
+    });${opts.toneMode === 'both' ? `
+    each(document.querySelectorAll('.ott-word-text[data-reading]'), function (el) {
+      if (el.getAttribute('data-ott-tone') === '1') return;
+      var word = (el.textContent || '').trim();
+      var reading = (el.getAttribute('data-reading') || '').trim();
+      if (!word || !reading || !/[\\u4E00-\\u9FFF]/.test(word)) return;
+      var syls = reading.split(/\\s+/).filter(Boolean);
+      var chars = Array.from ? Array.from(word) : word.split('');
+      if (!syls.length || chars.length !== syls.length) return;
+      el.setAttribute('data-ott-tone', '1');
+      var frag = document.createDocumentFragment();
+      each(chars, function (ch, idx) {
+        var sp = document.createElement('span');
+        sp.className = 'ott-tone-' + detectTone(syls[idx]);
+        sp.textContent = ch;
+        frag.appendChild(sp);
+      });
+      el.innerHTML = '';
+      el.appendChild(frag);
+    });` : ''}
+  }
+  applyToneColors();`);
     }
 
     if (opts.hasBadge) {
@@ -868,9 +1327,9 @@ document.addEventListener('DOMContentLoaded', () => {
       var tags = (el.getAttribute('data-tags') || '').split(/\\s+/);
       var shows = [];
       each(tags, function (tok) {
-        if (tok.indexOf('OttSub_') === 0 && tok.length > 7) {
-          shows.push(tok.slice(7).replace(/_/g, ' '));
-        }
+        if (!tok || /^(ottsub|lang_[a-z0-9-]+|marked|leech)$/i.test(tok)) return;
+        var title = tok.replace(/^OttSub(?:_|::)/i, '').replace(/_/g, ' ').trim();
+        if (title && shows.indexOf(title) === -1) shows.push(title);
       });
       if (shows.length) {
         el.textContent = '🎬 ' + shows.join(' · ');
@@ -944,7 +1403,7 @@ ${parts.join('\n')}
     if (!lines.length) return '';
 
     const guardField = opts.includeOrig && opts.includeKo ? '' : (opts.includeOrig ? origName : koName);
-    const boxHtml = `<div class="ott-example-box is-${boxStyle}">\n  ${lines.join('\n  ')}\n</div>`;
+    const boxHtml = `<div class="ott-example-box is-${boxStyle}">${lines.join('')}</div>`;
     return guardField ? `{{#${guardField}}}${boxHtml}{{/${guardField}}}` : boxHtml;
   }
 
@@ -979,15 +1438,17 @@ ${parts.join('\n')}
         const box = buildAnkiExampleBoxHtml({ includeOrig: false, includeKo: true, withOrigTts: false });
         parts.push(`{{#${sentKoName}}}<details class="ott-hint-details"><summary>${escapeHtml(t('ottsub.card.sentenceKoHintBtn'))}</summary>${box}</details>{{/${sentKoName}}}`);
       }
-      // keep koName referenced cleanly
       void koName;
     }
 
     const wrapped = C.wrapCardBox(parts.join('\n\n'), deco);
+    const toneMode = getActiveToneMode();
     const script = buildOttCardScript({
       hasLinkSrc: wrapped.includes('class="link-src"'),
       hasHighlight: Boolean(highlightWordCheck && highlightWordCheck.checked && wrapped.includes('ott-sent-orig-text')),
       hasBadge: Boolean(showBadgeCheck && showBadgeCheck.checked),
+      hasDictFormat: false,
+      toneMode: (toneMode !== 'off' && (readMode !== 'hide' || toneMode === 'both')) ? toneMode : 'off',
     });
     return script ? `${wrapped}\n\n${script}` : wrapped;
   }
@@ -999,6 +1460,8 @@ ${parts.join('\n')}
 
     const dictName = getAnkiFieldName('dictionary');
     const hrTag = showHrAnswer.checked ? '<hr id="answer">' : '';
+    const sentMode = frontSentenceModeSelect ? frontSentenceModeSelect.value : 'hint';
+    const backOrigTts = studyMode === 'ko_to_word' || (studyMode === 'word_to_ko' && sentMode !== 'show');
 
     if (studyMode === 'ko_to_word') {
       parts.push(`<div class="ott-slot-korean ott-korean">${buildAnkiFieldInner('korean', false)}</div>`);
@@ -1013,7 +1476,7 @@ ${parts.join('\n')}
     const exBox = buildAnkiExampleBoxHtml({
       includeOrig: true,
       includeKo: true,
-      withOrigTts: studyMode === 'ko_to_word',
+      withOrigTts: backOrigTts,
     });
     if (exBox) parts.push(exBox);
 
@@ -1028,6 +1491,8 @@ ${parts.join('\n')}
       hasLinkSrc: wrapped.includes('class="link-src"'),
       hasHighlight: Boolean(highlightWordCheck && highlightWordCheck.checked && wrapped.includes('ott-sent-orig-text')),
       hasBadge: Boolean(showBadgeCheck && showBadgeCheck.checked),
+      hasDictFormat: Boolean(formatDictCheck && formatDictCheck.checked),
+      toneMode: getActiveToneMode(),
     });
     return script ? `${wrapped}\n\n${script}` : wrapped;
   }
@@ -1135,6 +1600,10 @@ ${parts.join('\n')}
   box-sizing: border-box;
 }
 
+.ott-example-box:empty {
+  display: none;
+}
+
 .ott-example-box.is-card {
   padding: 12px 14px;
   border-radius: 12px;
@@ -1198,7 +1667,36 @@ ${parts.join('\n')}
   margin-top: 8px;
 }
 
-/* ${t('editor.cssComment.fieldStyles')} */${slotLightCss}`;
+${formatDictCheck && formatDictCheck.checked ? `.ott-dict-list {
+  display: inline-block;
+  text-align: ${isRtl ? 'right' : 'left'};
+  max-width: 100%;
+}
+
+.ott-dict-item {
+  margin: 3px 0;
+  line-height: 1.45;
+}
+
+.ott-pos-badge {
+  display: inline-block;
+  font-size: 0.78em;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-right: 6px;
+  background-color: ${lightPal.chipBg};
+  border: 1px solid ${lightPal.chipBorder};
+  color: ${lightPal.chipText};
+}
+
+` : ''}${getActiveToneMode() !== 'off' ? `.ott-tone-1 { color: #dc2626; }
+.ott-tone-2 { color: #16a34a; }
+.ott-tone-3 { color: #2563eb; }
+.ott-tone-4 { color: #9333ea; }
+.ott-tone-5 { color: #64748b; }
+
+` : ''}/* ${t('editor.cssComment.fieldStyles')} */${slotLightCss}`;
 
     const extraNightCss = `
 
@@ -1235,7 +1733,20 @@ ${parts.join('\n')}
   color: ${nightPal.chipText};
 }
 
-/* ${t('editor.cssComment.nightModeFields')} */${slotNightCss}`;
+${formatDictCheck && formatDictCheck.checked ? `.nightMode .ott-pos-badge,
+.night_mode .ott-pos-badge {
+  background-color: ${nightPal.chipBg};
+  border-color: ${nightPal.chipBorder};
+  color: ${nightPal.chipText};
+}
+
+` : ''}${getActiveToneMode() !== 'off' ? `.nightMode .ott-tone-1, .night_mode .ott-tone-1 { color: #fda4af; }
+.nightMode .ott-tone-2, .night_mode .ott-tone-2 { color: #86efac; }
+.nightMode .ott-tone-3, .night_mode .ott-tone-3 { color: #93c5fd; }
+.nightMode .ott-tone-4, .night_mode .ott-tone-4 { color: #d8b4fe; }
+.nightMode .ott-tone-5, .night_mode .ott-tone-5 { color: #94a3b8; }
+
+` : ''}/* ${t('editor.cssComment.nightModeFields')} */${slotNightCss}`;
 
     return C.generateBaseCardCss({
       deco,
@@ -1260,6 +1771,7 @@ ${parts.join('\n')}
     const pal = getOttPalette(isDark);
     const isRtl = rtlForce.checked;
     const hrHtml = C.getPreviewHrHtml(deco, isDark);
+    const toneMode = getActiveToneMode();
 
     const hlCssText = [
       'font-weight: 700;',
@@ -1280,20 +1792,26 @@ ${parts.join('\n')}
 
     const buildPreviewBadge = () => {
       if (!showBadgeCheck || !showBadgeCheck.checked) return '';
-      const shows = parseOttShowTitles(tagsSampleInput ? tagsSampleInput.value : '');
+      const shows = parseOttShowTitles(getPreviewTagsValue());
       if (!shows.length) return '';
       return `<div class="ott-show-badge" style="background-color: ${escapeHtml(pal.badgeBg)}; color: ${escapeHtml(pal.badgeColor)};">🎬 ${escapeHtml(shows.join(' · '))}</div>`;
     };
 
     const buildPreviewWordGroup = (withTts, readingMode) => {
       const wordText = getSlotSample('word');
-      const icons = wrapPreviewIcons(buildPreviewLinkButtons('word', wordText) + (withTts ? buildPreviewTtsBtn('word') : ''));
-      const wordHtml = `<div class="ott-word-block" data-ott-slot="word" style="${escapeHtml(slotStyleStr('word'))}">${escapeHtml(wordText)}${icons}</div>`;
-
       const readText = getSlotSample('reading');
+      const wordDisplay = toneMode === 'both'
+        ? buildToneColoredWordHtml(wordText, readText)
+        : escapeHtml(wordText);
+      const icons = wrapPreviewIcons(buildPreviewLinkButtons('word', wordText) + (withTts && wordText ? buildPreviewTtsBtn('word') : ''));
+      const wordHtml = `<div class="ott-word-block" data-ott-slot="word" style="${escapeHtml(slotStyleStr('word'))}">${wordDisplay}${icons}</div>`;
+
       let readHtml = '';
       if (readingMode !== 'hide' && readText) {
-        const inner = `<div class="ott-reading" data-ott-slot="reading" style="${escapeHtml(slotStyleStr('reading'))}">${escapeHtml(readText)}</div>`;
+        const readDisplay = toneMode !== 'off'
+          ? buildToneColoredReadingHtml(readText)
+          : escapeHtml(readText);
+        const inner = `<div class="ott-reading" data-ott-slot="reading" style="${escapeHtml(slotStyleStr('reading'))}">${readDisplay}</div>`;
         readHtml = readingMode === 'hint'
           ? `<details class="ott-hint-details"><summary style="${escapeHtml(summaryStyleStr)}">${escapeHtml(t('ottsub.card.readingHintBtn'))}</summary>${inner}</details>`
           : inner;
@@ -1303,8 +1821,9 @@ ${parts.join('\n')}
 
     const buildPreviewKorean = () => {
       const koText = getSlotSample('korean');
+      if (!koText && loadedCards.length > 0) return '';
       const icons = wrapPreviewIcons(buildPreviewLinkButtons('korean', koText));
-      return `<div class="ott-korean" data-ott-slot="korean" style="${escapeHtml(slotStyleStr('korean'))}">${escapeHtml(koText)}${icons}</div>`;
+      return `<div class="ott-korean" data-ott-slot="korean" style="${escapeHtml(slotStyleStr('korean'))}">${escapeHtmlAllowBr(koText)}${icons}</div>`;
     };
 
     const buildPreviewExampleBox = (opts) => {
@@ -1319,13 +1838,17 @@ ${parts.join('\n')}
       const lines = [];
       if (opts.includeOrig) {
         const sentText = getSlotSample('sentenceOrig');
-        const wordText = getSlotSample('word');
-        const icons = wrapPreviewIcons(opts.withOrigTts ? buildPreviewTtsBtn('sentenceOrig') : '');
-        lines.push(`<div class="ott-sent-orig" data-ott-slot="sentenceOrig" style="${escapeHtml(slotStyleStr('sentenceOrig'))}">${highlightTextHtml(sentText, wordText, hlCssText)}${icons}</div>`);
+        if (sentText) {
+          const wordText = getSlotSample('word');
+          const icons = wrapPreviewIcons(opts.withOrigTts ? buildPreviewTtsBtn('sentenceOrig') : '');
+          lines.push(`<div class="ott-sent-orig" data-ott-slot="sentenceOrig" style="${escapeHtml(slotStyleStr('sentenceOrig'))}">${highlightTextHtml(sentText, wordText, hlCssText)}${icons}</div>`);
+        }
       }
       if (opts.includeKo) {
         const koSentText = getSlotSample('sentenceKo');
-        lines.push(`<div class="ott-sent-ko" data-ott-slot="sentenceKo" style="${escapeHtml(slotStyleStr('sentenceKo'))}">${escapeHtml(koSentText)}</div>`);
+        if (koSentText) {
+          lines.push(`<div class="ott-sent-ko" data-ott-slot="sentenceKo" style="${escapeHtml(slotStyleStr('sentenceKo'))}">${escapeHtmlAllowBr(koSentText)}</div>`);
+        }
       }
       if (!lines.length) return '';
       return `<div class="ott-example-box is-${boxStyle}" style="${escapeHtml(boxInline)}">${lines.join('')}</div>`;
@@ -1341,41 +1864,50 @@ ${parts.join('\n')}
       if (studyMode === 'word_to_ko') {
         parts.push(buildPreviewWordGroup(true, readMode));
         if (sentMode === 'show') {
-          parts.push(buildPreviewExampleBox({ includeOrig: true, includeKo: false, withOrigTts: true }));
+          const box = buildPreviewExampleBox({ includeOrig: true, includeKo: false, withOrigTts: true });
+          if (box) parts.push(box);
         } else if (sentMode === 'hint') {
           const box = buildPreviewExampleBox({ includeOrig: true, includeKo: false, withOrigTts: true });
-          parts.push(`<details class="ott-hint-details"><summary style="${escapeHtml(summaryStyleStr)}">${escapeHtml(t('ottsub.card.sentenceHintBtn'))}</summary>${box}</details>`);
+          if (box) parts.push(`<details class="ott-hint-details"><summary style="${escapeHtml(summaryStyleStr)}">${escapeHtml(t('ottsub.card.sentenceHintBtn'))}</summary>${box}</details>`);
         }
       } else if (studyMode === 'context_to_ko') {
         parts.push(buildPreviewWordGroup(true, readMode));
-        parts.push(buildPreviewExampleBox({ includeOrig: true, includeKo: false, withOrigTts: true }));
+        const box = buildPreviewExampleBox({ includeOrig: true, includeKo: false, withOrigTts: true });
+        if (box) parts.push(box);
       } else {
-        parts.push(buildPreviewKorean());
+        const koHtml = buildPreviewKorean();
+        if (koHtml) parts.push(koHtml);
         if (sentMode === 'show') {
-          parts.push(buildPreviewExampleBox({ includeOrig: false, includeKo: true, withOrigTts: false }));
+          const box = buildPreviewExampleBox({ includeOrig: false, includeKo: true, withOrigTts: false });
+          if (box) parts.push(box);
         } else if (sentMode === 'hint') {
           const box = buildPreviewExampleBox({ includeOrig: false, includeKo: true, withOrigTts: false });
-          parts.push(`<details class="ott-hint-details"><summary style="${escapeHtml(summaryStyleStr)}">${escapeHtml(t('ottsub.card.sentenceKoHintBtn'))}</summary>${box}</details>`);
+          if (box) parts.push(`<details class="ott-hint-details"><summary style="${escapeHtml(summaryStyleStr)}">${escapeHtml(t('ottsub.card.sentenceKoHintBtn'))}</summary>${box}</details>`);
         }
       }
     } else {
+      const sentMode = frontSentenceModeSelect ? frontSentenceModeSelect.value : 'hint';
+      const backOrigTts = studyMode === 'ko_to_word' || (studyMode === 'word_to_ko' && sentMode !== 'show');
       if (studyMode === 'ko_to_word') {
-        parts.push(buildPreviewKorean());
+        const koHtml = buildPreviewKorean();
+        if (koHtml) parts.push(koHtml);
         if (showHrAnswer.checked) parts.push(hrHtml);
         parts.push(buildPreviewWordGroup(true, 'show'));
       } else {
         parts.push(buildPreviewWordGroup(false, 'show'));
         if (showHrAnswer.checked) parts.push(hrHtml);
-        parts.push(buildPreviewKorean());
+        const koHtml = buildPreviewKorean();
+        if (koHtml) parts.push(koHtml);
       }
-      parts.push(buildPreviewExampleBox({
+      const exHtml = buildPreviewExampleBox({
         includeOrig: true,
         includeKo: true,
-        withOrigTts: studyMode === 'ko_to_word',
-      }));
+        withOrigTts: backOrigTts,
+      });
+      if (exHtml) parts.push(exHtml);
       const dictSample = getSlotSample('dictionary');
       if (dictSample) {
-        const dictEl = `<div class="ott-dict-body" data-ott-slot="dictionary" style="${escapeHtml(slotStyleStr('dictionary'))}">${escapeHtml(dictSample)}</div>`;
+        const dictEl = `<div class="ott-dict-body" data-ott-slot="dictionary" style="${escapeHtml(slotStyleStr('dictionary'))}">${formatDictHtml(dictSample, pal)}</div>`;
         if (collapseDictCheck && collapseDictCheck.checked) {
           parts.push(`<details class="ott-dict-details"><summary style="${escapeHtml(summaryStyleStr)}">${escapeHtml(t('ottsub.card.dictToggleBtn'))}</summary>${dictEl}</details>`);
         } else {
@@ -1432,8 +1964,10 @@ ${parts.join('\n')}
         exampleBoxStyle: exampleBoxStyleSelect ? exampleBoxStyleSelect.value : 'card',
         frontReadingMode: frontReadingModeSelect ? frontReadingModeSelect.value : 'hide',
         frontSentenceMode: frontSentenceModeSelect ? frontSentenceModeSelect.value : 'hint',
+        toneColorMode: toneColorModeSelect ? toneColorModeSelect.value : 'off',
         highlightWord: highlightWordCheck ? highlightWordCheck.checked : true,
         highlightStyle: highlightStyleSelect ? highlightStyleSelect.value : 'tint',
+        formatDict: formatDictCheck ? formatDictCheck.checked : true,
         collapseDict: collapseDictCheck ? collapseDictCheck.checked : true,
         showBadge: showBadgeCheck ? showBadgeCheck.checked : true,
         wordDictLink: wordDictCheck ? wordDictCheck.checked : true,
@@ -1533,10 +2067,14 @@ ${parts.join('\n')}
         if (frontSentenceModeSelect && ['hide', 'hint', 'show'].includes(content.frontSentenceMode)) {
           frontSentenceModeSelect.value = content.frontSentenceMode;
         }
+        if (toneColorModeSelect && ['off', 'reading', 'both'].includes(content.toneColorMode)) {
+          toneColorModeSelect.value = content.toneColorMode;
+        }
         if (highlightWordCheck && content.highlightWord !== undefined) highlightWordCheck.checked = Boolean(content.highlightWord);
         if (highlightStyleSelect && ['tint', 'underline', 'bold'].includes(content.highlightStyle)) {
           highlightStyleSelect.value = content.highlightStyle;
         }
+        if (formatDictCheck && content.formatDict !== undefined) formatDictCheck.checked = Boolean(content.formatDict);
         if (collapseDictCheck && content.collapseDict !== undefined) collapseDictCheck.checked = Boolean(content.collapseDict);
         if (showBadgeCheck && content.showBadge !== undefined) showBadgeCheck.checked = Boolean(content.showBadge);
         if (wordDictCheck && content.wordDictLink !== undefined) wordDictCheck.checked = Boolean(content.wordDictLink);
@@ -1615,8 +2153,10 @@ ${parts.join('\n')}
     if (exampleBoxStyleSelect) exampleBoxStyleSelect.value = 'card';
     if (frontReadingModeSelect) frontReadingModeSelect.value = 'hide';
     if (frontSentenceModeSelect) frontSentenceModeSelect.value = 'hint';
+    if (toneColorModeSelect) toneColorModeSelect.value = 'off';
     if (highlightWordCheck) highlightWordCheck.checked = true;
     if (highlightStyleSelect) highlightStyleSelect.value = 'tint';
+    if (formatDictCheck) formatDictCheck.checked = true;
     if (collapseDictCheck) collapseDictCheck.checked = true;
     if (showBadgeCheck) showBadgeCheck.checked = true;
 
@@ -1752,12 +2292,47 @@ ${parts.join('\n')}
       });
     });
 
-    [exampleBoxStyleSelect, frontReadingModeSelect, frontSentenceModeSelect, highlightStyleSelect].forEach(el => {
+    [exampleBoxStyleSelect, frontReadingModeSelect, frontSentenceModeSelect, toneColorModeSelect, highlightStyleSelect].forEach(el => {
       if (el) el.addEventListener('change', () => updateAll());
     });
-    [highlightWordCheck, collapseDictCheck, showBadgeCheck, wordDictCheck, wordWikiCheck, wordTtsCheck, sentTtsCheck, koreanSubDictCheck].forEach(el => {
+    [highlightWordCheck, formatDictCheck, collapseDictCheck, showBadgeCheck, wordDictCheck, wordWikiCheck, wordTtsCheck, sentTtsCheck, koreanSubDictCheck].forEach(el => {
       if (el) el.addEventListener('change', () => updateAll());
     });
+
+    if (importFileBtn && importFileInput) {
+      importFileBtn.addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', async () => {
+        const file = importFileInput.files && importFileInput.files[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          loadOttDeckFromText(text, file.name);
+        } catch (err) {
+          console.warn('OttSub file read error:', err);
+          showToast(t('ottsub.toast.deckEmpty'));
+        } finally {
+          importFileInput.value = '';
+        }
+      });
+    }
+    if (cardPrevBtn) {
+      cardPrevBtn.addEventListener('click', () => {
+        if (!loadedCards.length) return;
+        loadedCardIndex = (loadedCardIndex - 1 + loadedCards.length) % loadedCards.length;
+        updateDeckBarUi();
+        renderPreview();
+      });
+    }
+    if (cardNextBtn) {
+      cardNextBtn.addEventListener('click', () => {
+        if (!loadedCards.length) return;
+        loadedCardIndex = (loadedCardIndex + 1) % loadedCards.length;
+        updateDeckBarUi();
+        renderPreview();
+      });
+    }
+    if (exportReadyTsvBtn) exportReadyTsvBtn.addEventListener('click', exportAnkiReadyTsv);
+    if (clearDeckBtn) clearDeckBtn.addEventListener('click', clearLoadedDeck);
 
     slots.forEach((slot, idx) => {
       if (slot.nameInput) {
@@ -1790,7 +2365,7 @@ ${parts.join('\n')}
       ttsSpeedPreviewBtn.addEventListener('click', () => {
         const useSentence = (!wordTtsCheck || !wordTtsCheck.checked) && (sentTtsCheck && sentTtsCheck.checked);
         C.speakPreviewText({
-          text: getSlotSample(useSentence ? 'sentenceOrig' : 'word'),
+          text: stripBrTags(getSlotSample(useSentence ? 'sentenceOrig' : 'word')),
           langId: languageSelect.value,
           speed: getTtsSpeed(),
           showToast,
@@ -1918,5 +2493,6 @@ ${parts.join('\n')}
     onLanguageChange(true, true, { prevLang });
   }
 
+  updateDeckBarUi();
   updateAll(false);
 });

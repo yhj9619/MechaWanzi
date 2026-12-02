@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css?v=20261201a">
   <link rel="stylesheet" href="../assets/css/editor.css?v=20261201a">
-  <link rel="stylesheet" href="../assets/css/ottSubEditor.css?v=20261201a">
+  <link rel="stylesheet" href="../assets/css/ottSubEditor.css?v=20261202b">
 </head>
 <body>
   <nav data-site-nav="ottsub"></nav>
@@ -154,6 +154,15 @@
                 <p class="ott-context-note hidden" id="ottFrontSentenceContextNote" data-i18n="ottsub.layout.frontSentenceContextHint">문맥 학습 방향에서는 앞면에 원문 자막 예문이 항상 보여요.</p>
               </div>
 
+              <div class="form-group" id="ottToneColorWrap" style="margin-bottom: 0;">
+                <label for="ottToneColorMode" class="form-label" data-i18n="ottsub.layout.toneColorLabel">중국어 성조 색상 입히기 (OttSub 스타일)</label>
+                <select id="ottToneColorMode" class="form-select small-select">
+                  <option value="off" selected data-i18n="ottsub.layout.toneColorOff">사용 안 함</option>
+                  <option value="reading" data-i18n="ottsub.layout.toneColorReading">병음에만 입히기</option>
+                  <option value="both" data-i18n="ottsub.layout.toneColorBoth">병음 + 한자 모두 입히기</option>
+                </select>
+              </div>
+
               <div class="ott-inline-row">
                 <label class="custom-checkbox">
                   <input type="checkbox" id="ottHighlightWord" checked>
@@ -168,6 +177,11 @@
                   </select>
                 </div>
               </div>
+
+              <label class="custom-checkbox" style="margin-bottom: 0;">
+                <input type="checkbox" id="ottFormatDict" checked>
+                <span data-i18n="ottsub.layout.formatDict">사전 뜻(Dictionary) 세미콜론(;) 줄바꿈 · 품사 배지 정리</span>
+              </label>
 
               <label class="custom-checkbox" style="margin-bottom: 0;">
                 <input type="checkbox" id="ottCollapseDict" checked>
@@ -352,7 +366,7 @@
                   <div class="form-group">
                     <label for="ott_tags_sample" class="form-label" data-i18n="ottsub.fields.sampleLabel">미리보기 예시</label>
                     <input type="text" id="ott_tags_sample" class="form-input">
-                    <p class="ott-tags-help" data-i18n="ottsub.fields.tagsSampleHelp">OttSub_작품명 태그가 있으면 카드 위에 🎬 배지로 표시돼요 (예: OttSub lang_zh OttSub_창란결)</p>
+                    <p class="ott-tags-help" data-i18n="ottsub.fields.tagsSampleHelp">Tags에 작품명이 있으면 카드 위에 🎬 배지로 표시돼요 (예: 창란결, 조춘청랑 — OttSub_ 접두사나 lang_ 태그는 자동 정리돼요)</p>
                   </div>
                 </div>
               </div>
@@ -463,6 +477,30 @@
             </div>
           </div>
 
+          <!-- 내 OttSub 단어장(.tsv / .json) 불러와 실제 단어로 미리보기 -->
+          <div class="ott-deck-bar" id="ottDeckBar">
+            <input type="file" id="ottImportFileInput" accept=".tsv,.txt,.json" class="hidden">
+            <div class="ott-deck-empty" id="ottDeckEmpty">
+              <button type="button" id="ottImportFileBtn" class="ott-deck-import-btn" data-i18n="ottsub.deck.importBtn" data-i18n-attr="title:ottsub.deck.importTitle" title="OttSub에서 내보낸 Anki .tsv 또는 백업 .json 파일을 불러와 실제 단어로 미리볼 수 있어요">
+                📥 내 OttSub 단어장(.tsv / .json) 불러와 미리보기
+              </button>
+            </div>
+            <div class="ott-deck-loaded hidden" id="ottDeckLoaded">
+              <span class="ott-deck-meta" id="ottDeckInfo"></span>
+              <div class="ott-deck-actions">
+                <div class="ott-deck-pager">
+                  <button type="button" id="ottCardPrevBtn" class="ott-deck-page-btn" data-i18n-attr="title:ottsub.deck.prevTitle" title="이전 단어" aria-label="이전 단어">◀</button>
+                  <span class="ott-deck-index" id="ottCardIndexText">1 / 1</span>
+                  <button type="button" id="ottCardNextBtn" class="ott-deck-page-btn" data-i18n-attr="title:ottsub.deck.nextTitle" title="다음 단어" aria-label="다음 단어">▶</button>
+                </div>
+                <button type="button" id="ottExportReadyTsvBtn" class="ott-deck-export-btn" data-i18n="ottsub.deck.exportBtn" data-i18n-attr="title:ottsub.deck.exportTitle" title="HTML·탭·태그 헤더(#separator:tab, #html:true, #tags column:7)를 붙여 Anki에서 바로 인식되게 다시 저장해요">
+                  ⬇️ Anki 바로가져오기용 .tsv
+                </button>
+                <button type="button" id="ottClearDeckBtn" class="ott-deck-clear-btn" data-i18n="ottsub.deck.clearBtn" data-i18n-attr="title:ottsub.deck.clearTitle" title="불러온 단어장 닫고 기본 예시로 돌아가기" aria-label="단어장 닫기">✕</button>
+              </div>
+            </div>
+          </div>
+
           <div class="anki-card-wrapper" id="ankiCardWrapper">
             <div class="card-status-bar">
               <span class="card-tag" data-i18n="editor.preview.cardTag">카드 미리보기</span>
@@ -555,17 +593,17 @@
   <script src="../assets/js/i18n.js?v=20261201b"></script>
   <script src="../assets/i18n/ko/common.js?v=20261201b"></script>
   <script src="../assets/i18n/ko/editor.js?v=20261201b"></script>
-  <script src="../assets/i18n/ko/ottsub.js?v=20261201a"></script>
+  <script src="../assets/i18n/ko/ottsub.js?v=20261202b"></script>
   <script src="../assets/i18n/en/common.js?v=20261201b"></script>
   <script src="../assets/i18n/en/editor.js?v=20261201b"></script>
-  <script src="../assets/i18n/en/ottsub.js?v=20261201a"></script>
+  <script src="../assets/i18n/en/ottsub.js?v=20261202b"></script>
   <script src="../assets/i18n/zh/common.js?v=20261201b"></script>
   <script src="../assets/i18n/zh/editor.js?v=20261201b"></script>
-  <script src="../assets/i18n/zh/ottsub.js?v=20261201a"></script>
+  <script src="../assets/i18n/zh/ottsub.js?v=20261202b"></script>
   <script src="../assets/js/languages.js?v=20261012k"></script>
   <script src="../assets/js/langCombobox.js?v=20261012k"></script>
   <script src="../assets/js/ankiCardCore.js?v=20261201a"></script>
-  <script src="../assets/js/ottSubEditor.js?v=20261201a"></script>
+  <script src="../assets/js/ottSubEditor.js?v=20261202b"></script>
   <script src="../assets/js/include.js?v=20261201c"></script>
 </body>
 </html>

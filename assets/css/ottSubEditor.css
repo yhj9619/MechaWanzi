@@ -221,6 +221,141 @@
   line-height: 1.45;
 }
 
+/* 실제 OttSub 단어장 불러오기 / 페이저 바 */
+.ott-deck-bar {
+  margin-bottom: 0.75rem;
+}
+
+.ott-deck-empty {
+  display: flex;
+  align-items: center;
+}
+
+.ott-deck-import-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px dashed #93c5fd;
+  background: #f8fbff;
+  color: #1d4ed8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ott-deck-import-btn:hover {
+  background: #eff6ff;
+  border-color: var(--primary);
+}
+
+.ott-deck-loaded {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.65rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-md);
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+}
+
+.ott-deck-meta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 14rem;
+}
+
+.ott-deck-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.ott-deck-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 0.12rem 0.25rem;
+}
+
+.ott-deck-page-btn {
+  border: none;
+  background: transparent;
+  color: #1e293b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.18rem 0.42rem;
+  border-radius: 999px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.ott-deck-page-btn:hover {
+  background: #eff6ff;
+  color: var(--primary);
+}
+
+.ott-deck-index {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #0f172a;
+  min-width: 2.6rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.ott-deck-export-btn {
+  border: 1px solid #93c5fd;
+  background: #ffffff;
+  color: #1d4ed8;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: inherit;
+  padding: 0.28rem 0.6rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+
+.ott-deck-export-btn:hover {
+  background: #dbeafe;
+}
+
+.ott-deck-clear-btn {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.3rem 0.48rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.ott-deck-clear-btn:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
 /* TSV 매핑 안내 (붙여넣기 도우미 하단) */
 .ott-tsv-guide {
   margin-top: 0.85rem;
@@ -376,6 +511,44 @@
   margin-top: 8px;
 }
 
+#liveCardRender .ott-dict-list {
+  display: inline-block;
+  text-align: left;
+  max-width: 100%;
+}
+
+#liveCardRender .ott-dict-item {
+  margin: 3px 0;
+  line-height: 1.45;
+}
+
+#liveCardRender .ott-pos-badge {
+  display: inline-block;
+  font-size: 0.78em;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-right: 6px;
+  vertical-align: baseline;
+}
+
+#liveCardRender .ott-example-box:empty {
+  display: none;
+}
+
+/* 중국어 성조 색상 (미리보기용) */
+#liveCardRender .ott-tone-1 { color: #dc2626; }
+#liveCardRender .ott-tone-2 { color: #16a34a; }
+#liveCardRender .ott-tone-3 { color: #2563eb; }
+#liveCardRender .ott-tone-4 { color: #9333ea; }
+#liveCardRender .ott-tone-5 { color: #64748b; }
+
+.anki-card-wrapper.dark-mode #liveCardRender .ott-tone-1 { color: #fda4af; }
+.anki-card-wrapper.dark-mode #liveCardRender .ott-tone-2 { color: #86efac; }
+.anki-card-wrapper.dark-mode #liveCardRender .ott-tone-3 { color: #93c5fd; }
+.anki-card-wrapper.dark-mode #liveCardRender .ott-tone-4 { color: #d8b4fe; }
+.anki-card-wrapper.dark-mode #liveCardRender .ott-tone-5 { color: #94a3b8; }
+
 @media (max-width: 640px) {
   .ott-mode-grid {
     grid-template-columns: 1fr;
@@ -391,6 +564,16 @@
 
   .ott-highlight-style-wrap {
     width: 100%;
+    justify-content: space-between;
+  }
+
+  .ott-deck-meta {
+    max-width: 100%;
+  }
+
+  .ott-deck-actions {
+    width: 100%;
+    margin-left: 0;
     justify-content: space-between;
   }
 }
