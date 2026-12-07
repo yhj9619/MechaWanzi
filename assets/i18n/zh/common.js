@@ -28,6 +28,8 @@
   'common.navSpeakingManual': '❓ 使用说明',
   'common.navSpeakingManualTitle': '前往口语工具使用说明与常见问题',
   'common.navMenu': '菜单',
+  'common.installApp': '📲 安装应用',
+  'common.installAppTitle': '将 Mecha Wanzi 安装为应用，随时快速打开',
   'common.autoSaved': '✓ 已自动保存',
   'common.autoSavedTitle': '设置会自动保存在这个浏览器里',
   'common.resetAll': '🔄 重置设置',

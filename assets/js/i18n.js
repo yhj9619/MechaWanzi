@@ -14,6 +14,36 @@
   ];
 
   const messages = {};
+  let deferredInstallPrompt = null;
+
+  function isStandaloneApp() {
+    try {
+      return Boolean(
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        window.navigator.standalone
+      );
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function updateInstallButtons() {
+    const canInstall = Boolean(deferredInstallPrompt) && !isStandaloneApp();
+    document.querySelectorAll('.site-nav-install-btn').forEach(btn => {
+      btn.classList.toggle('hidden', !canInstall);
+    });
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    updateInstallButtons();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    updateInstallButtons();
+  });
 
   function register(locale, dict) {
     messages[locale] = Object.assign(messages[locale] || {}, dict);
@@ -307,9 +337,29 @@
         groupWrappers.push(groupWrap);
       });
 
+      const utilsWrap = document.createElement('div');
+      utilsWrap.className = 'site-nav-utils';
+
+      const installBtn = document.createElement('button');
+      installBtn.type = 'button';
+      installBtn.className = 'site-nav-install-btn hidden';
+      installBtn.textContent = t('common.installApp');
+      installBtn.title = t('common.installAppTitle');
+      installBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        const promptEvent = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        updateInstallButtons();
+        try {
+          promptEvent.prompt();
+          await promptEvent.userChoice;
+        } catch (err) {}
+      });
+
       const switcher = document.createElement('div');
       switcher.setAttribute('data-i18n-switcher', '');
-      menu.appendChild(switcher);
+      utilsWrap.append(installBtn, switcher);
+      menu.appendChild(utilsWrap);
 
       const setOpen = open => {
         nav.classList.toggle('open', open);
@@ -348,6 +398,7 @@
       inner.append(home, toggle, menu);
       nav.appendChild(inner);
     });
+    updateInstallButtons();
   }
 
   function renderJourneys() {

@@ -28,6 +28,8 @@
   'common.navSpeakingManual': '❓ 사용 설명서',
   'common.navSpeakingManualTitle': '말하기 도구 사용 설명서 및 자주 묻는 질문으로 이동',
   'common.navMenu': '메뉴',
+  'common.installApp': '📲 앱 설치',
+  'common.installAppTitle': 'Mecha Wanzi를 기기에 앱으로 설치해 바로 실행해요',
   'common.autoSaved': '✓ 자동 저장됨',
   'common.autoSavedTitle': '설정은 이 브라우저에 자동으로 저장돼요',
   'common.resetAll': '🔄 설정 초기화',

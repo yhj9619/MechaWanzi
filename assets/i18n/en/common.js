@@ -28,6 +28,8 @@
   'common.navSpeakingManual': '❓ User Manual',
   'common.navSpeakingManualTitle': 'Go to the Speaking Tools Manual & FAQ',
   'common.navMenu': 'Menu',
+  'common.installApp': '📲 Install App',
+  'common.installAppTitle': 'Install Mecha Wanzi as an app on your device',
   'common.autoSaved': '✓ Auto-saved',
   'common.autoSavedTitle': 'Your settings are saved automatically in this browser',
   'common.resetAll': '🔄 Reset settings',

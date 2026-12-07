@@ -1,0 +1,54 @@
+{
+  "id": "./",
+  "name": "Mecha Wanzi - 다국어 Anki & 말하기 학습 도구",
+  "short_name": "Mecha Wanzi",
+  "description": "비개발자도 쉽게 쓰는 Anki 카드 서식·OttSub 자막 카드·AI 단어장 생성기와 말하기 시험 쉐도잉·실전 면접 시뮬레이터",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Anki 카드 서식 에디터",
+      "short_name": "Anki 에디터",
+      "url": "./anki/ankiEditor.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "OttSub 카드 에디터",
+      "short_name": "OttSub 에디터",
+      "url": "./anki/ottSubEditor.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "말하기 쉐도잉 스튜디오",
+      "short_name": "쉐도잉",
+      "url": "./speaking/speakingShadowing.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -265,7 +265,41 @@ textarea,
   font-size: 0.85rem;
 }
 
-.site-nav-menu .ui-lang-switcher {
+.site-nav-utils {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-nav-install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.16);
+  color: #e0f2fe;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.site-nav-install-btn:hover {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: #7dd3fc;
+  color: #ffffff;
+}
+
+.site-nav-install-btn.hidden {
+  display: none;
+}
+
+.site-nav-menu > .ui-lang-switcher {
   margin-left: auto;
 }
 
@@ -340,9 +374,11 @@ textarea,
     padding: 0.55rem 0.75rem;
   }
 
-  .site-nav-menu .ui-lang-switcher {
+  .site-nav-menu .site-nav-utils,
+  .site-nav-menu > .ui-lang-switcher {
     margin: 0.4rem 0 0 0.5rem;
     align-self: flex-start;
+    flex-wrap: wrap;
   }
 }
 

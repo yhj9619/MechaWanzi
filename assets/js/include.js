@@ -26,5 +26,16 @@
   } catch (e) {
     console.warn('Analytics loading error:', e);
   }
+
+  // 2. PWA Service Worker 등록 (앱 설치 및 오프라인 캐시)
+  try {
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+      var isSub = Boolean(document.querySelector('link[href*="../assets"], script[src*="../assets"]'));
+      var swPath = isSub ? '../sw.js' : './sw.js';
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register(swPath).catch(function () {});
+      });
+    }
+  } catch (e) {}
 })();
 
