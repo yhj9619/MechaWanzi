@@ -3069,6 +3069,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderDeckTabs() {
     if (!deckTabsList) return;
     deckTabsList.innerHTML = '';
+    // AI 평가 기준(speakingAi.js)이 지금 목록에 맞춰 바뀌게
+    setTimeout(() => document.dispatchEvent(new CustomEvent('speaking:deckchange')), 0);
 
     // 1. 프리셋 2대 그룹 탭 (관광통역 기출, 올해 예상문제)
     PRESET_GROUPS.forEach(group => {
@@ -3266,7 +3268,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!name || !name.trim()) return;
 
     saveActiveDeckContent(questionInput.value);
-    const newId = 'deck_' + Date.now();
+    // 기기마다 겹치지 않게 (PC · 휴대폰 동기화)
+    const newId = 'deck_' + Date.now() + Math.random().toString(36).slice(2, 6);
     const newDeck = {
       id: newId,
       name: name.trim(),
@@ -3403,6 +3406,8 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (e) {
       console.warn('LocalStorage save error:', e);
     }
+    // 동기화(speakingSync.js)에 알림
+    document.dispatchEvent(new CustomEvent('speaking:saved'));
   }
 
   function loadSettings() {
@@ -5773,7 +5778,96 @@ document.addEventListener('DOMContentLoaded', () => {
       item.append(...itemChildren);
       resQuestionList.appendChild(item);
     });
+    // 결과 화면의 🤖 AI 평가(speakingAi.js)
+    document.dispatchEvent(new CustomEvent('speaking:finished'));
   }
+
+  // ===== 다른 파일(speakingAi.js · speakingSync.js)이 쓰는 창구 =====
+  function deckDisplayName(deckId) {
+    const preset = PRESET_DECKS.find(d => d.id === deckId);
+    if (preset) {
+      const group = PRESET_GROUPS.find(g => g.id === preset.groupId);
+      return `${group ? t(group.nameKey, group.defaultName) : ''} · ${t(preset.nameKey, preset.defaultName)}`;
+    }
+    const deck = state.customDecks.find(d => d.id === deckId);
+    return deck ? deck.name : '';
+  }
+
+  window.SpeakingHooks = {
+    getActiveDeck() {
+      const preset = PRESET_DECKS.find(d => d.id === state.activeDeckId);
+      return {
+        id: state.activeDeckId,
+        name: deckDisplayName(state.activeDeckId),
+        groupId: preset ? preset.groupId : '',
+        targetLang: preset ? preset.targetLang : (state.autoTargetLang || ''),
+      };
+    },
+    getExamResult() {
+      return {
+        deckId: state.activeDeckId,
+        questions: (state.queue || []).slice(),
+        transcripts: Object.assign({}, state.transcripts || {}),
+        langs: Object.assign({}, state.transcriptLangs || {}),
+        spentMs: Object.assign({}, state.questionSpentMs || {}),
+        answerLimitSec: answerTimeInput ? Number(answerTimeInput.value) || 0 : 0,
+        sttOn: Boolean(sttExtractCheck && sttExtractCheck.checked),
+      };
+    },
+    // 동기화: 내 문제 목록 + 고친 예제 목록
+    getLists() {
+      if (questionInput) saveActiveDeckContent(questionInput.value);
+      // 예제는 기본 문제에서 고친 것만 (안 고친 예제까지 올리지 않음)
+      const presets = {};
+      PRESET_DECKS.forEach(p => {
+        const v = state.presetContents && state.presetContents[p.id];
+        if (typeof v === 'string' && v.trim() && v !== (SAMPLES[p.sampleKey] || []).join('\n')) presets[p.id] = v;
+      });
+      return {
+        custom: state.customDecks.map((d, i) => ({ id: d.id, name: d.name || '', content: d.content || '', order: i })),
+        presets,
+      };
+    },
+    // changes: { custom: [{id, name, content, order}], removeCustom: [id], presets: {presetId: content} }
+    applyLists(changes) {
+      const c = changes || {};
+      (c.custom || []).forEach(row => {
+        const deck = state.customDecks.find(d => d.id === row.id);
+        if (deck) Object.assign(deck, { name: row.name, content: row.content });
+        else state.customDecks.push({ id: row.id, name: row.name, content: row.content });
+        if (row.id === state.activeDeckId && questionInput) questionInput.value = row.content;
+      });
+      if ((c.custom || []).length) {
+        const order = new Map((c.custom || []).map(r => [r.id, r.order]));
+        state.customDecks.sort((a, b) => (order.has(a.id) ? order.get(a.id) : 1e9) - (order.has(b.id) ? order.get(b.id) : 1e9));
+      }
+      (c.removeCustom || []).forEach(id => {
+        state.customDecks = state.customDecks.filter(d => d.id !== id);
+        if (state.activeDeckId === id) {
+          state.activeDeckId = state.customDecks.length ? state.customDecks[0].id : 'tour';
+          if (questionInput) questionInput.value = getActiveDeckContent();
+        }
+      });
+      Object.keys(c.presets || {}).forEach(id => {
+        if (!state.presetContents) state.presetContents = {};
+        state.presetContents[id] = c.presets[id];
+        if (id === 'tour') state.tourContent = c.presets[id];
+        if (id === state.activeDeckId && questionInput) questionInput.value = c.presets[id] || getActiveDeckContent();
+      });
+      updateParsedStatus();
+      saveSettings();
+      renderDeckTabs();
+    },
+    // 예전 버전의 'deck_1' 같은 번호를 기기마다 다른 번호로 (처음 동기화할 때)
+    reidDeck(oldId, newId) {
+      const deck = state.customDecks.find(d => d.id === oldId);
+      if (!deck) return;
+      deck.id = newId;
+      if (state.activeDeckId === oldId) state.activeDeckId = newId;
+      saveSettings();
+      renderDeckTabs();
+    },
+  };
 
   async function stopExamConfirm() {
     if (confirm(t('speaking.sim.confirmStop'))) {

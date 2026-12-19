@@ -58,7 +58,7 @@ i18nRegister('ko', {
   'index.card.manual.tag4': '초기화 버튼',
   'index.card.manual.tag5': '자주 묻는 질문',
   'index.card.manual.launch': '사용 설명서 보기 ➔',
-  'index.notice.body': '<strong>무료 · 회원가입 없음:</strong> 모든 도구는 로그인 없이 무료이며, 데이터는 브라우저에만 안전하게 저장됩니다.',
+  'index.notice.body': '<strong>무료 · 로그인은 선택:</strong> 모든 도구는 로그인 없이 무료로 쓸 수 있습니다. 로그인하지 않으면 데이터는 이 기기의 브라우저에만 저장되고, 로그인하면 📚 단어 공부 기록과 🎙️ 말하기 문제 목록을 PC와 휴대폰에서 이어서 볼 수 있습니다.',
 
   // 루트 메인 포털 허브 (Mecha Wanzi)
   'portal.meta.title': 'Mecha Wanzi - 다국어 학습 도구 모음',
@@ -74,6 +74,13 @@ i18nRegister('ko', {
   'portal.anki.feature2': 'AI 단어장 생성기',
   'portal.anki.feature3': '초보자 가이드 & 설명서',
   'portal.anki.btn': 'Anki 시작하기 ➔',
+  'portal.study.title': '단어 공부',
+  'portal.study.badge': '단어 복습',
+  'portal.study.desc': '어려운 Anki 설정 없이 단어장을 넣고 Anki처럼 매일 간격 반복 복습',
+  'portal.study.feature1': '덱 목록 · 카드 복습',
+  'portal.study.feature2': '단어 찾아보기 · 고치기',
+  'portal.study.feature3': '공부량 · 복습 예정 통계',
+  'portal.study.btn': '단어 공부 시작 ➔',
   'portal.speaking.title': '말하기 시험 연습',
   'portal.speaking.badge': '말하기 시험',
   'portal.speaking.desc': '실전 모의면접 타이머와 스크립트 발화 시간 측정·쉐도잉 훈련',

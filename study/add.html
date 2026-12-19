@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title data-i18n="study.add.pageTitle">단어 가져오기 | Mecha Wanzi</title>
+  <meta name="description" content="CSV·붙여넣기로 단어를 덱에 넣고 Anki처럼 복습하기" data-i18n-attr="content:study.add.metaDescription">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=3">
+  <link rel="alternate icon" href="../favicon.ico?v=3">
+  <link rel="apple-touch-icon" sizes="192x192" href="../assets/icons/icon-192.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mecha Wanzi">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261220d">
+  <link rel="stylesheet" href="../assets/css/study.css?v=20261220c">
+</head>
+<body class="sw-body">
+  <nav data-site-nav="study-add"></nav>
+
+  <main class="sw-page">
+    <div class="sw-head">
+      <h1 class="sw-title" data-i18n="study.add.title">단어 가져오기</h1>
+      <div class="sw-head-actions">
+        <a class="sw-btn" href="../anki/ankiPrompt.html?to=study" data-i18n="study.add.fromAi">🤖 AI로 단어장 만들기</a>
+        <a class="sw-btn" href="index.html" data-i18n="study.add.toDecks">덱 목록 ›</a>
+      </div>
+    </div>
+
+    <section class="sw-panel">
+      <div class="sw-form-grid">
+        <label class="sw-field">
+          <span data-i18n="study.add.target">넣을 덱</span>
+          <select id="targetDeck" class="sw-select"></select>
+        </label>
+        <label class="sw-field" id="newDeckNameWrap">
+          <span data-i18n="study.add.newDeckName">새 덱 이름</span>
+          <input type="text" id="newDeckName" maxlength="60" placeholder="예: 토익 단어" data-i18n-attr="placeholder:study.add.newDeckPlaceholder">
+        </label>
+        <label class="sw-field">
+          <span data-i18n="study.add.lang">공부할 언어 (발음·사전에 사용)</span>
+          <select id="deckLang" class="sw-select"></select>
+        </label>
+      </div>
+
+      <p class="sw-handoff hidden" id="handoffNote" role="status"></p>
+      <label class="sw-field">
+        <span data-i18n="study.add.paste">단어 붙여넣기 — 한 줄에 단어 하나: 단어, 뜻, (읽기·예문 …)</span>
+        <textarea id="wordInput" rows="9" spellcheck="false" placeholder="apple,사과&#10;journey,여행&#10;borrow,빌리다" data-i18n-attr="placeholder:study.add.placeholder"></textarea>
+      </label>
+
+      <!-- 칸 정하기: 붙여넣으면 칸마다 무엇인지 짐작해 보여 주고 바꿀 수 있게 -->
+      <div class="sw-map hidden" id="mapPanel">
+        <div class="sw-map-head">
+          <strong data-i18n="study.map.title">🧩 칸 정하기</strong>
+          <span class="sw-note" data-i18n="study.map.desc">칸마다 무엇인지 짐작해서 골라 뒀어요. 다르면 바꿔 주세요.</span>
+        </div>
+        <div class="sw-map-scroll"><table class="sw-map-table" id="mapTable"></table></div>
+        <p class="sw-map-summary" id="mapSummary" role="status"></p>
+      </div>
+
+      <div class="sw-row-actions">
+        <button type="button" class="sw-btn" id="btnOpenFile" data-i18n="study.add.openFile">📂 CSV·TXT 파일 열기</button>
+        <input type="file" id="wordFile" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values" hidden>
+        <span class="sw-grow"></span>
+        <button type="button" class="sw-btn is-primary" id="btnAdd" data-i18n="study.add.add">덱에 넣기</button>
+      </div>
+      <div class="sw-result hidden" id="addResult" role="status"></div>
+
+      <ul class="sw-tips">
+        <li data-i18n-html="study.add.tip1"><a href="../anki/ankiPrompt.html?to=study">AI 단어장 생성기</a>로 만든 CSV를 그대로 붙여 넣으면 돼요.</li>
+        <li data-i18n="study.add.tip2">쉼표 · 탭 · 세미콜론 모두 알아서 나눠요. 첫 줄이 '단어,뜻' 같은 제목이면 빼고 넣어요.</li>
+        <li data-i18n="study.add.tip3">같은 덱에 같은 단어를 다시 넣으면 공부 기록은 그대로 두고 뜻만 바뀌어요.</li>
+      </ul>
+    </section>
+
+    <section class="sw-panel" id="samples">
+      <h2 class="sw-panel-title" data-i18n="study.add.samplesTitle">🧪 예제 덱</h2>
+      <p class="sw-note" data-i18n="study.add.samplesDesc">단어 10개짜리 예제 덱을 받아 바로 공부해 볼 수 있어요.</p>
+      <div class="sw-sample-grid" id="sampleGrid"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p data-i18n="common.footer">Mecha Wanzi &copy; 2026. Made with care for language learners.</p>
+  </footer>
+
+  <script src="../assets/js/i18n.js?v=20261220e"></script>
+  <script src="../assets/i18n/ko/common.js?v=20261220e"></script>
+  <script src="../assets/i18n/en/common.js?v=20261220e"></script>
+  <script src="../assets/i18n/zh/common.js?v=20261220e"></script>
+  <script src="../assets/i18n/ko/study.js?v=20261220c"></script>
+  <script src="../assets/i18n/en/study.js?v=20261220c"></script>
+  <script src="../assets/i18n/zh/study.js?v=20261220c"></script>
+  <script src="../assets/js/languages.js?v=20261012k"></script>
+  <script src="../assets/js/studyCore.js?v=20261220c"></script>
+  <script src="../assets/js/studySync.js?v=20261220c"></script>
+  <script src="../assets/js/studyAdd.js?v=20261220c"></script>
+  <script src="../assets/js/include.js?v=20261207a"></script>
+</body>
+</html>

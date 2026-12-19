@@ -1,0 +1,38 @@
+# Supabase 무료 플랜은 7일 동안 요청이 없으면 프로젝트가 일시 정지됨
+# → 3일마다 데이터베이스에 아주 작은 요청(keepalive 함수: 지금 시각만 돌려줌)을 보내 깨워 둠
+#
+# - 키는 사이트 코드(assets/js/i18n.js)에 이미 공개된 Publishable key 라 여기 적어도 괜찮음
+#   (secret / service_role 키는 절대 여기에 넣지 말 것)
+# - keepalive 함수는 supabase/schema.sql 의 'D. 일시 정지 막기'
+# - Actions 탭에서 'Run workflow' 를 눌러 바로 시험해 볼 수 있음
+# - GitHub 은 저장소에 60일 동안 커밋이 없으면 예약 작업을 멈춤 → Actions 탭에서 다시 켜기
+name: Supabase keepalive
+
+on:
+  schedule:
+    - cron: '17 3 */3 * *'   # 3일마다 03:17 UTC (한국 12:17)
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: https://ejiynahssxilddepmrgq.supabase.co
+      SUPABASE_KEY: sb_publishable__O-3Zmp3OnTI2duinxE1DQ_JKkQjRpw
+    steps:
+      - name: Ping database
+        run: |
+          set -u
+          for i in 1 2 3; do
+            code=$(curl -s -o body.txt -w '%{http_code}' -m 20 -X POST \
+              -H "apikey: $SUPABASE_KEY" -H 'Content-Type: application/json' -d '{}' \
+              "$SUPABASE_URL/rest/v1/rpc/keepalive" || echo 000)
+            echo "try $i: HTTP $code $(cat body.txt 2>/dev/null)"
+            if [ "$code" = 200 ]; then exit 0; fi
+            sleep 20
+          done
+          echo '::error::Supabase 응답 없음 — 프로젝트가 일시 정지됐을 수 있어요. 대시보드에서 Restore 를 눌러 주세요.'
+          exit 1

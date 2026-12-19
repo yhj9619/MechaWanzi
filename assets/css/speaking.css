@@ -4303,3 +4303,94 @@
     bottom: 0;
   }
 }
+
+/* ===== 🤖 AI 답변 평가 · 📋 평가 기준 (speakingAi.js) ===== */
+.speaking-ai-rubric {
+  margin-top: 0.9rem;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-lg, 12px);
+  background: #f8fafc;
+  padding: 0.6rem 0.85rem;
+}
+.speaking-ai-rubric > summary {
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #0f172a;
+  list-style: none;
+}
+.speaking-ai-rubric > summary::-webkit-details-marker { display: none; }
+.speaking-ai-rubric > summary::after { content: '▾'; margin-left: auto; color: #64748b; transition: transform .15s; }
+.speaking-ai-rubric[open] > summary::after { transform: rotate(180deg); }
+.speaking-ai-rubric-state { font-weight: 600; font-size: 0.78rem; color: #64748b; }
+.speaking-ai-rubric-state.is-set { color: var(--primary, #1a73e8); }
+.speaking-ai-desc { font-size: 0.8rem; color: #475569; line-height: 1.55; margin: 0.55rem 0; }
+.speaking-ai-rubric-input { width: 100%; box-sizing: border-box; min-height: 150px; font-size: 0.85rem; }
+.speaking-ai-rubric-row { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.5rem; }
+.speaking-ai-saved { font-size: 0.78rem; color: #16a34a; }
+
+.speaking-ai-eval {
+  text-align: left;
+  max-width: 650px;
+  width: 100%;
+  margin: 0 auto 2.25rem;
+  background: #fff;
+  border: 1px solid #c7d7f5;
+  border-radius: var(--radius-lg, 12px);
+  padding: 1.25rem;
+  box-sizing: border-box;
+  min-width: 0;
+}
+.speaking-ai-eval .result-review-title { margin-bottom: 0.3rem; }
+.speaking-ai-eval-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0.4rem 0 0.2rem; }
+.speaking-ai-eval-btn { width: auto; padding: 0.65rem 1.2rem; font-size: 0.92rem; }
+.speaking-ai-eval-btn[disabled] { opacity: .65; cursor: wait; }
+.speaking-ai-msg { font-size: 0.82rem; color: #475569; margin: 0.5rem 0 0; min-height: 1px; }
+.speaking-ai-msg.is-bad { color: #b91c1c; }
+.speaking-ai-overall { margin: 0.9rem 0 0.4rem; padding: 0.85rem 1rem; border-radius: 10px; background: #eff6ff; }
+.speaking-ai-overall.hidden { display: none; }
+.speaking-ai-overall p { margin: 0.4rem 0 0; font-size: 0.85rem; line-height: 1.6; color: #1e293b; }
+.speaking-ai-total { display: flex; align-items: baseline; gap: 0.4rem; }
+.speaking-ai-total span { font-size: 0.82rem; font-weight: 700; color: #475569; }
+.speaking-ai-total strong { font-size: 1.8rem; color: #1d4ed8; line-height: 1; }
+.speaking-ai-total small { color: #64748b; }
+.speaking-ai-items { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 0.8rem; }
+.speaking-ai-item { border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.85rem 0.95rem; background: #f8fafc; min-width: 0; }
+.speaking-ai-item header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+.speaking-ai-q { flex: 1 1 220px; font-weight: 700; font-size: 0.88rem; color: #0f172a; line-height: 1.45; overflow-wrap: anywhere; }
+.speaking-ai-score { font-weight: 800; font-size: 1.05rem; padding: 0.15rem 0.55rem; border-radius: 999px; white-space: nowrap; }
+.speaking-ai-score small { font-size: 0.7rem; margin-left: 1px; }
+.speaking-ai-score.is-good { background: #dcfce7; color: #166534; }
+.speaking-ai-score.is-mid { background: #fef3c7; color: #92400e; }
+.speaking-ai-score.is-low { background: #fee2e2; color: #991b1b; }
+.speaking-ai-prev { font-size: 0.75rem; color: #64748b; white-space: nowrap; }
+.speaking-ai-crits { display: grid; gap: 0.45rem; margin-top: 0.7rem; }
+.speaking-ai-crit-top { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.8rem; color: #334155; }
+.speaking-ai-crit-bar { height: 6px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: 3px; }
+.speaking-ai-crit-bar span { display: block; height: 100%; border-radius: 999px; background: var(--primary, #1a73e8); }
+.speaking-ai-crit p { margin: 0.2rem 0 0; font-size: 0.76rem; color: #64748b; line-height: 1.5; }
+.speaking-ai-item h4 { font-size: 0.82rem; margin: 0.8rem 0 0.3rem; color: #0f172a; }
+.speaking-ai-item ul { margin: 0; padding-left: 1.15rem; font-size: 0.82rem; line-height: 1.6; color: #334155; }
+.speaking-ai-model {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid #16a34a;
+  background: #f0fdf4;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #14532d;
+}
+.speaking-ai-stt { font-size: 0.76rem; color: #92400e; margin: 0.6rem 0 0; }
+.speaking-ai-item-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.7rem; }
+.speaking-ai-disclaimer { font-size: 0.74rem; color: #94a3b8; line-height: 1.5; margin: 0.9rem 0 0; }
+@media (max-width: 600px) {
+  .speaking-ai-eval { padding: 1rem 0.85rem; }
+  .speaking-ai-eval-btn { width: 100%; }
+}

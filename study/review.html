@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title data-i18n="study.review.pageTitle">복습 | Mecha Wanzi</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=3">
+  <link rel="alternate icon" href="../favicon.ico?v=3">
+  <link rel="apple-touch-icon" sizes="192x192" href="../assets/icons/icon-192.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mecha Wanzi">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261220d">
+  <link rel="stylesheet" href="../assets/css/study.css?v=20261220c">
+</head>
+<body class="sw-body sw-review-body">
+  <nav data-site-nav="study-home"></nav>
+
+  <!-- 카드 복습: 휴대폰에서는 메뉴줄을 숨기고 한 화면을 꽉 채움 (스크롤 없음) -->
+  <main class="rv" id="reviewRoot">
+    <header class="rv-bar">
+      <a class="rv-icon-btn rv-back" id="btnBack" href="index.html" title="덱으로" data-i18n-attr="title:study.review.backTitle,aria-label:study.review.backTitle" aria-label="덱으로">‹</a>
+      <div class="rv-title" id="deckName"></div>
+      <div class="rv-tools">
+        <button type="button" class="rv-icon-btn" id="btnUndo" disabled title="되돌리기 (Z)" data-i18n-attr="title:study.review.undoTitle,aria-label:study.review.undoTitle" aria-label="되돌리기">↶</button>
+        <button type="button" class="rv-icon-btn" id="btnEdit" title="이 카드 고치기 (E)" data-i18n-attr="title:study.review.editTitle,aria-label:study.review.editTitle" aria-label="이 카드 고치기">✎</button>
+        <button type="button" class="rv-icon-btn rv-fs" id="btnFullscreen" title="전체 화면" data-i18n-attr="title:study.review.fullscreenTitle,aria-label:study.review.fullscreenTitle" aria-label="전체 화면">⛶</button>
+        <button type="button" class="rv-icon-btn" id="btnOptions" title="보기 설정" data-i18n-attr="title:study.review.optionsTitle,aria-label:study.review.optionsTitle" aria-label="보기 설정" aria-haspopup="dialog">⚙</button>
+      </div>
+    </header>
+
+    <div class="rv-canvas" id="liveCardRender" tabindex="-1" aria-live="polite"></div>
+
+    <footer class="rv-bottom">
+      <div class="rv-counts" id="counts" aria-label="남은 카드" data-i18n-attr="aria-label:study.review.countsLabel">
+        <span class="c-new" id="cNew" title="새 카드" data-i18n-attr="title:study.count.new">0</span>
+        <span class="rv-plus">+</span>
+        <span class="c-learn" id="cLearn" title="학습 중" data-i18n-attr="title:study.count.learn">0</span>
+        <span class="rv-plus">+</span>
+        <span class="c-review" id="cReview" title="복습" data-i18n-attr="title:study.count.review">0</span>
+      </div>
+      <div class="rv-controls" id="controls"></div>
+    </footer>
+
+    <!-- 보기 설정 (휴대폰에서는 아래에서 올라오는 창) -->
+    <div class="rv-sheet-backdrop hidden" id="optionsBackdrop"></div>
+    <aside class="rv-sheet hidden" id="optionsPanel" role="dialog" aria-modal="true" aria-labelledby="optionsTitle">
+      <div class="rv-sheet-head">
+        <h2 id="optionsTitle" data-i18n="study.review.optionsTitle">보기 설정</h2>
+        <button type="button" class="rv-icon-btn" id="btnOptionsClose" aria-label="닫기" data-i18n-attr="aria-label:study.common.close">✕</button>
+      </div>
+      <div class="rv-sheet-body">
+        <label class="sw-check"><input type="checkbox" id="optNight"> <span data-i18n="study.review.night">🌙 야간 모드</span></label>
+        <label class="sw-check"><input type="checkbox" id="optTts"> <span data-i18n="study.review.autoTts">🔊 단어 자동 읽기</span></label>
+        <p class="sw-opt-label" data-i18n="study.review.theme">카드 테마</p>
+        <div class="theme-swatches" id="themeSwatches"></div>
+        <p class="sw-note" data-i18n-html="study.review.shortcuts"><kbd>Space</kbd> 정답 보기 · <kbd>1</kbd>~<kbd>4</kbd> 평가 · <kbd>R</kbd> 읽기 · <kbd>Z</kbd> 되돌리기 · <kbd>E</kbd> 고치기</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="../assets/js/i18n.js?v=20261220e"></script>
+  <script src="../assets/i18n/ko/common.js?v=20261220e"></script>
+  <script src="../assets/i18n/en/common.js?v=20261220e"></script>
+  <script src="../assets/i18n/zh/common.js?v=20261220e"></script>
+  <script src="../assets/i18n/ko/editor.js?v=20261201b"></script>
+  <script src="../assets/i18n/en/editor.js?v=20261201b"></script>
+  <script src="../assets/i18n/zh/editor.js?v=20261201b"></script>
+  <script src="../assets/i18n/ko/study.js?v=20261220c"></script>
+  <script src="../assets/i18n/en/study.js?v=20261220c"></script>
+  <script src="../assets/i18n/zh/study.js?v=20261220c"></script>
+  <script src="../assets/js/languages.js?v=20261012k"></script>
+  <script src="../assets/js/ankiCardCore.js?v=20261217a"></script>
+  <script src="../assets/js/studyCore.js?v=20261220c"></script>
+  <script src="../assets/js/studySync.js?v=20261220c"></script>
+  <script src="../assets/js/studyAi.js?v=20261220c"></script>
+  <script src="../assets/js/studyReview.js?v=20261220c"></script>
+  <script src="../assets/js/include.js?v=20261207a"></script>
+</body>
+</html>

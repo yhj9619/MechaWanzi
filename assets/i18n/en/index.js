@@ -57,7 +57,7 @@ i18nRegister('en', {
   'index.card.manual.tag4': 'Reset buttons',
   'index.card.manual.tag5': 'FAQ',
   'index.card.manual.launch': 'Open the User Manual ➔',
-  'index.notice.body': '<strong>100% Free · No Sign-up:</strong> All tools are free to use. Your data stays securely stored only in your browser.',
+  'index.notice.body': '<strong>Free · Login optional:</strong> Every tool is free to use without logging in. Without an account, your data is saved only in this device\'s browser; log in to pick up your 📚 Word Study progress and 🎙️ speaking question lists on both PC and phone.',
 
   // Root portal hub
   'portal.meta.title': 'Mecha Wanzi - Multilingual Study Toolkit',
@@ -73,6 +73,13 @@ i18nRegister('en', {
   'portal.anki.feature2': 'AI Vocabulary Generator',
   'portal.anki.feature3': 'Beginner Guide & Manual',
   'portal.anki.btn': 'Start Anki ➔',
+  'portal.study.title': 'Word Study',
+  'portal.study.badge': 'Word review',
+  'portal.study.desc': 'Add your word lists and review them every day with Anki-style spaced repetition — no Anki setup needed',
+  'portal.study.feature1': 'Decks · card review',
+  'portal.study.feature2': 'Browse and edit words',
+  'portal.study.feature3': 'Study and forecast stats',
+  'portal.study.btn': 'Start Word Study ➔',
   'portal.speaking.title': 'Speaking Test Practice',
   'portal.speaking.badge': 'Speaking',
   'portal.speaking.desc': 'Mock interview timer and script speech rate shadowing studio',

@@ -68,6 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const pasteExpectText = document.getElementById('pasteExpectText');
   const pasteCheckResult = document.getElementById('pasteCheckResult');
   const btnDownloadCsv = document.getElementById('btnDownloadCsv');
+  const btnSendToStudy = document.getElementById('btnSendToStudy');
   const pasteNextSteps = document.getElementById('pasteNextSteps');
   const pasteLastFile = document.getElementById('pasteLastFile');
 
@@ -1739,6 +1740,10 @@ document.addEventListener('DOMContentLoaded', () => {
       pasteCheckResult.appendChild(makeEl('p', 'paste-csv-summary is-empty', i18n.t('prompt.paste.empty')));
       btnDownloadCsv.disabled = true;
       btnDownloadCsv.textContent = i18n.t('prompt.paste.downloadBtn');
+      if (btnSendToStudy) {
+        btnSendToStudy.disabled = true;
+        btnSendToStudy.textContent = i18n.t('prompt.paste.toStudyBtn');
+      }
       return;
     }
 
@@ -1804,6 +1809,32 @@ document.addEventListener('DOMContentLoaded', () => {
     btnDownloadCsv.textContent = count > 0
       ? i18n.t('prompt.paste.downloadBtnCount', { count })
       : i18n.t('prompt.paste.downloadBtn');
+    if (btnSendToStudy) {
+      btnSendToStudy.disabled = count === 0;
+      btnSendToStudy.textContent = count > 0
+        ? i18n.t('prompt.paste.toStudyBtnCount', { count })
+        : i18n.t('prompt.paste.toStudyBtn');
+    }
+  }
+
+  // 📚 단어 공부로 바로 보내기: 파일을 받지 않고, 같은 사이트의 단어 가져오기 화면에 내용을 넘겨줌
+  function sendPastedToStudy() {
+    if (!lastPasteResult || lastPasteResult.rows.length === 0) return;
+    const handoff = {
+      text: buildAnkiImportText(lastPasteResult.rows, delimiterSelect.value),
+      lang: promptLangSelect ? promptLangSelect.value : '',
+      count: lastPasteResult.rows.length,
+      // 열 이름 → 단어 공부가 칸마다 단어 · 뜻 · 발음 · 예문을 알아서 나눔
+      names: fields.map(f => f.name.trim()),
+      at: Date.now(),
+    };
+    try {
+      sessionStorage.setItem('swz_study_handoff', JSON.stringify(handoff));
+    } catch (e) {
+      showToast(i18n.t('prompt.paste.toStudyFailed'));
+      return;
+    }
+    location.href = '../study/add.html?from=prompt';
   }
 
   // 문제 줄을 누르면 붙여넣기 칸에서 그 줄을 선택해 바로 고칠 수 있게 함
@@ -1846,6 +1877,53 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // 🤖 Gemini로 바로 만들기: 완성된 프롬프트를 내 키로 보내고, 답을 'AI 답변 붙여넣기' 칸에 채워 그대로 확인 · 받기
+  function initAiGenerate() {
+    const btn = document.getElementById('btnAiGenerate');
+    const note = document.getElementById('aiDirectNote');
+    if (!btn) return;
+    const label = () => i18n.t('prompt.ai.generate');
+    const syncNote = () => {
+      const AI = window.SwzAI;
+      if (!note) return;
+      note.textContent = AI && AI.hasKey() ? i18n.t('prompt.ai.noteReady', { model: AI.getModel() }) : i18n.t('prompt.ai.note');
+    };
+    const hook = () => {
+      if (!window.SwzAI) return false;
+      window.SwzAI.onChange(syncNote);
+      syncNote();
+      return true;
+    };
+    if (!hook()) {
+      const timer = setInterval(() => {
+        if (hook()) clearInterval(timer);
+      }, 300);
+      setTimeout(() => clearInterval(timer), 10000);
+    }
+    btn.addEventListener('click', async () => {
+      const AI = window.SwzAI;
+      if (!AI || !AI.ready()) return;
+      const prompt = promptOutputText.textContent;
+      if (!prompt.trim()) return;
+      btn.disabled = true;
+      btn.textContent = i18n.t('prompt.ai.working');
+      try {
+        const text = await AI.generate({ prompt, temperature: 0.5 });
+        aiAnswerInput.value = text;
+        renderPasteCheck();
+        const card = document.getElementById('pasteCsvCard');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const n = lastPasteResult ? lastPasteResult.rows.length : 0;
+        showToast(i18n.t('prompt.ai.done', { count: n }));
+      } catch (err) {
+        showToast(AI.errorMessage(err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = label();
+      }
+    });
+  }
+
   function initPasteCsv() {
     if (!aiAnswerInput) return;
     aiAnswerInput.addEventListener('input', renderPasteCheck);
@@ -1878,6 +1956,14 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
     if (btnDownloadCsv) btnDownloadCsv.addEventListener('click', downloadPastedCsv);
+    if (btnSendToStudy) btnSendToStudy.addEventListener('click', sendPastedToStudy);
+    initAiGenerate();
+    // 단어 공부 메뉴에서 열었으면(?to=study) '단어 공부에 넣기'를 앞에 두고, Anki 가져오기 안내는 접어 둠
+    try {
+      if (new URLSearchParams(location.search).get('to') === 'study') {
+        document.body.classList.add('prompt-for-study');
+      }
+    } catch (e) {}
   }
 
   // 클립보드 복사 헬퍼

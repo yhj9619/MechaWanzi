@@ -57,7 +57,7 @@ i18nRegister('zh', {
   'index.card.manual.tag4': '重置按钮',
   'index.card.manual.tag5': '常见问题',
   'index.card.manual.launch': '查看使用说明 ➔',
-  'index.notice.body': '<strong>完全免费 · 无需注册：</strong>所有工具均可直接免费使用，所有数据仅保存在您的浏览器本地。',
+  'index.notice.body': '<strong>免费 · 登录可选：</strong>所有工具无需登录即可免费使用。不登录时，数据只保存在此设备的浏览器中；登录后可在电脑和手机上接着使用 📚 单词学习记录和 🎙️ 口语题目列表。',
 
   // 根主门户中心
   'portal.meta.title': 'Mecha Wanzi - 多语言学习工具集',
@@ -73,6 +73,13 @@ i18nRegister('zh', {
   'portal.anki.feature2': 'AI 单词提示词生成器',
   'portal.anki.feature3': '新手指南 & 使用说明',
   'portal.anki.btn': '开始 Anki ➔',
+  'portal.study.title': '单词学习',
+  'portal.study.badge': '单词复习',
+  'portal.study.desc': '无需设置 Anki，放入单词本就能像 Anki 一样每天间隔复习',
+  'portal.study.feature1': '牌组 · 卡片复习',
+  'portal.study.feature2': '浏览和编辑单词',
+  'portal.study.feature3': '学习量与复习预测统计',
+  'portal.study.btn': '开始单词学习 ➔',
   'portal.speaking.title': '口语考试练习',
   'portal.speaking.badge': '口语考试',
   'portal.speaking.desc': '实战模考计时器与发音时长测算·影子跟读训练',

@@ -1921,6 +1921,7 @@ ${indentDecls(deco.divider === 'obang' ? [getDividerDecls(night.dividerColor, de
     generateBaseCardCss,
     getPreviewHrHtml,
     applyPreviewSurface,
+    renderThemeSwatchBtn,
     mountDecoPanel,
     mountPasteHelper,
     enhanceStepper,

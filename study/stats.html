@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title data-i18n="study.stats.pageTitle">통계 | Mecha Wanzi</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=3">
+  <link rel="alternate icon" href="../favicon.ico?v=3">
+  <link rel="apple-touch-icon" sizes="192x192" href="../assets/icons/icon-192.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mecha Wanzi">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261220d">
+  <link rel="stylesheet" href="../assets/css/study.css?v=20261220c">
+</head>
+<body class="sw-body">
+  <nav data-site-nav="study-stats"></nav>
+
+  <main class="sw-page">
+    <div class="sw-head">
+      <h1 class="sw-title" data-i18n="study.stats.title">통계</h1>
+      <select id="deckFilter" class="sw-select" aria-label="덱" data-i18n-attr="aria-label:study.decks.colDeck"></select>
+    </div>
+
+    <div class="sw-empty hidden" id="statsEmpty">
+      <p class="sw-empty-title" data-i18n="study.decks.emptyTitle">아직 덱이 없어요</p>
+      <a class="sw-btn is-primary" href="add.html" data-i18n="study.decks.import">⬆ 단어 가져오기</a>
+    </div>
+
+    <div id="statsBody">
+      <section class="sw-tiles" aria-label="오늘" data-i18n-attr="aria-label:study.stats.today">
+        <div class="sw-tile"><span class="sw-tile-val" id="tCards">0</span><span class="sw-tile-lbl" data-i18n="study.stats.todayCards">오늘 공부한 카드</span></div>
+        <div class="sw-tile"><span class="sw-tile-val" id="tMins">0</span><span class="sw-tile-lbl" data-i18n="study.stats.todayMins">오늘 공부 시간(분)</span></div>
+        <div class="sw-tile"><span class="sw-tile-val" id="tRate">—</span><span class="sw-tile-lbl" data-i18n="study.stats.todayRate">오늘 바로 맞힌 비율</span></div>
+        <div class="sw-tile"><span class="sw-tile-val" id="tStreak">0</span><span class="sw-tile-lbl" data-i18n="study.stats.streak">연속 공부 일수</span></div>
+      </section>
+
+      <section class="sw-panel sw-chart-panel">
+        <h2 class="sw-panel-title" data-i18n="study.stats.pastTitle">최근 30일 공부한 카드</h2>
+        <p class="sw-chart-sub" id="pastSub"></p>
+        <div class="sw-chart" id="pastChart"></div>
+        <details class="sw-table-view"><summary data-i18n="study.stats.tableView">표로 보기</summary><div id="pastTable"></div></details>
+      </section>
+
+      <section class="sw-panel sw-chart-panel">
+        <h2 class="sw-panel-title" data-i18n="study.stats.futureTitle">앞으로 30일 복습할 카드</h2>
+        <p class="sw-chart-sub" id="futureSub"></p>
+        <div class="sw-chart" id="futureChart"></div>
+        <details class="sw-table-view"><summary data-i18n="study.stats.tableView">표로 보기</summary><div id="futureTable"></div></details>
+      </section>
+
+      <section class="sw-panel">
+        <h2 class="sw-panel-title" data-i18n="study.stats.statesTitle">카드 상태</h2>
+        <div class="sw-states-bar" id="statesBar" role="img"></div>
+        <ul class="sw-states-legend" id="statesLegend"></ul>
+        <p class="sw-note" data-i18n="study.stats.statesNote">익힘 = 다음 복습까지 21일 이상 남은 카드 (Anki와 같은 기준)</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="sw-tip hidden" id="chartTip" role="tooltip"></div>
+
+  <footer class="app-footer">
+    <p data-i18n="common.footer">Mecha Wanzi &copy; 2026. Made with care for language learners.</p>
+  </footer>
+
+  <script src="../assets/js/i18n.js?v=20261220e"></script>
+  <script src="../assets/i18n/ko/common.js?v=20261220e"></script>
+  <script src="../assets/i18n/en/common.js?v=20261220e"></script>
+  <script src="../assets/i18n/zh/common.js?v=20261220e"></script>
+  <script src="../assets/i18n/ko/study.js?v=20261220c"></script>
+  <script src="../assets/i18n/en/study.js?v=20261220c"></script>
+  <script src="../assets/i18n/zh/study.js?v=20261220c"></script>
+  <script src="../assets/js/languages.js?v=20261012k"></script>
+  <script src="../assets/js/studyCore.js?v=20261220c"></script>
+  <script src="../assets/js/studySync.js?v=20261220c"></script>
+  <script src="../assets/js/studyStats.js?v=20261220c"></script>
+  <script src="../assets/js/include.js?v=20261207a"></script>
+</body>
+</html>

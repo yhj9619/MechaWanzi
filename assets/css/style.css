@@ -299,6 +299,331 @@ textarea,
   display: none;
 }
 
+/* ⚙️ 설정 버튼 + 작은 설정 창 (시작 화면 고르기) */
+.site-nav-settings {
+  position: relative;
+}
+
+.site-nav-settings-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.site-nav-settings-btn:hover,
+.site-nav-settings.open .site-nav-settings-btn {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+}
+
+.site-nav-settings-panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 1100;
+  width: min(320px, calc(100vw - 1.5rem));
+  padding: 0.9rem 1rem 1rem;
+  background: #ffffff;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  text-align: left;
+}
+
+.site-nav-settings-panel[hidden] {
+  display: none;
+}
+
+.site-nav-settings-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.6rem;
+}
+
+.site-nav-settings-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.site-nav-settings-select {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.88rem;
+}
+
+.site-nav-settings-here {
+  margin-top: 0.5rem;
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  border: 1px dashed #93c5fd;
+  border-radius: var(--radius-sm);
+  background: var(--primary-light);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.site-nav-settings-here[hidden] {
+  display: none;
+}
+
+.site-nav-settings-help {
+  margin-top: 0.55rem;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.site-nav-settings-status {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #15803d;
+}
+
+.site-nav-settings-status:empty {
+  display: none;
+}
+
+/* ⚙️ 설정 안의 🤖 AI 기능 (Gemini API 키) */
+.site-nav-ai {
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-color);
+}
+.site-nav-ai-state { font-size: 0.78rem; line-height: 1.5; color: var(--text-muted); margin: 0 0 0.45rem; }
+.site-nav-ai-state.is-on { color: #15803d; font-weight: 700; }
+.site-nav-ai-row { display: flex; gap: 0.4rem; }
+.site-nav-ai-input { flex: 1; min-width: 0; font-size: 0.84rem; }
+.site-nav-ai-save {
+  flex: 0 0 auto;
+  padding: 0.45rem 0.8rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.site-nav-ai-save:disabled { opacity: 0.6; cursor: wait; }
+.site-nav-ai-model { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.45rem; font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); }
+.site-nav-ai-model[hidden] { display: none; }
+.site-nav-ai-model select { flex: 1; font-size: 0.82rem; padding: 0.35rem 0.5rem; }
+.site-nav-ai-status.is-bad { color: #b91c1c; }
+.site-nav-ai .site-nav-settings-help a { color: var(--primary); text-decoration: underline; }
+.site-nav-ai-remove {
+  margin-top: 0.35rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #b91c1c;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.site-nav-ai-remove[hidden] { display: none; }
+.site-nav-settings-panel { max-height: calc(100vh - 80px); overflow-y: auto; }
+@media (max-width: 999px) {
+  .site-nav-settings-panel { max-height: none; }
+}
+
+/* ☁️ 로그인 버튼 + 창 (로그인은 선택 · 안 하면 이 기기에만 저장) */
+.site-nav-account-btn {
+  border-color: rgba(52, 211, 153, 0.5);
+  background: rgba(16, 185, 129, 0.16);
+  color: #d1fae5;
+}
+
+.site-nav-account-btn:hover,
+.site-nav-account.open .site-nav-account-btn {
+  background: rgba(16, 185, 129, 0.3);
+  border-color: #6ee7b7;
+}
+
+.site-nav-account-btn.is-signed-in {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+}
+
+.site-nav-account-panel {
+  width: min(340px, calc(100vw - 1.5rem));
+}
+
+.site-nav-account-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: #7c2d12;
+}
+
+.site-nav-account-box strong {
+  font-size: 0.86rem;
+  color: #9a3412;
+}
+
+.site-nav-account-box.is-synced {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.site-nav-account-box.is-synced strong {
+  color: #047857;
+}
+
+.site-nav-account-email {
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.site-nav-account-benefits-title {
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.site-nav-account-benefits {
+  list-style: none;
+  margin: 0.35rem 0 0.75rem;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-main);
+}
+
+.site-nav-account-google {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  color: #1f2937;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.site-nav-account-google:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.site-nav-account-google:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.site-nav-account-g {
+  display: inline-grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  background: #4285f4;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.site-nav-account-soon {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.site-nav-account-consent a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.site-nav-account-secondary {
+  margin-top: 0.6rem;
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.site-nav-account-secondary:hover {
+  background: #f1f5f9;
+}
+
+.site-nav-account-error {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+@media (max-width: 999px) {
+  .site-nav-settings-panel {
+    position: static;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .site-nav-menu .site-nav-utils {
+    align-self: stretch;
+    margin-right: 0.5rem;
+  }
+
+  .site-nav-settings {
+    flex-basis: 100%;
+    order: 3;
+  }
+}
+
 .site-nav-menu > .ui-lang-switcher {
   margin-left: auto;
 }
@@ -1794,6 +2119,20 @@ textarea,
   border-top: 1px solid var(--border-color);
   margin-top: 3rem;
   background: var(--bg-card);
+}
+
+/* 개인정보처리방침 · 이용약관 링크 (i18n.js가 .app-footer 안에 넣음) */
+.app-footer-links {
+  margin-top: 0.4rem;
+}
+
+.app-footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.app-footer-links a:hover {
+  text-decoration: underline;
 }
 
 /* ====================================================
@@ -4060,3 +4399,19 @@ button,
 .mode-toggle-btn {
   text-wrap: balance;
 }
+
+/* ☁️ 내 계정: 계정 삭제 (눈에 덜 띄게) */
+.site-nav-account-delete {
+  display: block;
+  margin: 0.55rem auto 0;
+  padding: 0.2rem 0.4rem;
+  border: 0;
+  background: none;
+  color: #94a3b8;
+  font-family: inherit;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.site-nav-account-delete:hover { color: #b91c1c; }
+.site-nav-account-delete:disabled { opacity: .5; cursor: wait; }

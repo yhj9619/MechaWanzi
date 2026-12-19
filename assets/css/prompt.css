@@ -285,6 +285,54 @@
   cursor: not-allowed;
 }
 
+/* 📚 단어 공부로 바로 보내기 */
+.paste-csv-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.btn-send-study {
+  width: 100%;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-send-study:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+}
+
+.btn-send-study:disabled {
+  background: #cbd5e1;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.paste-study-note {
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--text-muted, #64748b);
+}
+
+/* 단어 공부 메뉴에서 열었을 때(?to=study): 단어 공부 버튼을 앞에, Anki 가져오기 안내는 숨김 */
+.prompt-for-study .btn-send-study { order: -1; }
+.prompt-for-study .paste-next-steps,
+.prompt-for-study .paste-header-note { display: none; }
+
+@media (max-width: 600px) {
+  .paste-csv-actions { grid-template-columns: 1fr; }
+}
+
 /* 다음 단계 안내 (파일을 받으면 강조) */
 .paste-next-steps {
   margin-top: 1rem;
@@ -349,3 +397,22 @@
   padding: 0 0.25rem;
   border-radius: 3px;
 }
+
+/* 🤖 Gemini로 바로 만들기 */
+.ai-direct-box { margin: 0 0 1rem; }
+.btn-ai-direct {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: none;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+}
+.btn-ai-direct:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4); }
+.btn-ai-direct:disabled { opacity: 0.7; cursor: wait; }
+.ai-direct-note { margin: 0.45rem 0 0; font-size: 0.8rem; color: var(--text-muted, #64748b); line-height: 1.5; }

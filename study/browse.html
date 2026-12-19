@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title data-i18n="study.browse.pageTitle">찾아보기 | Mecha Wanzi</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=3">
+  <link rel="alternate icon" href="../favicon.ico?v=3">
+  <link rel="apple-touch-icon" sizes="192x192" href="../assets/icons/icon-192.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mecha Wanzi">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261220d">
+  <link rel="stylesheet" href="../assets/css/study.css?v=20261220c">
+</head>
+<body class="sw-body">
+  <nav data-site-nav="study-browse"></nav>
+
+  <main class="sw-page sw-page-wide">
+    <div class="sw-head">
+      <h1 class="sw-title" data-i18n="study.browse.title">찾아보기</h1>
+      <span class="sw-count-label" id="countLabel"></span>
+    </div>
+
+    <div class="sw-filter-bar">
+      <input type="search" id="searchInput" class="sw-search" placeholder="단어 · 뜻 · 예문 검색" data-i18n-attr="placeholder:study.browse.search,aria-label:study.browse.search" aria-label="검색">
+      <select id="deckFilter" class="sw-select" aria-label="덱" data-i18n-attr="aria-label:study.decks.colDeck"></select>
+      <select id="stateFilter" class="sw-select" aria-label="상태" data-i18n-attr="aria-label:study.browse.stateLabel">
+        <option value="all" data-i18n="study.browse.stateAll">모든 상태</option>
+        <option value="due" data-i18n="study.browse.stateDue">오늘 복습할 카드</option>
+        <option value="new" data-i18n="study.state.new">새 카드</option>
+        <option value="learn" data-i18n="study.state.learn">학습 중</option>
+        <option value="young" data-i18n="study.state.young">복습 중</option>
+        <option value="mature" data-i18n="study.state.mature">익힘</option>
+      </select>
+      <select id="sortSelect" class="sw-select" aria-label="정렬" data-i18n-attr="aria-label:study.browse.sortLabel">
+        <option value="added" data-i18n="study.browse.sortAdded">넣은 순서</option>
+        <option value="word" data-i18n="study.browse.sortWord">단어 순</option>
+        <option value="due" data-i18n="study.browse.sortDue">복습 날짜 순</option>
+      </select>
+    </div>
+
+    <div class="sw-browse" id="browseList" role="table" aria-label="카드 목록" data-i18n-attr="aria-label:study.browse.title">
+      <div class="sw-browse-row sw-browse-head" role="row">
+        <span role="columnheader" data-i18n="study.field.word">단어</span>
+        <span role="columnheader" data-i18n="study.field.meaning">뜻</span>
+        <span role="columnheader" class="col-deck" data-i18n="study.decks.colDeck">덱</span>
+        <span role="columnheader" data-i18n="study.browse.colState">상태</span>
+        <span role="columnheader" data-i18n="study.browse.colDue">다음 복습</span>
+      </div>
+      <div id="browseRows"></div>
+    </div>
+    <button type="button" class="sw-btn sw-more-btn hidden" id="btnMore" data-i18n="study.browse.more">더 보기</button>
+    <div class="sw-empty hidden" id="browseEmpty">
+      <p class="sw-empty-title" id="browseEmptyText"></p>
+      <a class="sw-btn is-primary" href="add.html" data-i18n="study.decks.import">⬆ 단어 가져오기</a>
+    </div>
+    <p class="sw-note" data-i18n="study.browse.note">카드를 누르면 고치거나 지우거나 공부 기록을 처음으로 되돌릴 수 있어요.</p>
+  </main>
+
+  <footer class="app-footer">
+    <p data-i18n="common.footer">Mecha Wanzi &copy; 2026. Made with care for language learners.</p>
+  </footer>
+
+  <script src="../assets/js/i18n.js?v=20261220e"></script>
+  <script src="../assets/i18n/ko/common.js?v=20261220e"></script>
+  <script src="../assets/i18n/en/common.js?v=20261220e"></script>
+  <script src="../assets/i18n/zh/common.js?v=20261220e"></script>
+  <script src="../assets/i18n/ko/study.js?v=20261220c"></script>
+  <script src="../assets/i18n/en/study.js?v=20261220c"></script>
+  <script src="../assets/i18n/zh/study.js?v=20261220c"></script>
+  <script src="../assets/js/languages.js?v=20261012k"></script>
+  <script src="../assets/js/studyCore.js?v=20261220c"></script>
+  <script src="../assets/js/studySync.js?v=20261220c"></script>
+  <script src="../assets/js/studyBrowse.js?v=20261220c"></script>
+  <script src="../assets/js/include.js?v=20261207a"></script>
+</body>
+</html>

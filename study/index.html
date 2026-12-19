@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title data-i18n="study.decks.pageTitle">단어 공부 - 덱 목록 | Mecha Wanzi</title>
+  <meta name="description" content="어려운 Anki 설정 없이 단어장을 넣고 Anki처럼 매일 간격 반복으로 복습하는 단어 공부" data-i18n-attr="content:study.decks.metaDescription">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=3">
+  <link rel="alternate icon" href="../favicon.ico?v=3">
+  <link rel="apple-touch-icon" sizes="192x192" href="../assets/icons/icon-192.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mecha Wanzi">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=20261220d">
+  <link rel="stylesheet" href="../assets/css/study.css?v=20261220c">
+</head>
+<body class="sw-body">
+  <nav data-site-nav="study-home"></nav>
+
+  <main class="sw-page">
+    <!-- ===== 덱 목록 (Anki 첫 화면) ===== -->
+    <section id="deckListView" class="sw-view">
+      <div class="sw-head">
+        <h1 class="sw-title" data-i18n="study.decks.title">덱</h1>
+        <div class="sw-head-actions">
+          <button type="button" class="sw-btn" id="btnCreateDeck" data-i18n="study.decks.create">＋ 덱 만들기</button>
+          <a class="sw-btn is-primary" href="add.html" data-i18n="study.decks.import">⬆ 단어 가져오기</a>
+        </div>
+      </div>
+
+      <div class="sw-deck-table" id="deckTable" role="table" aria-label="덱 목록" data-i18n-attr="aria-label:study.decks.title">
+        <div class="sw-deck-row sw-deck-headrow" role="row">
+          <span class="sw-deck-name" role="columnheader" data-i18n="study.decks.colDeck">덱</span>
+          <span class="sw-num" role="columnheader" data-i18n="study.count.new">새 카드</span>
+          <span class="sw-num" role="columnheader" data-i18n="study.count.learn">학습 중</span>
+          <span class="sw-num" role="columnheader" data-i18n="study.count.review">복습</span>
+          <span class="sw-deck-gear-col" aria-hidden="true"></span>
+        </div>
+        <div id="deckRows"></div>
+      </div>
+
+      <div class="sw-empty hidden" id="deckEmpty">
+        <div class="sw-empty-icon">🗂️</div>
+        <p class="sw-empty-title" data-i18n="study.decks.emptyTitle">아직 덱이 없어요</p>
+        <p class="sw-empty-desc" data-i18n="study.decks.emptyDesc">AI 단어장 생성기로 만든 CSV를 붙여 넣거나, 예제 덱으로 먼저 시작해 보세요.</p>
+        <div class="sw-empty-actions">
+          <a class="sw-btn is-primary" href="add.html" data-i18n="study.decks.import">⬆ 단어 가져오기</a>
+          <a class="sw-btn" href="add.html#samples" data-i18n="study.decks.getSample">🧪 예제 덱 받기</a>
+        </div>
+      </div>
+
+      <p class="sw-today-line" id="todayLine"></p>
+
+      <div class="sw-foot-tools">
+        <button type="button" class="sw-link-btn" id="btnExportBackup" data-i18n="study.backup.export">💾 백업 받기</button>
+        <button type="button" class="sw-link-btn" id="btnImportBackup" data-i18n="study.backup.import">📂 백업 불러오기</button>
+        <input type="file" id="backupFile" accept=".json,application/json" hidden>
+      </div>
+      <div class="sw-sync-nudge" id="syncNudge">
+        <p class="sw-sync-text" id="syncNudgeText" data-i18n="study.sync.local">💾 지금은 이 기기에만 저장돼요. 로그인하면 PC와 휴대폰에서 이어서 공부할 수 있어요.</p>
+        <button type="button" class="sw-btn sw-sync-btn" id="syncNudgeBtn" data-account-open data-i18n="study.sync.login">☁️ 로그인하고 이어서 공부하기</button>
+      </div>
+      <p class="sw-note" data-i18n="study.backup.note">브라우저 데이터를 지우면 이 기기의 기록은 사라지니, 로그인하지 않았다면 가끔 백업을 받아 두세요.</p>
+    </section>
+
+    <!-- ===== 덱 개요 (덱을 눌렀을 때) ===== -->
+    <section id="overviewView" class="sw-view hidden">
+      <div class="sw-ov-nav">
+        <button type="button" class="sw-back-btn" id="btnOvBack" data-i18n="study.overview.back">‹ 덱 목록</button>
+      </div>
+
+      <div class="sw-ov-card">
+        <p class="sw-ov-lang" id="ovLang"></p>
+        <h1 class="sw-ov-name" id="ovName"></h1>
+        <table class="sw-ov-counts">
+          <tr><th data-i18n="study.overview.new">새 카드</th><td class="c-new" id="ovNew">0</td></tr>
+          <tr><th data-i18n="study.overview.learn">학습 중</th><td class="c-learn" id="ovLearn">0</td></tr>
+          <tr><th data-i18n="study.overview.review">복습할 카드</th><td class="c-review" id="ovReview">0</td></tr>
+        </table>
+        <a class="sw-study-now" id="btnStudyNow" href="review.html" data-i18n="study.overview.studyNow">지금 공부하기</a>
+        <div class="sw-ov-done hidden" id="ovDone">
+          <p class="sw-ov-done-title" data-i18n="study.overview.doneTitle">🎉 오늘 이 덱은 다 공부했어요!</p>
+          <p class="sw-ov-done-desc" id="ovDoneDesc"></p>
+          <button type="button" class="sw-btn" id="btnMoreNew" data-i18n="study.overview.moreNew">＋ 새 카드 10장 더 공부하기</button>
+        </div>
+        <p class="sw-ov-today" id="ovToday"></p>
+      </div>
+
+      <div class="sw-ov-panel">
+        <h2 class="sw-ov-panel-title" data-i18n="study.overview.options">⚙️ 덱 옵션</h2>
+        <div class="sw-opt-row">
+          <label for="ovNewLimit" data-i18n="study.options.newLimit">하루 새 카드</label>
+          <select id="ovNewLimit" class="sw-select">
+            <option value="5">5</option>
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="30">30</option>
+            <option value="50">50</option>
+            <option value="0" data-i18n="study.options.unlimited">제한 없음</option>
+          </select>
+        </div>
+        <div class="sw-opt-row">
+          <span data-i18n="study.options.dir">문제 방향</span>
+          <div class="sw-seg" id="ovDir" role="radiogroup">
+            <button type="button" class="sw-seg-btn" data-dir="fwd" data-i18n="study.options.dirFwd">단어 → 뜻</button>
+            <button type="button" class="sw-seg-btn" data-dir="rev" data-i18n="study.options.dirRev">뜻 → 단어</button>
+          </div>
+        </div>
+        <p class="sw-note" data-i18n="study.options.dirNote">방향마다 공부 기록이 따로 쌓여요.</p>
+        <div class="sw-opt-row sw-opt-row-wrap">
+          <span data-i18n="study.layout.front">앞면에 함께 보이기</span>
+          <div class="sw-chips" id="layoutFront">
+            <button type="button" class="sw-chip" data-key="fReading" data-i18n="study.layout.reading">🔤 읽기(발음)</button>
+            <button type="button" class="sw-chip" data-key="fExample" data-i18n="study.layout.example">📝 예문</button>
+          </div>
+        </div>
+        <div class="sw-opt-row sw-opt-row-wrap">
+          <span data-i18n="study.layout.back">뒷면에 보이기</span>
+          <div class="sw-chips" id="layoutBack">
+            <button type="button" class="sw-chip" data-key="bReading" data-i18n="study.layout.reading">🔤 읽기(발음)</button>
+            <button type="button" class="sw-chip" data-key="bExample" data-i18n="study.layout.example">📝 예문</button>
+            <button type="button" class="sw-chip" data-key="bExampleTr" data-i18n="study.layout.exampleTr">🗒 예문 해석</button>
+            <button type="button" class="sw-chip" data-key="bExtras" data-i18n="study.layout.extras">➕ 기타 줄</button>
+          </div>
+        </div>
+        <p class="sw-note" id="layoutNote" data-i18n="study.layout.note">단어와 뜻은 늘 보여요. '뜻 → 단어' 방향에서는 앞면에 예문 대신 예문 해석을 보여 줘요.</p>
+      </div>
+
+      <div class="sw-ov-actions">
+        <a class="sw-action" id="ovAdd" href="add.html"><span>➕</span><span data-i18n="study.overview.add">단어 추가</span></a>
+        <a class="sw-action" id="ovBrowse" href="browse.html"><span>🔍</span><span data-i18n="study.overview.browse">찾아보기</span></a>
+        <a class="sw-action" id="ovStats" href="stats.html"><span>📊</span><span data-i18n="study.overview.stats">통계</span></a>
+        <button type="button" class="sw-action" id="ovAiFill"><span>🤖</span><span data-i18n="study.ai.fill">빈 칸 채우기</span></button>
+        <button type="button" class="sw-action" id="ovRename"><span>✏️</span><span data-i18n="study.deck.rename">이름 바꾸기</span></button>
+        <button type="button" class="sw-action" id="ovExport"><span>📤</span><span data-i18n="study.deck.export">Anki용 CSV</span></button>
+        <button type="button" class="sw-action" id="ovReset"><span>↺</span><span data-i18n="study.deck.reset">기록 초기화</span></button>
+        <button type="button" class="sw-action is-danger" id="ovDelete"><span>🗑️</span><span data-i18n="study.deck.delete">덱 삭제</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p data-i18n="common.footer">Mecha Wanzi &copy; 2026. Made with care for language learners.</p>
+  </footer>
+
+  <!-- 파일을 고치면 아래 ?v= 값을 모든 페이지에서 함께 올려 주세요 (브라우저가 예전 파일을 쓰지 않게) -->
+  <script src="../assets/js/i18n.js?v=20261220e"></script>
+  <script src="../assets/i18n/ko/common.js?v=20261220e"></script>
+  <script src="../assets/i18n/en/common.js?v=20261220e"></script>
+  <script src="../assets/i18n/zh/common.js?v=20261220e"></script>
+  <script src="../assets/i18n/ko/study.js?v=20261220c"></script>
+  <script src="../assets/i18n/en/study.js?v=20261220c"></script>
+  <script src="../assets/i18n/zh/study.js?v=20261220c"></script>
+  <script src="../assets/js/languages.js?v=20261012k"></script>
+  <script src="../assets/js/studyCore.js?v=20261220c"></script>
+  <script src="../assets/js/studySync.js?v=20261220c"></script>
+  <script src="../assets/js/studyAi.js?v=20261220c"></script>
+  <script src="../assets/js/studyDecks.js?v=20261220c"></script>
+  <script src="../assets/js/include.js?v=20261207a"></script>
+</body>
+</html>
