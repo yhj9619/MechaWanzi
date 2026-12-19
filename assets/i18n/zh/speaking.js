@@ -209,7 +209,7 @@
   'speaking.result.micCollisionNotice': '因麦克风占用限制未能提取文本。（移动端设备如需使用STT，请在第2步关闭“录制我的回答”后重试。）',
 
   // 补充键值：备份、使用说明链接、浏览器语音提示、Excel 复制提示
-  'speaking.step1.excelTip': '💡 从 Excel 复制时，请仅复制题目列，或确保题目位于第一列（A列）。',
+  'speaking.step1.excelTip': '从 Excel 复制时，请仅复制题目列，或确保题目位于第一列（A列）。',
   'speaking.step1.helpLink': '❓ 使用说明',
   'speaking.step1.exportJson': '💾 备份为文件 (.json)',
   'speaking.step1.importJson': '📂 导入备份文件',

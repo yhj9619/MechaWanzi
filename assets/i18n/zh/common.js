@@ -23,6 +23,8 @@
   'common.navStudyBrowseTitle': '搜索并编辑所有卡片',
   'common.navStudyStats': '📊 统计',
   'common.navStudyStatsTitle': '学习量 · 待复习 · 卡片状态',
+  'common.navStudyManual': '❓ 使用说明',
+  'common.navStudyManualTitle': '单词学习使用方法 · 常见问题',
   'common.settings.button': '⚙️ 设置',
   'common.settings.buttonTitle': '打开 Mecha Wanzi 设置（启动页面等）',
   'common.settings.title': '⚙️ 设置',

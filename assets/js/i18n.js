@@ -17,7 +17,16 @@
   let deferredInstallPrompt = null;
   // 이 파일의 주소 (같은 폴더의 aiCore.js를 불러올 때 씀)
   const SELF_SRC = (document.currentScript && document.currentScript.src) || '';
-  const AI_CORE_VERSION = '20261220e';
+  const AI_CORE_VERSION = '20261221a';
+  const ICONS_VERSION = '20261221c';
+
+  // 화면 이모지 → 직접 만든 아이콘 그림 (swzIcons.js, 같은 폴더). 메뉴줄보다 먼저 들어오게 바로 넣음
+  (function loadIcons() {
+    if (!SELF_SRC || window.SwzIcons) return;
+    const s = document.createElement('script');
+    s.src = SELF_SRC.replace(/i18n\.js(\?.*)?$/, 'swzIcons.js?v=' + ICONS_VERSION);
+    document.head.appendChild(s);
+  })();
 
   function isStandaloneApp() {
     try {
@@ -220,6 +229,7 @@
           { id: 'study-prompt', href: ankiPrefix + 'ankiPrompt.html?to=study', key: 'common.navStudyPrompt', titleKey: 'common.navStudyPromptTitle' },
           { id: 'study-browse', href: studyPrefix + 'browse.html', rootPath: 'study/browse.html', key: 'common.navStudyBrowse', titleKey: 'common.navStudyBrowseTitle' },
           { id: 'study-stats', href: studyPrefix + 'stats.html', rootPath: 'study/stats.html', key: 'common.navStudyStats', titleKey: 'common.navStudyStatsTitle' },
+          { id: 'study-manual', href: studyPrefix + 'manual.html', rootPath: 'study/manual.html', key: 'common.navStudyManual', titleKey: 'common.navStudyManualTitle' },
         ]
       },
       {

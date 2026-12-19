@@ -1,0 +1,210 @@
+[
+ {
+  "name": "robot",
+  "prompt": "Flat vector app icon of a friendly round robot head with a short antenna, two big round eyes and a small smile. Main color sky blue with darker blue shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "cloud",
+  "prompt": "Flat vector app icon of a single soft puffy cloud. Main color light sky blue with slightly deeper blue shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "save",
+  "prompt": "Flat vector app icon of a floppy disk seen from the front with a label area and metal shutter. Main color royal blue with darker blue shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "download",
+  "prompt": "Flat vector app icon of an open inbox tray with a thick arrow pointing down into it. Main color teal with darker teal shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "upload",
+  "prompt": "Flat vector app icon of an open tray with a thick arrow pointing up out of it. Main color teal with darker teal shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "folder",
+  "prompt": "Flat vector app icon of an open file folder with a sheet of paper peeking out. Main color warm yellow with orange shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "trash",
+  "prompt": "Flat vector app icon of a trash can with a lid and vertical ridges. Main color coral red with darker red shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "laptop",
+  "prompt": "Flat vector app icon of an open laptop computer with a blank screen. Main color slate blue with darker slate shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "desktop",
+  "prompt": "Flat vector app icon of a desktop computer monitor on a small stand with a blank screen. Main color slate blue with darker slate shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "warning",
+  "prompt": "Flat vector app icon of a rounded warning triangle with an exclamation mark shape inside. Main color amber yellow with orange shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "link",
+  "prompt": "Flat vector app icon of two interlocking chain links tilted diagonally. Main color indigo with darker indigo shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "letters",
+  "prompt": "Flat vector app icon of three small square toy blocks stacked in a row with simple letter shapes A B C. Main color orange, teal and pink with darker shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "rocket",
+  "prompt": "Flat vector app icon of a small rocket ship with a round window and a short flame. Main color coral red with darker red shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "flask",
+  "prompt": "Flat vector app icon of a round laboratory flask with bubbling liquid inside. Main color mint green with darker green shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "memo",
+  "prompt": "Flat vector app icon of a spiral notepad with a few horizontal lines. Main color pale yellow with light orange shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "toolbox",
+  "prompt": "Flat vector app icon of a toolbox with a handle on top. Main color red with darker red shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "tools",
+  "prompt": "Flat vector app icon of a classic open-end wrench crossed in an X with a simple screwdriver that has a plain thick handle and a straight metal shaft with a flat tip. Main color steel blue with darker blue shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "broom",
+  "prompt": "Flat vector app icon of a broom with straw bristles. Main color golden yellow with brown shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "brain",
+  "prompt": "Flat vector app icon of a cute rounded brain. Main color soft pink with deeper pink shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "lifebuoy",
+  "prompt": "Flat vector app icon of a lifebuoy ring with alternating red and white segments. Main color red with darker red shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "exclaim",
+  "prompt": "Flat vector app icon of a single bold exclamation mark. Main color red with darker red shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "plus",
+  "prompt": "Flat vector app icon of a thick rounded plus sign. Main color green with darker green shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "info",
+  "prompt": "Flat vector app icon of a round badge with a lowercase letter i shape. Main color blue with darker blue shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "apple",
+  "prompt": "Flat vector app icon of a shiny red apple with a small green leaf. Main color red with darker red shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "coffee",
+  "prompt": "Flat vector app icon of a coffee mug with gentle steam rising. Main color warm brown with darker brown shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ },
+ {
+  "name": "music",
+  "prompt": "Flat vector app icon of a pair of joined eighth music notes. Main color purple with darker purple shading, tiny dark navy accents, bold simple geometric shapes with rounded corners, no outlines, no gradients, no shadow, no text, centered with generous padding on a plain pure white background.",
+  "width": 768,
+  "height": 768,
+  "steps": 4,
+  "seed": 11
+ }
+]

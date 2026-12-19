@@ -1146,7 +1146,7 @@ ${indentDecls(deco.divider === 'obang' ? [getDividerDecls(night.dividerColor, de
     btn.innerHTML = `<span class="theme-swatch-card" style="${escapeHtml(bgStyle.join(' '))}">`
       + `<span class="theme-swatch-box" style="${escapeHtml(boxStyle.join(' '))} font-family: ${escapeHtml(getFontFamilyCss(theme.font))}; --swatch-main: ${theme.colors[0]}; --swatch-accent: ${theme.colors[1]};">`
       + `<span class="theme-swatch-line" style="${escapeHtml(lineStyle)}"></span>`
-      + `</span></span><span class="theme-swatch-name">${theme.icon} ${escapeHtml(name)}</span>`;
+      + `</span></span><span class="theme-swatch-name"><span class="theme-swatch-ico" data-theme-ico="${escapeHtml(theme.id)}">${theme.icon}</span> ${escapeHtml(name)}</span>`;
     btn.addEventListener('click', () => onSelectTheme(theme.id));
     return btn;
   }

@@ -209,7 +209,7 @@
   'speaking.result.micCollisionNotice': '마이크 동시 사용 제한으로 텍스트가 인식되지 않았습니다. (모바일 환경에서는 녹음과 STT가 충돌할 수 있으므로, 텍스트 추출이 필요하시면 2단계에서 [내 답변 녹음]을 끄고 실행해보세요.)',
 
   // 추가 키: 백업, 도움말 링크, 브라우저 툴팁, 엑셀 복사 안내
-  'speaking.step1.excelTip': '💡 엑셀에서 복사할 때는 질문 열만 선택하여 복사하거나, 질문이 첫 번째 열(A열)에 오도록 해주세요.',
+  'speaking.step1.excelTip': '엑셀에서 복사할 때는 질문 열만 선택하여 복사하거나, 질문이 첫 번째 열(A열)에 오도록 해주세요.',
   'speaking.step1.helpLink': '❓ 사용법 보기',
   'speaking.step1.exportJson': '💾 파일로 백업 (.json)',
   'speaking.step1.importJson': '📂 백업 파일 불러오기',

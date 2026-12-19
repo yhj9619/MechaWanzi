@@ -209,7 +209,7 @@
   'speaking.result.micCollisionNotice': 'Could not transcribe due to microphone sharing limitations. (On mobile devices, turn off "Record My Voice" in Step 2 to use STT without microphone conflicts.)',
 
   // Additional keys: Backup, help link, browser tooltip, Excel tip
-  'speaking.step1.excelTip': '💡 When copying from Excel, please copy only the question column or ensure questions are in the first column (Column A).',
+  'speaking.step1.excelTip': 'When copying from Excel, please copy only the question column or ensure questions are in the first column (Column A).',
   'speaking.step1.helpLink': '❓ How to Use',
   'speaking.step1.exportJson': '💾 Backup to File (.json)',
   'speaking.step1.importJson': '📂 Restore Backup',

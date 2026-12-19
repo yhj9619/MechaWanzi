@@ -23,6 +23,8 @@
   'common.navStudyBrowseTitle': 'Search and edit all your cards',
   'common.navStudyStats': '📊 Stats',
   'common.navStudyStatsTitle': 'Study history · upcoming reviews · card states',
+  'common.navStudyManual': '❓ User Guide',
+  'common.navStudyManualTitle': 'How to use Word Study · FAQ',
   'common.settings.button': '⚙️ Settings',
   'common.settings.buttonTitle': 'Open Mecha Wanzi settings (start screen, etc.)',
   'common.settings.title': '⚙️ Settings',

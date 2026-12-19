@@ -23,6 +23,8 @@
   'common.navStudyBrowseTitle': '모든 카드를 검색하고 고치기',
   'common.navStudyStats': '📊 통계',
   'common.navStudyStatsTitle': '공부량 · 복습 예정 · 카드 상태',
+  'common.navStudyManual': '❓ 사용 설명서',
+  'common.navStudyManualTitle': '단어 공부 사용법 · 자주 묻는 질문',
   'common.settings.button': '⚙️ 설정',
   'common.settings.buttonTitle': '시작 화면 등 Mecha Wanzi 설정 열기',
   'common.settings.title': '⚙️ 설정',

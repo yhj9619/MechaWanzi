@@ -289,3 +289,16 @@
     color: #64748b;
   }
 }
+
+/* 단어 공부 사용 설명서 (study/manual.html) */
+.study-manual-tip {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #0c4a6e;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.guide-table th { text-align: left; }
