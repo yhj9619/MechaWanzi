@@ -17,7 +17,7 @@
   let deferredInstallPrompt = null;
   // 이 파일의 주소 (같은 폴더의 aiCore.js를 불러올 때 씀)
   const SELF_SRC = (document.currentScript && document.currentScript.src) || '';
-  const AI_CORE_VERSION = '20261221b';
+  const AI_CORE_VERSION = '20261221m';
   const ICONS_VERSION = '20261221c';
 
   // 화면 이모지 → 직접 만든 아이콘 그림 (swzIcons.js, 같은 폴더). 메뉴줄보다 먼저 들어오게 바로 넣음
@@ -328,7 +328,9 @@
     const modelRow = el('label', 'site-nav-ai-model');
     const modelLabel = el('span', '', t('common.ai.model'));
     const modelSel = el('select', 'site-nav-settings-select');
-    modelRow.append(modelLabel, modelSel);
+    const modelDesc = el('small', 'site-nav-ai-model-desc');
+    const modelHint = el('small', 'site-nav-ai-model-hint', t('common.ai.modelHint'));
+    modelRow.append(modelLabel, modelSel, modelDesc, modelHint);
     modelRow.hidden = true;
 
     const status = el('p', 'site-nav-settings-status site-nav-ai-status');
@@ -346,18 +348,49 @@
       remove.hidden = !has;
       input.value = '';
       input.placeholder = has ? t('common.ai.keySaved') : t('common.ai.keyPlaceholder');
+      // 키가 있으면 모델 고르기를 항상 보여 줌 (목록이 없으면 Google에서 한 번 받아 옴)
+      if (!has) {
+        modelRow.hidden = true;
+        return;
+      }
+      const list = AI.getModels ? AI.getModels() : [];
+      if (list.length) fillModels(list, AI.getModel());
+      else if (AI.refreshModels) AI.refreshModels().then(() => {
+        if (AI.hasKey()) fillModels(AI.getModels(), AI.getModel());
+      });
+    };
+
+    // 모델 이름만 보고는 차이를 알기 어려우므로 종류별로 짧은 꼬리표 · 설명을 붙임
+    // (순서 · 종류는 aiCore.js가 정함. 맨 위 모델 = 가장 알맞은 모델)
+    const modelKind = (name, models) => {
+      if (name === models[0]) return 'best';
+      return window.SwzAI && window.SwzAI.modelKind ? window.SwzAI.modelKind(name) : 'flash';
+    };
+    const modelLabelText = (name, models) => `${name} · ${t('common.ai.mdl.tag.' + modelKind(name, models))}`;
+    let modelList = [];
+    const describeModel = () => {
+      const name = modelSel.value;
+      modelDesc.textContent = name ? t('common.ai.mdl.desc.' + modelKind(name, modelList)) : '';
     };
 
     const fillModels = (models, current) => {
       modelSel.innerHTML = '';
+      modelList = models.slice();
       models.forEach(m => {
         const o = document.createElement('option');
         o.value = m;
-        o.textContent = m;
+        o.textContent = modelLabelText(m, models);
         modelSel.appendChild(o);
       });
+      if (current && !models.includes(current)) {
+        const o = document.createElement('option');
+        o.value = current;
+        o.textContent = current;
+        modelSel.prepend(o);
+      }
       modelSel.value = current;
-      modelRow.hidden = models.length < 2;
+      modelRow.hidden = modelSel.options.length < 2;
+      describeModel();
     };
 
     save.addEventListener('click', () => {
@@ -388,6 +421,7 @@
     });
     modelSel.addEventListener('change', () => {
       if (window.SwzAI) window.SwzAI.setModel(modelSel.value);
+      describeModel();
       render();
     });
     remove.addEventListener('click', () => {

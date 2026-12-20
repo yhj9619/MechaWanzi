@@ -154,6 +154,14 @@
         <button type="button" class="btn-start-exam speaking-ai-eval-btn" data-all></button>
         <button type="button" class="chip-btn" data-rubric>${esc(t('speaking.ai.editRubric'))}</button>
       </div>
+      <div class="speaking-ai-inline-rubric" data-rubric-panel hidden>
+        <p class="speaking-ai-desc">${esc(t('speaking.ai.inlineRubricDesc'))}</p>
+        <textarea class="question-textarea speaking-ai-rubric-input" rows="6" data-rubric-input spellcheck="false"></textarea>
+        <div class="speaking-ai-rubric-row">
+          <button type="button" class="chip-btn" data-rubric-example>${esc(t('speaking.ai.rubricExample'))}</button>
+          <span class="speaking-ai-saved" data-rubric-saved role="status"></span>
+        </div>
+      </div>
       <p class="speaking-ai-msg" data-msg role="status"></p>
       <div class="speaking-ai-overall hidden" data-overall></div>
       <div class="speaking-ai-items" data-items></div>
@@ -167,16 +175,46 @@
       items: box.querySelector('[data-items]'),
     };
     evalEls.all.addEventListener('click', () => evaluate(null));
-    box.querySelector('[data-rubric]').addEventListener('click', () => {
-      const back = document.getElementById('btnBackToSetup');
-      if (back) back.click();
-      setTimeout(() => {
-        if (!rubricEls) return;
-        rubricEls.box.open = true;
-        rubricEls.box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        rubricEls.input.focus({ preventScroll: true });
-      }, 200);
+    // 📋 평가 기준 고치기: 결과 화면을 떠나지 않고 여기서 바로 고침 (이번 결과의 문제 목록 기준으로 저장)
+    const panel = box.querySelector('[data-rubric-panel]');
+    const rInput = box.querySelector('[data-rubric-input]');
+    const rSaved = box.querySelector('[data-rubric-saved]');
+    const rubricDeckId = () => (lastResult && lastResult.deckId) || (H() && H().getActiveDeck() && H().getActiveDeck().id);
+    const saveInline = () => {
+      const id = rubricDeckId();
+      if (!id) return;
+      setRubric(id, rInput.value);
+      rSaved.textContent = t('speaking.ai.rubricSaved');
+      syncRubricBox();
+    };
+    rInput.placeholder = t('speaking.ai.rubricPlaceholder');
+    let rTimer = 0;
+    rInput.addEventListener('input', () => {
+      clearTimeout(rTimer);
+      rTimer = setTimeout(saveInline, 400);
     });
+    rInput.addEventListener('blur', () => {
+      clearTimeout(rTimer);
+      saveInline();
+    });
+    box.querySelector('[data-rubric-example]').addEventListener('click', () => {
+      if (rInput.value.trim() && !window.confirm(t('speaking.ai.rubricReplace'))) return;
+      const deck = H() && H().getActiveDeck();
+      rInput.value = exampleRubric(deck ? deck.groupId : '');
+      saveInline();
+    });
+    const rubricBtn = box.querySelector('[data-rubric]');
+    rubricBtn.addEventListener('click', () => {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      rubricBtn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        rInput.value = getRubric(rubricDeckId() || '');
+        rSaved.textContent = '';
+        rInput.focus();
+      }
+    });
+    evalEls.rubricPanel = panel;
   }
 
   function answered(result) {
@@ -192,6 +230,7 @@
     Object.keys(evals).forEach(k => delete evals[k]);
     evalEls.overall.classList.add('hidden');
     evalEls.items.innerHTML = '';
+    if (evalEls.rubricPanel) evalEls.rubricPanel.hidden = true;
     evalEls.msg.classList.remove('is-bad');
     const list = answered(lastResult);
     if (!list.length) {
@@ -205,6 +244,9 @@
     evalEls.msg.textContent = '';
   }
 
+  // 점수는 꼭 정수(INTEGER)로: 소수(NUMBER)로 두면 모델이 24.0000002384…처럼 숫자를 끝없이 이어 써서
+  // 몇 분씩 멈추는 일이 실제로 있었음. 칸을 모두 '꼭 채움'으로 두지 않으면 큰 모델이 점수만 주고 피드백을 비우기도 함
+  const ITEM_FIELDS = ['index', 'score', 'criteria', 'strengths', 'improvements', 'missingPoints', 'improvedAnswer', 'sttNote'];
   const ITEM_SCHEMA = {
     type: 'OBJECT',
     properties: {
@@ -212,7 +254,12 @@
       score: { type: 'INTEGER' },
       criteria: {
         type: 'ARRAY',
-        items: { type: 'OBJECT', properties: { name: { type: 'STRING' }, score: { type: 'NUMBER' }, max: { type: 'NUMBER' }, comment: { type: 'STRING' } } },
+        items: {
+          type: 'OBJECT',
+          properties: { name: { type: 'STRING' }, score: { type: 'INTEGER' }, max: { type: 'INTEGER' }, comment: { type: 'STRING' } },
+          required: ['name', 'score', 'max', 'comment'],
+          propertyOrdering: ['name', 'score', 'max', 'comment'],
+        },
       },
       strengths: { type: 'ARRAY', items: { type: 'STRING' } },
       improvements: { type: 'ARRAY', items: { type: 'STRING' } },
@@ -220,8 +267,10 @@
       improvedAnswer: { type: 'STRING' },
       sttNote: { type: 'STRING' },
     },
-    required: ['index', 'score'],
+    required: ITEM_FIELDS,
+    propertyOrdering: ITEM_FIELDS,
   };
+  const OVERALL_SCHEMA = { type: 'OBJECT', properties: { score: { type: 'INTEGER' }, summary: { type: 'STRING' } }, required: ['score', 'summary'], propertyOrdering: ['score', 'summary'] };
 
   function feedbackLang() {
     const loc = window.i18n ? window.i18n.getLocale() : 'ko';
@@ -242,6 +291,11 @@
       busyBtn.disabled = true;
       busyBtn.textContent = t('speaking.ai.evaluating');
     }
+    // 기다리는 동안 몇 초째인지 보여 줌 (멈춘 건지 알 수 있게)
+    const startedAt = Date.now();
+    const tick = setInterval(() => {
+      if (busyBtn && document.body.contains(busyBtn)) busyBtn.textContent = t('speaking.ai.evaluatingSec', { s: Math.round((Date.now() - startedAt) / 1000) });
+    }, 1000);
     evalEls.msg.classList.remove('is-bad');
     evalEls.msg.textContent = onlyIndex === null ? t('speaking.ai.evaluatingLong') : '';
 
@@ -278,16 +332,22 @@
         schema: onlyIndex === null
           ? {
             type: 'OBJECT',
-            properties: {
-              overall: { type: 'OBJECT', properties: { score: { type: 'INTEGER' }, summary: { type: 'STRING' } } },
-              items: { type: 'ARRAY', items: ITEM_SCHEMA },
-            },
-            required: ['items'],
+            properties: { items: { type: 'ARRAY', items: ITEM_SCHEMA }, overall: OVERALL_SCHEMA },
+            required: ['items', 'overall'],
+            propertyOrdering: ['items', 'overall'],
           }
           : { type: 'OBJECT', properties: { items: { type: 'ARRAY', items: ITEM_SCHEMA } }, required: ['items'] },
+        // 받은 답이 쓸 만한지 확인: 피드백이 비었거나 한글이 깨져 있으면 다른 모델로 다시 받음
+        validate: r => Boolean(r && Array.isArray(r.items) && r.items.length) && !ai.looksGarbled(JSON.stringify(r)),
         temperature: 0.3,
-        fast: true,
+        maxTokens: 8192,
+        // 한 모델이 60초 안에 답하지 않으면 다음 모델로 (전체 2분까지)
+        fallback: true,
+        attemptMs: 60000,
         timeoutMs: 120000,
+        onAttempt: (model, n) => {
+          if (n > 0) evalEls.msg.textContent = t('speaking.ai.tryOtherModel', { model });
+        },
       });
       (res.items || []).forEach(item => {
         const i = Number(item.index) - 1;
@@ -299,8 +359,17 @@
       evalEls.msg.textContent = '';
     } catch (err) {
       evalEls.msg.textContent = ai.errorMessage(err);
+      // 원인을 알 수 있게 오류 종류 · 모델 · Google이 보낸 설명을 작게 덧붙임
+      const info = [err && err.code, err && err.model, err && err.detail ? String(err.detail).slice(0, 200) : ''].filter(Boolean).join(' · ');
+      if (info) {
+        const small = document.createElement('small');
+        small.className = 'speaking-ai-err-detail';
+        small.textContent = info;
+        evalEls.msg.appendChild(small);
+      }
       evalEls.msg.classList.add('is-bad');
     } finally {
+      clearInterval(tick);
       if (busyBtn && document.body.contains(busyBtn)) {
         busyBtn.disabled = false;
         busyBtn.textContent = onlyIndex === null ? t('speaking.ai.evalAgain') : label;

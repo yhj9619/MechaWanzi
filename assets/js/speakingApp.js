@@ -3399,7 +3399,8 @@ document.addEventListener('DOMContentLoaded', () => {
       soundDuration: soundDurationSelect ? soundDurationSelect.value : (prev.soundDuration || 'normal'),
       sttExtract: sttExtractCheck ? sttExtractCheck.checked : (prev.sttExtract !== undefined ? prev.sttExtract : false),
       sttLang: sttLangSelect ? sttLangSelect.value : (prev.sttLang || 'auto'),
-      audioFormat: audioFormatSelect ? audioFormatSelect.value : (prev.audioFormat || 'auto')
+      audioFormat: audioFormatSelect ? audioFormatSelect.value : (prev.audioFormat || 'auto'),
+      sttPcOnce: true
     });
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -3426,7 +3427,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (questionInput) questionInput.value = state.tourContent;
         if (answerTimeInput) answerTimeInput.value = '120';
         if (breakTimeInput) breakTimeInput.value = '10';
-        if (sttExtractCheck && !sttExtractCheck.disabled) sttExtractCheck.checked = false;
+        // 처음 쓰는 사람 기본값: PC는 녹음 + 받아쓰기(STT) 둘 다 켬 (AI 평가에 받아쓴 글이 필요)
+        // 모바일은 녹음과 STT를 같이 켜면 마이크가 충돌하므로 녹음만 켬
+        if (recordMyVoiceCheck) recordMyVoiceCheck.checked = true;
+        if (sttExtractCheck && !sttExtractCheck.disabled) sttExtractCheck.checked = !isMobileDevice();
         if (sttLangSelect) sttLangSelect.value = 'auto';
         updatePresetPillsActive('answerTimeInput');
         updatePresetPillsActive('breakTimeInput');
@@ -3497,6 +3501,13 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (data.sttExtract !== undefined && sttExtractCheck && !sttExtractCheck.disabled) {
         sttExtractCheck.checked = data.sttExtract;
+      }
+      // 기존 PC 사용자도 한 번은 받아쓰기(STT)를 켜 둠 (AI 평가에 받아쓴 글이 필요). 그 뒤로는 사용자가 고른 대로
+      if (!data.sttPcOnce) {
+        if (!isMobileDevice() && sttExtractCheck && !sttExtractCheck.disabled) sttExtractCheck.checked = true;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.assign({}, data, { sttExtract: sttExtractCheck ? sttExtractCheck.checked : data.sttExtract, sttPcOnce: true })));
+        } catch (e) {}
       }
       if (data.sttLang && sttLangSelect) {
         sttLangSelect.value = data.sttLang;
@@ -4353,6 +4364,14 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       state.recordings = {};
     }
+  }
+
+  // 휴대폰 · 태블릿 감지 (iPadOS는 데스크톱 UA를 쓰므로 터치 지원으로 구분)
+  function isMobileDevice() {
+    const ua = navigator.userAgent || '';
+    if (navigator.userAgentData && navigator.userAgentData.mobile) return true;
+    if (/android|iphone|ipad|ipod|mobile/i.test(ua)) return true;
+    return /macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
   }
 
   // 인앱 브라우저(카카오톡, 네이버, 인스타그램 등) 감지 및 안내 헬퍼

@@ -434,6 +434,9 @@ textarea,
 .site-nav-ai-model { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.45rem; font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); }
 .site-nav-ai-model[hidden] { display: none; }
 .site-nav-ai-model select { flex: 1; font-size: 0.82rem; padding: 0.35rem 0.5rem; }
+.site-nav-ai-model { flex-wrap: wrap; }
+.site-nav-ai-model-desc { flex-basis: 100%; font-size: 0.76rem; font-weight: 500; line-height: 1.5; color: var(--text-primary, #1e293b); background: rgba(59,130,246,.07); border-radius: 8px; padding: 0.45rem 0.6rem; }
+.site-nav-ai-model-hint { flex-basis: 100%; font-size: 0.72rem; font-weight: 400; line-height: 1.45; color: var(--text-secondary); }
 .site-nav-ai-status.is-bad { color: #b91c1c; }
 .site-nav-ai .site-nav-settings-help a { color: var(--primary); text-decoration: underline; }
 .site-nav-ai-remove {
