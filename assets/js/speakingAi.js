@@ -286,6 +286,8 @@
           }
           : { type: 'OBJECT', properties: { items: { type: 'ARRAY', items: ITEM_SCHEMA } }, required: ['items'] },
         temperature: 0.3,
+        fast: true,
+        timeoutMs: 120000,
       });
       (res.items || []).forEach(item => {
         const i = Number(item.index) - 1;

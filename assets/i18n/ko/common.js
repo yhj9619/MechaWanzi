@@ -64,6 +64,7 @@
   'common.ai.err.tooLong': "답이 너무 길어 중간에 끊겼어요. 개수를 줄여 다시 해 주세요.",
   'common.ai.err.badJson': "AI 답을 읽지 못했어요. 다시 해 주세요.",
   'common.ai.err.aborted': "멈췄어요.",
+  'common.ai.err.timeout': "AI 답이 너무 오래 걸려서 멈췄어요. 잠시 뒤 다시 해 주세요.",
   'common.ai.err.unknown': "AI 요청이 실패했어요. 잠시 뒤 다시 해 주세요.",
   'common.account.button': '☁️ 로그인',
   'common.account.buttonTitle': '로그인하면 PC와 휴대폰에서 같은 기록을 이어서 볼 수 있어요',

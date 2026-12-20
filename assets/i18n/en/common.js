@@ -64,6 +64,7 @@
   'common.ai.err.tooLong': "The answer was too long and got cut off. Try fewer items.",
   'common.ai.err.badJson': "Couldn't read the AI's answer. Please try again.",
   'common.ai.err.aborted': "Stopped.",
+  'common.ai.err.timeout': "The AI took too long, so we stopped waiting. Please try again shortly.",
   'common.ai.err.unknown': "The AI request failed. Please try again shortly.",
   'common.account.button': '☁️ Log in',
   'common.account.buttonTitle': 'Log in to pick up where you left off on both PC and phone',

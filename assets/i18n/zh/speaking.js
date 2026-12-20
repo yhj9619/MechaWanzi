@@ -420,7 +420,7 @@
   'speaking.ai.sttOff': '语音转写（STT）已关闭，没有可评估的答案。下次考试请开启转写。',
   'speaking.ai.evalAll': '🤖 评估 {n} 个答案',
   'speaking.ai.evaluating': '评估中…',
-  'speaking.ai.evaluatingLong': 'AI 正在阅读并评分。题目较多时约需 30 秒。',
+  'speaking.ai.evaluatingLong': 'AI 正在阅读并评分。题目较多时可能需要约 1 分钟，超过 2 分钟会自动停止。',
   'speaking.ai.evalAgain': '🔄 重新评估',
   'speaking.ai.overall': '总分',
   'speaking.ai.points': '分',

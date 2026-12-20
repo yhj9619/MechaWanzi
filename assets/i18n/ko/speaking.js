@@ -420,7 +420,7 @@
   'speaking.ai.sttOff': '음성 받아쓰기(STT)가 꺼져 있어 평가할 답변이 없어요. 다음 시험에서 받아쓰기를 켜 주세요.',
   'speaking.ai.evalAll': '🤖 답변 {n}개 평가받기',
   'speaking.ai.evaluating': '평가하는 중…',
-  'speaking.ai.evaluatingLong': 'AI가 답변을 읽고 채점하고 있어요. 문항이 많으면 30초쯤 걸려요.',
+  'speaking.ai.evaluatingLong': 'AI가 답변을 읽고 채점하고 있어요. 문항이 많으면 1분쯤 걸릴 수 있어요. 2분이 넘으면 자동으로 멈춰요.',
   'speaking.ai.evalAgain': '🔄 다시 평가받기',
   'speaking.ai.overall': '전체 점수',
   'speaking.ai.points': '점',

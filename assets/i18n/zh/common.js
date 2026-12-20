@@ -64,6 +64,7 @@
   'common.ai.err.tooLong': "回答太长被截断了。请减少数量后重试。",
   'common.ai.err.badJson': "无法读取 AI 的回答，请重试。",
   'common.ai.err.aborted': "已停止。",
+  'common.ai.err.timeout': "AI 响应时间过长，已停止等待。请稍后再试。",
   'common.ai.err.unknown': "AI 请求失败，请稍后再试。",
   'common.account.button': '☁️ 登录',
   'common.account.buttonTitle': '登录后可在电脑和手机上接着查看同一份记录',

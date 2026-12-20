@@ -17,7 +17,7 @@
   let deferredInstallPrompt = null;
   // 이 파일의 주소 (같은 폴더의 aiCore.js를 불러올 때 씀)
   const SELF_SRC = (document.currentScript && document.currentScript.src) || '';
-  const AI_CORE_VERSION = '20261221a';
+  const AI_CORE_VERSION = '20261221b';
   const ICONS_VERSION = '20261221c';
 
   // 화면 이모지 → 직접 만든 아이콘 그림 (swzIcons.js, 같은 폴더). 메뉴줄보다 먼저 들어오게 바로 넣음

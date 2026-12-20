@@ -420,7 +420,7 @@
   'speaking.ai.sttOff': 'Speech-to-text was off, so there is nothing to evaluate. Turn transcription on for your next exam.',
   'speaking.ai.evalAll': '🤖 Evaluate {n} answers',
   'speaking.ai.evaluating': 'Evaluating…',
-  'speaking.ai.evaluatingLong': 'The AI is reading and scoring your answers. With many questions this takes about 30 seconds.',
+  'speaking.ai.evaluatingLong': 'The AI is reading and scoring your answers. With many questions this can take about a minute. It stops automatically after 2 minutes.',
   'speaking.ai.evalAgain': '🔄 Evaluate again',
   'speaking.ai.overall': 'Overall',
   'speaking.ai.points': 'pts',

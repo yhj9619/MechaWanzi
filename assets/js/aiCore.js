@@ -136,9 +136,43 @@
   }
 
   // ===== 생성 =====
-  // opts: { prompt, system, schema(선택: 있으면 JSON으로 받음), temperature, signal }
+  // opts: { prompt, system, schema(선택: 있으면 JSON으로 받음), temperature, signal,
+  //         timeoutMs(기본 180초: 넘으면 'timeout' 오류), fast(true면 모델의 '생각' 단계를 줄여 빠르게) }
+  const DEFAULT_TIMEOUT_MS = 180000;
+
+  // 모델마다 '생각' 줄이는 설정 이름이 다름. 모르는 모델이면 아무것도 안 넣음
+  function fastThinking(model) {
+    if (/^gemini-2\.5-flash/.test(model)) return { thinkingBudget: 0 };
+    if (/^gemini-[3-9]/.test(model)) return { thinkingLevel: 'low' };
+    return null;
+  }
+
+  async function callWithTimeout(path, body, o) {
+    const ctrl = new AbortController();
+    let timedOut = false;
+    const onAbort = () => ctrl.abort();
+    if (o.signal) {
+      if (o.signal.aborted) ctrl.abort();
+      else o.signal.addEventListener('abort', onAbort);
+    }
+    const timer = setTimeout(() => {
+      timedOut = true;
+      ctrl.abort();
+    }, o.timeoutMs || DEFAULT_TIMEOUT_MS);
+    try {
+      return await call(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctrl.signal });
+    } catch (err) {
+      if (timedOut && err.code === 'aborted') throw new AiError('timeout');
+      throw err;
+    } finally {
+      clearTimeout(timer);
+      if (o.signal) o.signal.removeEventListener('abort', onAbort);
+    }
+  }
+
   async function generate(opts) {
     const o = opts || {};
+    const model = getModel();
     const body = {
       contents: [{ role: 'user', parts: [{ text: String(o.prompt || '') }] }],
       generationConfig: { temperature: o.temperature === undefined ? 0.4 : o.temperature },
@@ -148,15 +182,22 @@
       body.generationConfig.responseMimeType = 'application/json';
       body.generationConfig.responseSchema = o.schema;
     }
-    const init = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: o.signal };
+    const thinking = o.fast ? fastThinking(model) : null;
+    if (thinking) body.generationConfig.thinkingConfig = thinking;
+    const path = `models/${encodeURIComponent(model)}:generateContent`;
     let data;
     try {
-      data = await call(`models/${encodeURIComponent(getModel())}:generateContent`, init);
+      data = await callWithTimeout(path, body, o);
     } catch (err) {
-      // 잠깐 붐빌 때는 한 번만 다시
-      if (err.code !== 'busy') throw err;
-      await new Promise(r => setTimeout(r, 2000));
-      data = await call(`models/${encodeURIComponent(getModel())}:generateContent`, init);
+      if (thinking && err.code === 'unknown' && /think/i.test(err.detail)) {
+        // 이 모델이 '생각' 설정을 안 받으면 빼고 다시
+        delete body.generationConfig.thinkingConfig;
+        data = await callWithTimeout(path, body, o);
+      } else if (err.code === 'busy') {
+        // 잠깐 붐빌 때는 한 번만 다시
+        await new Promise(r => setTimeout(r, 2000));
+        data = await callWithTimeout(path, body, o);
+      } else throw err;
     }
     const cand = data && data.candidates && data.candidates[0];
     if (!cand) throw new AiError(data && data.promptFeedback && data.promptFeedback.blockReason ? 'blocked' : 'empty');
